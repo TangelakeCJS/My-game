@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta id="theme-color-meta" name="theme-color" content="#0b1020">
 <title>Clicker — Idle Game</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#283653;--text:#f4f7ff;--muted:#94a2bd;--accent:#7c8cff;--accent2:#a3adff;--good:#68dfb0;--danger:#ff7187;--shadow:0 22px 60px #0005}
@@ -111,7 +111,7 @@ $("saveNow").addEventListener("click",()=>{try{localStorage.setItem("clickerDelu
 $("exportSave").addEventListener("click",()=>{const data=JSON.stringify({version:2,...state},null,2),blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="clicker-save.json";a.click();URL.revokeObjectURL(url);toast("Save backup exported")});
 $("importSave").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!s||typeof s!=="object"||!validNumber(s.points)||!s.levels)throw Error("Invalid save");state=defaultState();state.points=s.points;state.lifetime=validNumber(s.lifetime)?s.lifetime:s.points;state.taps=validNumber(s.taps)?s.taps:0;upgradeDefs.forEach(u=>state.levels[u.id]=validNumber(s.levels[u.id])?Math.floor(s.levels[u.id]):0);if(s.settings)state.settings={...state.settings,...s.settings};applyTheme();render();save(true);toast("Save imported")}catch(err){toast("That save file is not valid")}e.target.value=""});
-$("reset").addEventListener("click",()=>{if(confirm("Reset all points, upgrades and statistics? Export a backup first if you may want this progress later.")){state=defaultState();applyTheme();render();save();toast("All progress reset")}});
+$("reset").addEventListener("click",()=>{if(confirm("Reset all points, upgrades and statistics? Export a backup first if you may want this progress later.")){state=defaultState();applyTheme();render();try{localStorage.setItem("clickerDeluxeSave",JSON.stringify(state));lastSave=Date.now();$("saveStatus").textContent="● Saved"}catch(e){}toast("All progress reset")}});
 let lastTick=Date.now();setInterval(()=>{const now=Date.now(),elapsed=Math.min(5,(now-lastTick)/1000);lastTick=now;const gain=idlePower()*elapsed;if(gain>0){addPoints(gain);render();if(state.settings.autoSave&&Date.now()-lastSave>5000)save()}},1000);
 load();applyTheme();render();if(state.settings.autoSave)save();
 </script>
