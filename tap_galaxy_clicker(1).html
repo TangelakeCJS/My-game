@@ -2,91 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17102e">
-<title>Tap Galaxy — Clicker Game</title>
+<title>Tap Galaxy — Simple Clicker</title>
 <style>
-:root{--bg:#17102e;--panel:#261b48;--pink:#ff73c8;--gold:#ffd76b;--text:#fff8ff;--muted:#c9b9e8}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#563b83 0,#24183f 42%,var(--bg) 78%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;padding:18px 14px 32px;touch-action:pan-y}
-main{width:min(100%,470px)}
-header{text-align:center;margin:6px 0 18px}
-h1{font-size:clamp(30px,8vw,42px);margin:0;letter-spacing:.5px}
-header p{margin:4px 0;color:var(--muted);font-size:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
-.stat,.panel{background:#ffffff0d;border:1px solid #ffffff20;border-radius:18px;padding:13px;backdrop-filter:blur(8px)}
-.stat span{display:block;color:var(--muted);font-size:12px}
-.stat strong{font-size:22px;font-variant-numeric:tabular-nums}
-.tap-area{background:linear-gradient(145deg,#38265f,#21183e);border:1px solid #ffffff2c;border-radius:24px;padding:20px 14px 18px;text-align:center;box-shadow:0 14px 40px #08041466}
-#tap{width:min(54vw,220px);height:min(54vw,220px);max-width:220px;max-height:220px;border:0;border-radius:50%;font-size:100px;background:radial-gradient(circle at 35% 27%,#fff3b5,#ffbd54 48%,#e87935 78%);box-shadow:inset -10px -13px 0 #b84b2b44,0 12px 0 #a84a45,0 18px 35px #08041488;cursor:pointer;touch-action:manipulation;transition:transform .07s;user-select:none;-webkit-tap-highlight-color:transparent}
-#tap:active{transform:scale(.93) translateY(5px);box-shadow:inset -10px -13px 0 #b84b2b44,0 5px 0 #a84a45,0 10px 22px #08041488}
-.tap-hint{color:var(--muted);font-size:13px;margin:19px 0 0}
-#floatLayer{height:0;position:relative;pointer-events:none}
-.float{position:absolute;left:50%;top:-190px;color:var(--gold);font-weight:900;font-size:25px;animation:rise .7s ease-out forwards;text-shadow:0 2px 12px #ffce66}
-@keyframes rise{to{transform:translate(-50%,-75px);opacity:0}}
-.section-title{font-size:18px;margin:20px 2px 10px}
-.shop{display:grid;gap:9px}
-.upgrade{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px;background:var(--panel);border:1px solid #ffffff20;border-radius:16px;color:var(--text);cursor:pointer}
-.upgrade:disabled{opacity:.48;cursor:not-allowed}
-.emoji{font-size:29px;width:38px;text-align:center}
-.info{flex:1;min-width:0}
-.info b{display:block;font-size:14px}
-.info small{color:var(--muted);font-size:12px}
-.cost{font-weight:800;color:var(--gold);font-size:13px;white-space:nowrap}
-.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:var(--muted);font-size:12px}
-.reset{background:transparent;border:1px solid #ffffff38;color:#e7dafa;border-radius:10px;padding:8px 11px}
-.note{text-align:center;color:#a999c8;font-size:11px;margin-top:13px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#38245e,#17102e 65%);color:#fff8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;text-align:center}
+main{width:min(100%,420px)}
+h1{font-size:clamp(30px,8vw,42px);margin:0 0 8px}
+p{color:#c9b9e8;margin:0 0 28px}
+.score{font-size:clamp(42px,12vw,64px);font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0 24px}
+#tap{width:min(62vw,230px);height:min(62vw,230px);border:0;border-radius:50%;font-size:100px;cursor:pointer;background:radial-gradient(circle at 35% 27%,#fff3b5,#ffbd54 50%,#e87935 82%);box-shadow:inset -10px -13px 0 #b84b2b44,0 12px 0 #a84a45,0 20px 38px #08041488;transition:transform .08s;touch-action:manipulation}
+#tap:active{transform:translateY(7px) scale(.96);box-shadow:inset -10px -13px 0 #b84b2b44,0 5px 0 #a84a45,0 10px 22px #08041488}
+.hint{margin:26px 0 0;color:#c9b9e8;font-size:14px}
+#reset{margin-top:26px;padding:10px 16px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff10;color:#fff8ff;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<header><h1>🌌 Tap Galaxy</h1><p>A tiny clicker adventure. Build your own coin empire!</p></header>
-<div class="stats">
- <div class="stat"><span>YOUR STARDUST ✨</span><strong id="coins">0</strong></div>
- <div class="stat"><span>PER SECOND ⚡</span><strong id="perSec">0</strong></div>
-</div>
-<section class="tap-area">
- <button id="tap" aria-label="Tap the planet">🪐</button>
- <div id="floatLayer"></div>
- <p class="tap-hint">TAP THE PLANET TO COLLECT STARDUST</p>
- <p style="margin:8px 0 0;color:#ffe4a0;font-size:13px">+<b id="tapPower">1</b> per tap</p>
-</section>
-<h2 class="section-title">🛸 Upgrade shop</h2>
-<section class="shop" id="shop"></section>
-<div class="bottom"><span id="total">Lifetime stardust: 0</span><button class="reset" id="reset">Reset game</button></div>
-<p class="note">Your progress saves automatically on this device.</p>
+<h1>🌌 Tap Galaxy</h1>
+<p>Tap the planet and collect stardust!</p>
+<div class="score" aria-live="polite"><span id="score">0</span> ✨</div>
+<button id="tap" aria-label="Tap to earn one stardust">🪐</button>
+<div class="hint">Every tap gives you +1 stardust</div>
+<button id="reset" type="button">Reset score</button>
 </main>
 <script>
-const upgrades=[
- {id:'finger',name:'Power Gloves',desc:'+1 stardust per tap',emoji:'🧤',base:25,tap:1,rate:0},
- {id:'bot',name:'Tiny Helper Bot',desc:'+1 stardust per second',emoji:'🤖',base:60,tap:0,rate:1},
- {id:'crystal',name:'Crystal Mine',desc:'+5 stardust per second',emoji:'💎',base:250,tap:0,rate:5},
- {id:'rocket',name:'Star Factory',desc:'+25 stardust per second',emoji:'🚀',base:1200,tap:0,rate:25},
- {id:'portal',name:'Galaxy Portal',desc:'+120 stardust per second',emoji:'🌀',base:6500,tap:0,rate:120}
-];
-const fresh=()=>({coins:0,total:0,tap:1,rate:0,owned:{}});
-let state=fresh();
-try{const saved=JSON.parse(localStorage.getItem('tapGalaxySave'));if(saved&&typeof saved==='object')state={...fresh(),...saved,owned:saved.owned||{}}}catch(e){}
-const fmt=n=>Math.floor(n).toLocaleString();
-const cost=u=>Math.floor(u.base*Math.pow(1.16,state.owned[u.id]||0));
-const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem('tapGalaxySave',JSON.stringify(state))}catch(e){}}
-function render(){
- $('coins').textContent=fmt(state.coins);$('perSec').textContent=fmt(state.rate);$('tapPower').textContent=fmt(state.tap);$('total').textContent='Lifetime stardust: '+fmt(state.total);
- $('shop').innerHTML='';
- upgrades.forEach(u=>{
-  const c=cost(u),owned=state.owned[u.id]||0;
-  const b=document.createElement('button');b.className='upgrade';b.disabled=state.coins<c;
-  b.innerHTML=`<span class="emoji">${u.emoji}</span><span class="info"><b>${u.name} <span style="color:#bda9dc;font-weight:500">×${owned}</span></b><small>${u.desc}</small></span><span class="cost">✨ ${fmt(c)}</span>`;
-  b.addEventListener('click',()=>buy(u));$('shop').appendChild(b);
- });
+const scoreElement = document.getElementById('score');
+const tapButton = document.getElementById('tap');
+const resetButton = document.getElementById('reset');
+let score = 0;
+try {
+  const saved = Number(localStorage.getItem('tapGalaxySimpleScore'));
+  if (Number.isFinite(saved) && saved >= 0) score = Math.floor(saved);
+} catch {}
+function render() {
+  scoreElement.textContent = score.toLocaleString();
+  try { localStorage.setItem('tapGalaxySimpleScore', String(score)); } catch {}
 }
-function pop(){const f=document.createElement('span');f.className='float';f.textContent='+'+fmt(state.tap)+' ✨';$('floatLayer').appendChild(f);setTimeout(()=>f.remove(),750)}
-function tap(){state.coins+=state.tap;state.total+=state.tap;pop();render();save()}
-function buy(u){const c=cost(u);if(state.coins<c)return;state.coins-=c;state.owned[u.id]=(state.owned[u.id]||0)+1;state.tap+=u.tap;state.rate+=u.rate;render();save()}
-$('tap').addEventListener('click',tap);
-$('reset').addEventListener('click',()=>{if(confirm('Reset all your Tap Galaxy progress?')){state=fresh();save();render()}});
-setInterval(()=>{if(state.rate>0){const gain=state.rate/10;state.coins+=gain;state.total+=gain;render();save()}},100);
+tapButton.addEventListener('click', () => { score += 1; render(); });
+resetButton.addEventListener('click', () => {
+  if (confirm('Reset your score to zero?')) { score = 0; render(); }
+});
 render();
 </script>
 </body>
