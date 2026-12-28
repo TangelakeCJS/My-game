@@ -2,157 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f8ed">
-<title>Bloom Clicker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Clicker</title>
 <style>
-:root{--ink:#24352b;--muted:#718174;--green:#2f8a58;--green2:#56b978;--cream:#f7f8ef;--card:#fffefa;--line:#e6ecdf;--gold:#f4bd58}
+:root{color-scheme:dark;--bg:#0d111b;--panel:#171e2c;--panel2:#1d2636;--line:#2a3548;--text:#f4f6fb;--muted:#929db0;--accent:#718cff;--accent2:#91a4ff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:24px 16px 40px;background:radial-gradient(ellipse at 50% -10%,#e5f5d9 0,#f5f8ed 48%,#edf3e7 100%);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+body{margin:0;min-height:100vh;padding:25px 16px 40px;background:radial-gradient(ellipse at 50% 0,#1d2941 0,#0d111b 55%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button{font:inherit}
-.app{width:min(100%,760px);margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.5px}
-.brand-icon{width:42px;height:42px;display:grid;place-items:center;background:#e0f2dc;border-radius:15px;font-size:23px}
-.pill{font-size:12px;font-weight:800;color:#477451;background:#e7f3e4;border:1px solid #d7ead2;padding:8px 12px;border-radius:99px}
-.hero{background:linear-gradient(135deg,#397d50,#64b978);border-radius:28px;padding:25px 20px 22px;text-align:center;color:white;box-shadow:0 16px 35px #397d5026;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:180px;height:180px;pointer-events:none}
-.hero:before{top:-115px;left:-65px}.hero:after{right:-90px;bottom:-135px;width:230px;height:230px}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#d9f1d9}
-.balance{font-size:clamp(42px,11vw,66px);font-weight:950;line-height:1.1;letter-spacing:-2px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-.balance-label{font-size:14px;color:#e3f5e3}
-.garden-area{height:228px;display:grid;place-items:center;position:relative;z-index:1}
-.tap-button{width:176px;height:176px;border:0;border-radius:50%;background:radial-gradient(circle at 36% 27%,#fff9d8 0 8%,#f6d77a 9% 35%,#e9ad4f 67%,#c77a3e 100%);box-shadow:inset 0 -12px 0 #a95d3530,0 10px 0 #a2d4a0,0 18px 30px #1c583a55;cursor:pointer;touch-action:manipulation;transition:transform .11s,filter .15s;position:relative;z-index:2}
-.tap-button span{display:block;font-size:78px;filter:drop-shadow(0 5px 2px #8a6d3940);transition:transform .12s}
-.tap-button:active,.tap-button.pressed{transform:translateY(7px) scale(.95);box-shadow:inset 0 -8px 0 #a95d3530,0 3px 0 #a2d4a0,0 8px 15px #1c583a44}
-.tap-button:focus-visible,.buy:focus-visible,#reset:focus-visible{outline:3px solid #f4bd58;outline-offset:4px}
-.tap-tip{font-size:13px;color:#e7f7e6;margin-top:-7px;position:relative;z-index:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 24px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 8px;text-align:center;box-shadow:0 4px 14px #405a3510}
-.stat strong{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
-.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.app{width:min(100%,760px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.brand{font-size:18px;font-weight:850;letter-spacing:-.5px}
+.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:99px}
+.hero{background:linear-gradient(145deg,#202b40,#171e2c);border:1px solid #34415a;border-radius:25px;padding:27px 18px 24px;text-align:center;box-shadow:0 22px 55px #0004}
+.label{font-size:11px;font-weight:800;letter-spacing:2px;color:#aab5cb;text-transform:uppercase}
+.score{font-size:clamp(48px,12vw,76px);line-height:1.12;font-weight:900;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:9px 0 4px}
+.score-caption{font-size:13px;color:var(--muted)}
+.click-zone{height:225px;display:grid;place-items:center;position:relative;overflow:hidden}
+.click-button{width:164px;height:164px;border:1px solid #a9b7ff80;border-radius:50%;background:linear-gradient(145deg,#9cafff,#627cf0 65%,#4b61cf);color:white;font-size:27px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:inset 0 3px 12px #ffffff55,0 9px 0 #3549a3,0 18px 35px #0006;transition:transform .09s,filter .15s;touch-action:manipulation}
+.click-button:hover{filter:brightness(1.08)}
+.click-button:active{transform:translateY(7px) scale(.97);box-shadow:inset 0 3px 12px #ffffff55,0 2px 0 #3549a3,0 8px 18px #0005}
+.click-button:focus-visible,.buy:focus-visible,#reset:focus-visible{outline:3px solid #c5ceff;outline-offset:4px}
+.hint{font-size:12px;color:#b1bbce}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 25px}
+.stat{background:#151c29;border:1px solid var(--line);border-radius:16px;padding:14px 7px;text-align:center}
+.stat strong{display:block;font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.7px}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 2px 12px}
-.section-head h2{font-size:21px;margin:0;letter-spacing:-.6px}
-.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.section-head h2{font-size:20px;letter-spacing:-.5px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
 .upgrades{display:grid;gap:10px}
-.upgrade{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:0 5px 16px #405a3509}
-.upgrade-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#edf6e9;border-radius:16px;font-size:27px}
-.upgrade-info{flex:1;min-width:0}
-.upgrade-info h3{font-size:15px;margin:0 0 3px}
-.upgrade-info p{font-size:12px;line-height:1.35;color:var(--muted);margin:0}
-.level{font-size:10px;font-weight:800;color:#54845b;margin-top:5px}
-.buy{border:0;border-radius:13px;padding:10px 12px;background:var(--green);color:white;font-size:12px;font-weight:900;min-width:82px;cursor:pointer;box-shadow:0 3px 0 #21633d;transition:transform .1s,opacity .1s}
-.buy:active{transform:translateY(2px);box-shadow:0 1px 0 #21633d}
-.buy:disabled{background:#dfe7dc;color:#9aa69a;box-shadow:none;cursor:not-allowed}
-.buy small{display:block;font-size:10px;font-weight:700;opacity:.9;margin-top:2px}
-footer{display:flex;justify-content:center;margin-top:20px}
-#reset{border:1px solid #dce5d8;background:#ffffff90;color:#718174;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer}
-.float{position:absolute;pointer-events:none;font-weight:1000;color:#fff8c9;text-shadow:0 2px 6px #28613c80;animation:floatUp .8s ease-out forwards;z-index:5}
-@keyframes floatUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-85px) scale(1.2)}}
-.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff5b6;pointer-events:none;animation:spark .55s ease-out forwards;z-index:4}
-@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#24352b;color:white;padding:11px 16px;border-radius:99px;font-size:13px;font-weight:800;pointer-events:none;transition:.2s;z-index:10;white-space:nowrap}
+.upgrade{display:flex;align-items:center;gap:13px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.upgrade-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:#252f44;border-radius:14px;color:#aab8ff;font-size:22px;font-weight:900}
+.info{flex:1;min-width:0}
+.info h3{font-size:14px;margin:0 0 4px}
+.info p{font-size:12px;color:var(--muted);margin:0;line-height:1.4}
+.level{font-size:10px;color:#aab8ff;font-weight:800;margin-top:6px}
+.buy{min-width:88px;border:0;border-radius:11px;background:var(--accent);color:white;padding:10px 9px;font-size:12px;font-weight:900;cursor:pointer;transition:filter .15s,transform .1s}
+.buy:hover:not(:disabled){filter:brightness(1.12)}
+.buy:active:not(:disabled){transform:scale(.96)}
+.buy:disabled{background:#30394a;color:#788398;cursor:not-allowed}
+.buy small{display:block;font-size:10px;margin-top:3px;opacity:.9}
+footer{display:flex;justify-content:center;margin-top:19px}
+#reset{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:11px;font-size:12px;cursor:pointer}
+.float{position:absolute;pointer-events:none;color:#dce3ff;font-size:19px;font-weight:900;text-shadow:0 2px 12px #718cff;animation:float .75s ease-out forwards;z-index:3}
+@keyframes float{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-75px) scale(1.15)}}
+.particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#cbd5ff;pointer-events:none;animation:particle .5s ease-out forwards}
+@keyframes particle{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;background:#e9edff;color:#202b50;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:850;transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:650px){.upgrades{grid-template-columns:1fr 1fr}.hero{padding-top:28px}.garden-area{height:240px}}
+@media(min-width:650px){.upgrades{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="brand-icon">🌱</div> Bloom Clicker</div><div class="pill">YOUR LITTLE GARDEN</div></header>
+<header><div class="brand">CLICKER</div><div class="version">SIMPLE CLICKER GAME</div></header>
 <main>
-<section class="hero" aria-label="Your garden">
-<div class="eyebrow">Your garden has grown</div>
-<div class="balance" id="petals">0</div>
-<div class="balance-label">✨ petals collected</div>
-<div class="garden-area" id="gardenArea">
-<button class="tap-button" id="tap" aria-label="Tap the flower to collect petals"><span>🌼</span></button>
-</div>
-<div class="tap-tip">Tap the flower to grow your garden!</div>
+<section class="hero">
+<div class="label">YOUR SCORE</div>
+<div class="score" id="score">0</div>
+<div class="score-caption">points</div>
+<div class="click-zone" id="clickZone"><button class="click-button" id="click" aria-label="Click to earn points">CLICK</button></div>
+<div class="hint">Press the button to earn points.</div>
 </section>
-<section class="stats" aria-label="Garden statistics">
-<div class="stat"><strong id="perTap">1</strong><span>PETALS / TAP</span></div>
-<div class="stat"><strong id="perSec">0</strong><span>PETALS / SEC</span></div>
-<div class="stat"><strong id="totalTaps">0</strong><span>TOTAL TAPS</span></div>
+<section class="stats">
+<div class="stat"><strong id="perClick">1</strong><span>POINTS / CLICK</span></div>
+<div class="stat"><strong id="perSecond">0</strong><span>POINTS / SEC</span></div>
+<div class="stat"><strong id="totalClicks">0</strong><span>TOTAL CLICKS</span></div>
 </section>
 <section>
-<div class="section-head"><div><h2>Garden upgrades</h2><p>Spend petals to grow faster.</p></div></div>
+<div class="section-head"><div><h2>Upgrades</h2><p>Spend points to increase your earnings.</p></div></div>
 <div class="upgrades" id="upgrades"></div>
 </section>
 </main>
-<footer><button id="reset" type="button">↻ Reset garden</button></footer>
+<footer><button id="reset">Reset game</button></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id);
-const upgradeData=[
- {id:"gloves",name:"Garden Gloves",icon:"🧤",desc:"+1 petal per tap",base:25,kind:"tap"},
- {id:"sprinkler",name:"Tiny Sprinkler",icon:"💧",desc:"+1 petal every second",base:60,kind:"auto"},
- {id:"sunlight",name:"Sunshine Boost",icon:"☀️",desc:"+2 petals per tap",base:150,kind:"tap2"}
+const upgrades=[
+ {id:"gloves",name:"Click Power",symbol:"+",desc:"+1 point per click",base:25},
+ {id:"sprinkler",name:"Auto Click",symbol:"A",desc:"+1 point automatically every second",base:60},
+ {id:"sunlight",name:"Power Boost",symbol:"×",desc:"+2 points per click",base:150}
 ];
 const fresh=()=>({petals:0,taps:0,gloves:0,sprinkler:0,sunlight:0});
 let state=fresh(),toastTimer;
 try{
  const saved=JSON.parse(localStorage.getItem("bloomClickerSave"));
  if(saved&&typeof saved==="object"){
-  for(const k of Object.keys(state)){if(Number.isFinite(saved[k])&&saved[k]>=0)state[k]=Math.floor(saved[k]);}
+  for(const k of Object.keys(state))if(Number.isFinite(saved[k])&&saved[k]>=0)state[k]=Math.floor(saved[k]);
  }else{
   const old=Number(localStorage.getItem("tapGalaxySimpleScore"));
   if(Number.isFinite(old)&&old>0)state.petals=Math.floor(old);
  }
 }catch{}
-const cost=u=>Math.floor(u.base*Math.pow(1.55,state[u.id]));
-const tapPower=()=>1+state.gloves+state.sunlight*2;
+const clickPower=()=>1+state.gloves+state.sunlight*2;
 const autoPower=()=>state.sprinkler;
+const cost=u=>Math.floor(u.base*Math.pow(1.55,state[u.id]));
+const fmt=n=>Math.floor(n).toLocaleString();
 function save(){try{localStorage.setItem("bloomClickerSave",JSON.stringify(state));}catch{}}
-function fmt(n){return Math.floor(n).toLocaleString();}
 function render(){
- $("petals").textContent=fmt(state.petals);
- $("perTap").textContent=fmt(tapPower());
- $("perSec").textContent=fmt(autoPower());
- $("totalTaps").textContent=fmt(state.taps);
- $("upgrades").innerHTML=upgradeData.map(u=>{
-  const price=cost(u),owned=state[u.id],afford=state.petals>=price;
-  return '<article class="upgrade"><div class="upgrade-icon">'+u.icon+'</div><div class="upgrade-info"><h3>'+u.name+'</h3><p>'+u.desc+'</p><div class="level">OWNED: '+owned+'</div></div><button class="buy" data-buy="'+u.id+'" '+(afford?'':'disabled')+'>BUY<small>🌸 '+fmt(price)+'</small></button></article>';
+ $("score").textContent=fmt(state.petals);
+ $("perClick").textContent=fmt(clickPower());
+ $("perSecond").textContent=fmt(autoPower());
+ $("totalClicks").textContent=fmt(state.taps);
+ $("upgrades").innerHTML=upgrades.map(u=>{
+  const price=cost(u),owned=state[u.id];
+  return '<article class="upgrade"><div class="upgrade-icon">'+u.symbol+'</div><div class="info"><h3>'+u.name+'</h3><p>'+u.desc+'</p><div class="level">OWNED: '+owned+'</div></div><button class="buy" data-buy="'+u.id+'" '+(state.petals>=price?'':'disabled')+'>BUY<small>'+fmt(price)+' points</small></button></article>';
  }).join("");
- document.querySelectorAll("[data-buy]").forEach(btn=>btn.addEventListener("click",()=>buy(btn.dataset.buy)));
+ document.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.buy)));
  save();
 }
-function showToast(message){
- const el=$("toast");el.textContent=message;el.classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1500);
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1400);}
+function pop(x,y,text){
+ const el=document.createElement("div");el.className="float";el.textContent=text;el.style.left=x+"px";el.style.top=y+"px";$("clickZone").appendChild(el);setTimeout(()=>el.remove(),800);
+ for(let i=0;i<6;i++){const p=document.createElement("i");p.className="particle";p.style.left=x+"px";p.style.top=y+"px";p.style.setProperty("--x",(Math.random()*90-45)+"px");p.style.setProperty("--y",(Math.random()*-75-10)+"px");$("clickZone").appendChild(p);setTimeout(()=>p.remove(),550);}
 }
-function floatText(x,y,text){
- const el=document.createElement("div");el.className="float";el.textContent=text;
- el.style.left=x+"px";el.style.top=y+"px";$("gardenArea").appendChild(el);setTimeout(()=>el.remove(),850);
-}
-function sparks(x,y){
- for(let i=0;i<7;i++){
-  const s=document.createElement("i");s.className="spark";
-  s.style.left=x+"px";s.style.top=y+"px";
-  s.style.setProperty("--x",(Math.random()*100-50)+"px");
-  s.style.setProperty("--y",(Math.random()*-90-15)+"px");
-  $("gardenArea").appendChild(s);setTimeout(()=>s.remove(),600);
- }
-}
-$("tap").addEventListener("click",e=>{
- const gain=tapPower();state.petals+=gain;state.taps++;
- const area=$("gardenArea").getBoundingClientRect();
- const x=e.clientX-area.left,y=e.clientY-area.top;
- floatText(x,y,"+"+fmt(gain)+" 🌸");sparks(x,y);
- render();
+$("click").addEventListener("click",e=>{
+ const gain=clickPower();state.petals+=gain;state.taps++;
+ const r=$("clickZone").getBoundingClientRect();pop(e.clientX-r.left,e.clientY-r.top,"+"+fmt(gain));render();
 });
 function buy(id){
- const u=upgradeData.find(item=>item.id===id);if(!u)return;
+ const u=upgrades.find(x=>x.id===id);if(!u)return;
  const price=cost(u);if(state.petals<price)return;
- state.petals-=price;state[id]++;
- render();showToast(u.name+" upgraded!");
+ state.petals-=price;state[id]++;render();toast(u.name+" upgraded");
 }
 setInterval(()=>{if(autoPower()>0){state.petals+=autoPower();render();}},1000);
 $("reset").addEventListener("click",()=>{
- if(confirm("Reset your petals and all upgrades? This cannot be undone.")){
-  state=fresh();render();showToast("Your garden is fresh again!");
- }
+ if(confirm("Reset your score and all upgrades? This cannot be undone.")){state=fresh();render();toast("Game reset");}
 });
 render();
 </script>
