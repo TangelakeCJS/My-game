@@ -3,46 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17102e">
-<title>Tap Galaxy — Simple Clicker</title>
+<meta name="theme-color" content="#f4f8ed">
+<title>Bloom Clicker</title>
 <style>
+:root{--ink:#24352b;--muted:#718174;--green:#2f8a58;--green2:#56b978;--cream:#f7f8ef;--card:#fffefa;--line:#e6ecdf;--gold:#f4bd58}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#38245e,#17102e 65%);color:#fff8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;text-align:center}
-main{width:min(100%,420px)}
-h1{font-size:clamp(30px,8vw,42px);margin:0 0 8px}
-p{color:#c9b9e8;margin:0 0 28px}
-.score{font-size:clamp(42px,12vw,64px);font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0 24px}
-#tap{width:min(62vw,230px);height:min(62vw,230px);border:0;border-radius:50%;font-size:100px;cursor:pointer;background:radial-gradient(circle at 35% 27%,#fff3b5,#ffbd54 50%,#e87935 82%);box-shadow:inset -10px -13px 0 #b84b2b44,0 12px 0 #a84a45,0 20px 38px #08041488;transition:transform .08s;touch-action:manipulation}
-#tap:active{transform:translateY(7px) scale(.96);box-shadow:inset -10px -13px 0 #b84b2b44,0 5px 0 #a84a45,0 10px 22px #08041488}
-.hint{margin:26px 0 0;color:#c9b9e8;font-size:14px}
-#reset{margin-top:26px;padding:10px 16px;border:1px solid #ffffff40;border-radius:12px;background:#ffffff10;color:#fff8ff;font-size:14px;cursor:pointer}
+body{margin:0;min-height:100vh;padding:24px 16px 40px;background:radial-gradient(ellipse at 50% -10%,#e5f5d9 0,#f5f8ed 48%,#edf3e7 100%);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit}
+.app{width:min(100%,760px);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.5px}
+.brand-icon{width:42px;height:42px;display:grid;place-items:center;background:#e0f2dc;border-radius:15px;font-size:23px}
+.pill{font-size:12px;font-weight:800;color:#477451;background:#e7f3e4;border:1px solid #d7ead2;padding:8px 12px;border-radius:99px}
+.hero{background:linear-gradient(135deg,#397d50,#64b978);border-radius:28px;padding:25px 20px 22px;text-align:center;color:white;box-shadow:0 16px 35px #397d5026;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:180px;height:180px;pointer-events:none}
+.hero:before{top:-115px;left:-65px}.hero:after{right:-90px;bottom:-135px;width:230px;height:230px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:#d9f1d9}
+.balance{font-size:clamp(42px,11vw,66px);font-weight:950;line-height:1.1;letter-spacing:-2px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.balance-label{font-size:14px;color:#e3f5e3}
+.garden-area{height:228px;display:grid;place-items:center;position:relative;z-index:1}
+.tap-button{width:176px;height:176px;border:0;border-radius:50%;background:radial-gradient(circle at 36% 27%,#fff9d8 0 8%,#f6d77a 9% 35%,#e9ad4f 67%,#c77a3e 100%);box-shadow:inset 0 -12px 0 #a95d3530,0 10px 0 #a2d4a0,0 18px 30px #1c583a55;cursor:pointer;touch-action:manipulation;transition:transform .11s,filter .15s;position:relative;z-index:2}
+.tap-button span{display:block;font-size:78px;filter:drop-shadow(0 5px 2px #8a6d3940);transition:transform .12s}
+.tap-button:active,.tap-button.pressed{transform:translateY(7px) scale(.95);box-shadow:inset 0 -8px 0 #a95d3530,0 3px 0 #a2d4a0,0 8px 15px #1c583a44}
+.tap-button:focus-visible,.buy:focus-visible,#reset:focus-visible{outline:3px solid #f4bd58;outline-offset:4px}
+.tap-tip{font-size:13px;color:#e7f7e6;margin-top:-7px;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 8px;text-align:center;box-shadow:0 4px 14px #405a3510}
+.stat strong{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 2px 12px}
+.section-head h2{font-size:21px;margin:0;letter-spacing:-.6px}
+.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.upgrades{display:grid;gap:10px}
+.upgrade{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:0 5px 16px #405a3509}
+.upgrade-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#edf6e9;border-radius:16px;font-size:27px}
+.upgrade-info{flex:1;min-width:0}
+.upgrade-info h3{font-size:15px;margin:0 0 3px}
+.upgrade-info p{font-size:12px;line-height:1.35;color:var(--muted);margin:0}
+.level{font-size:10px;font-weight:800;color:#54845b;margin-top:5px}
+.buy{border:0;border-radius:13px;padding:10px 12px;background:var(--green);color:white;font-size:12px;font-weight:900;min-width:82px;cursor:pointer;box-shadow:0 3px 0 #21633d;transition:transform .1s,opacity .1s}
+.buy:active{transform:translateY(2px);box-shadow:0 1px 0 #21633d}
+.buy:disabled{background:#dfe7dc;color:#9aa69a;box-shadow:none;cursor:not-allowed}
+.buy small{display:block;font-size:10px;font-weight:700;opacity:.9;margin-top:2px}
+footer{display:flex;justify-content:center;margin-top:20px}
+#reset{border:1px solid #dce5d8;background:#ffffff90;color:#718174;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer}
+.float{position:absolute;pointer-events:none;font-weight:1000;color:#fff8c9;text-shadow:0 2px 6px #28613c80;animation:floatUp .8s ease-out forwards;z-index:5}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-85px) scale(1.2)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff5b6;pointer-events:none;animation:spark .55s ease-out forwards;z-index:4}
+@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#24352b;color:white;padding:11px 16px;border-radius:99px;font-size:13px;font-weight:800;pointer-events:none;transition:.2s;z-index:10;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:650px){.upgrades{grid-template-columns:1fr 1fr}.hero{padding-top:28px}.garden-area{height:240px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="app">
+<header><div class="brand"><div class="brand-icon">🌱</div> Bloom Clicker</div><div class="pill">YOUR LITTLE GARDEN</div></header>
 <main>
-<h1>🌌 Tap Galaxy</h1>
-<p>Tap the planet and collect stardust!</p>
-<div class="score" aria-live="polite"><span id="score">0</span> ✨</div>
-<button id="tap" aria-label="Tap to earn one stardust">🪐</button>
-<div class="hint">Every tap gives you +1 stardust</div>
-<button id="reset" type="button">Reset score</button>
+<section class="hero" aria-label="Your garden">
+<div class="eyebrow">Your garden has grown</div>
+<div class="balance" id="petals">0</div>
+<div class="balance-label">✨ petals collected</div>
+<div class="garden-area" id="gardenArea">
+<button class="tap-button" id="tap" aria-label="Tap the flower to collect petals"><span>🌼</span></button>
+</div>
+<div class="tap-tip">Tap the flower to grow your garden!</div>
+</section>
+<section class="stats" aria-label="Garden statistics">
+<div class="stat"><strong id="perTap">1</strong><span>PETALS / TAP</span></div>
+<div class="stat"><strong id="perSec">0</strong><span>PETALS / SEC</span></div>
+<div class="stat"><strong id="totalTaps">0</strong><span>TOTAL TAPS</span></div>
+</section>
+<section>
+<div class="section-head"><div><h2>Garden upgrades</h2><p>Spend petals to grow faster.</p></div></div>
+<div class="upgrades" id="upgrades"></div>
+</section>
 </main>
+<footer><button id="reset" type="button">↻ Reset garden</button></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const scoreElement = document.getElementById('score');
-const tapButton = document.getElementById('tap');
-const resetButton = document.getElementById('reset');
-let score = 0;
-try {
-  const saved = Number(localStorage.getItem('tapGalaxySimpleScore'));
-  if (Number.isFinite(saved) && saved >= 0) score = Math.floor(saved);
-} catch {}
-function render() {
-  scoreElement.textContent = score.toLocaleString();
-  try { localStorage.setItem('tapGalaxySimpleScore', String(score)); } catch {}
+const $=id=>document.getElementById(id);
+const upgradeData=[
+ {id:"gloves",name:"Garden Gloves",icon:"🧤",desc:"+1 petal per tap",base:25,kind:"tap"},
+ {id:"sprinkler",name:"Tiny Sprinkler",icon:"💧",desc:"+1 petal every second",base:60,kind:"auto"},
+ {id:"sunlight",name:"Sunshine Boost",icon:"☀️",desc:"+2 petals per tap",base:150,kind:"tap2"}
+];
+const fresh=()=>({petals:0,taps:0,gloves:0,sprinkler:0,sunlight:0});
+let state=fresh(),toastTimer;
+try{
+ const saved=JSON.parse(localStorage.getItem("bloomClickerSave"));
+ if(saved&&typeof saved==="object"){
+  for(const k of Object.keys(state)){if(Number.isFinite(saved[k])&&saved[k]>=0)state[k]=Math.floor(saved[k]);}
+ }else{
+  const old=Number(localStorage.getItem("tapGalaxySimpleScore"));
+  if(Number.isFinite(old)&&old>0)state.petals=Math.floor(old);
+ }
+}catch{}
+const cost=u=>Math.floor(u.base*Math.pow(1.55,state[u.id]));
+const tapPower=()=>1+state.gloves+state.sunlight*2;
+const autoPower=()=>state.sprinkler;
+function save(){try{localStorage.setItem("bloomClickerSave",JSON.stringify(state));}catch{}}
+function fmt(n){return Math.floor(n).toLocaleString();}
+function render(){
+ $("petals").textContent=fmt(state.petals);
+ $("perTap").textContent=fmt(tapPower());
+ $("perSec").textContent=fmt(autoPower());
+ $("totalTaps").textContent=fmt(state.taps);
+ $("upgrades").innerHTML=upgradeData.map(u=>{
+  const price=cost(u),owned=state[u.id],afford=state.petals>=price;
+  return '<article class="upgrade"><div class="upgrade-icon">'+u.icon+'</div><div class="upgrade-info"><h3>'+u.name+'</h3><p>'+u.desc+'</p><div class="level">OWNED: '+owned+'</div></div><button class="buy" data-buy="'+u.id+'" '+(afford?'':'disabled')+'>BUY<small>🌸 '+fmt(price)+'</small></button></article>';
+ }).join("");
+ document.querySelectorAll("[data-buy]").forEach(btn=>btn.addEventListener("click",()=>buy(btn.dataset.buy)));
+ save();
 }
-tapButton.addEventListener('click', () => { score += 1; render(); });
-resetButton.addEventListener('click', () => {
-  if (confirm('Reset your score to zero?')) { score = 0; render(); }
+function showToast(message){
+ const el=$("toast");el.textContent=message;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1500);
+}
+function floatText(x,y,text){
+ const el=document.createElement("div");el.className="float";el.textContent=text;
+ el.style.left=x+"px";el.style.top=y+"px";$("gardenArea").appendChild(el);setTimeout(()=>el.remove(),850);
+}
+function sparks(x,y){
+ for(let i=0;i<7;i++){
+  const s=document.createElement("i");s.className="spark";
+  s.style.left=x+"px";s.style.top=y+"px";
+  s.style.setProperty("--x",(Math.random()*100-50)+"px");
+  s.style.setProperty("--y",(Math.random()*-90-15)+"px");
+  $("gardenArea").appendChild(s);setTimeout(()=>s.remove(),600);
+ }
+}
+$("tap").addEventListener("click",e=>{
+ const gain=tapPower();state.petals+=gain;state.taps++;
+ const area=$("gardenArea").getBoundingClientRect();
+ const x=e.clientX-area.left,y=e.clientY-area.top;
+ floatText(x,y,"+"+fmt(gain)+" 🌸");sparks(x,y);
+ render();
+});
+function buy(id){
+ const u=upgradeData.find(item=>item.id===id);if(!u)return;
+ const price=cost(u);if(state.petals<price)return;
+ state.petals-=price;state[id]++;
+ render();showToast(u.name+" upgraded!");
+}
+setInterval(()=>{if(autoPower()>0){state.petals+=autoPower();render();}},1000);
+$("reset").addEventListener("click",()=>{
+ if(confirm("Reset your petals and all upgrades? This cannot be undone.")){
+  state=fresh();render();showToast("Your garden is fresh again!");
+ }
 });
 render();
 </script>
