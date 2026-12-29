@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111d">
+<title>Survival Game — 3D Racing</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,Segoe UI,sans-serif}*{box-sizing:border-box}body{margin:0;background:#07111d;color:#f5f8ff;overflow:hidden}#game{position:fixed;inset:0}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none;padding:18px;display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 10px #000} .stat{background:#081522bb;border:1px solid #ffffff28;border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px);font-weight:800}.stat small{display:block;color:#a8bdd0;font-size:10px;letter-spacing:1.5px}.stat strong{font-size:24px;font-variant-numeric:tabular-nums}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#04101a55,#04101acc);padding:20px}#panel{width:min(440px,100%);text-align:center;padding:30px 24px;border:1px solid #7ce7ff55;border-radius:24px;background:linear-gradient(145deg,#142b3beF,#081522f2);box-shadow:0 25px 80px #0009}h1{margin:0;font-size:clamp(32px,8vw,54px);letter-spacing:-2px}h1 span{color:#65e4ff}.tag{color:#a9c2d5;font-size:13px;line-height:1.6;margin:12px 0 20px}.btn{pointer-events:auto;border:0;border-radius:12px;background:linear-gradient(135deg,#6cecff,#28a8d9);color:#062033;font-weight:950;font-size:15px;padding:14px 24px;cursor:pointer;box-shadow:0 7px 0 #12688c}.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #12688c}.keys{color:#91aabd;font-size:11px;line-height:1.8;margin-top:18px}#touch{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}#touch button{pointer-events:auto;width:68px;height:58px;border:1px solid #ffffff55;border-radius:16px;background:#092033aa;color:white;font-size:25px;font-weight:900;backdrop-filter:blur(8px);touch-action:none}#pause{position:fixed;top:18px;right:18px;pointer-events:auto;border:1px solid #ffffff55;border-radius:12px;background:#081522bb;color:white;padding:9px 13px;font-weight:800}#hint{position:fixed;bottom:95px;left:0;right:0;text-align:center;color:#c6d9e5;font-size:11px;pointer-events:none;text-shadow:0 2px 8px #000}@media(min-width:800px){#touch{display:none}#hint{bottom:24px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud"><div class="stat"><small>DISTANCE</small><strong id="score">0 m</strong></div><div class="stat"><small>BEST RUN</small><strong id="best">0 m</strong></div></div>
+<button id="pause" hidden>Ⅱ Pause</button>
+<div id="hint">Use ← → or A / D to change lanes · Avoid the traffic!</div>
+<div id="touch"><button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button></div>
+<div id="overlay"><section id="panel"><h1>SURVIVAL <span>RACE</span></h1><p class="tag">A 3D endless highway challenge.<br>Switch lanes, dodge traffic and survive as long as you can.</p><button class="btn" id="start">START ENGINE</button><div class="keys">KEYBOARD: ← → or A / D<br>MOBILE: tap the arrow buttons<br>Press P to pause</div></section></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.querySelector('#game'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),overlay=document.querySelector('#overlay'),startBtn=document.querySelector('#start'),pauseBtn=document.querySelector('#pause');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c6df);scene.fog=new THREE.Fog(0x91c6df,38,155);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);camera.position.set(0,6.7,11.5);camera.lookAt(0,0,-10);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdaf3ff,0x435b45,2));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-8,15,8);sun.castShadow=true;scene.add(sun);
+const mat=(color,roughness=.75)=>new THREE.MeshStandardMaterial({color,roughness});
+const roadMat=mat(0x303b48),lineMat=mat(0xe9f4ef),grassMat=mat(0x39734b),darkMat=mat(0x17232c);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(13,220),roadMat);road.rotation.x=-Math.PI/2;road.position.set(0,-.04,-82);road.receiveShadow=true;scene.add(road);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,240),grassMat);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.13,-82);ground.receiveShadow=true;scene.add(ground);
+const laneMarks=[];for(let z=-185;z<15;z+=9){for(const x of [-2.17,2.17]){const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,4.2),lineMat);m.position.set(x,.015,z);scene.add(m);laneMarks.push(m)}}
+const shoulder=[];for(const x of [-6.7,6.7]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.18,.45,220),mat(0xd5e0e6));rail.position.set(x,.2,-82);scene.add(rail);for(let z=-190;z<20;z+=12){const post=new THREE.Mesh(new THREE.BoxGeometry(.22,.8,.22),mat(0x73828d));post.position.set(x,.2,z);scene.add(post)}}
+function makeCar(color){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(1.45,.48,2.55),mat(color,.32));body.position.y=.65;body.castShadow=true;g.add(body);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.12,.57,1.25),mat(0x9bd9ec,.25));cabin.position.set(0,1.13,-.12);cabin.castShadow=true;g.add(cabin);const bumper=new THREE.Mesh(new THREE.BoxGeometry(1.38,.16,.18),mat(0x202a32));bumper.position.set(0,.48,1.28);g.add(bumper);for(const x of [-.77,.77])for(const z of [-.82,.82]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.15,16),mat(0x101419));w.rotation.z=Math.PI/2;w.position.set(x,.43,z);g.add(w)}for(const x of [-.47,.47]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.25,.13,.06),mat(0xffe7a0));lamp.position.set(x,.72,1.29);g.add(lamp)}return g}
+const player=makeCar(0x11b8ed);player.position.set(0,0,4);scene.add(player);
+const lanes=[-4.25,0,4.25];let lane=1,active=false,paused=false,elapsed=0,distance=0,speed=25,spawnTimer=0,objects=[];let best=Number(localStorage.getItem('survivalRaceBest')||0);bestEl.textContent=best+' m';
+const obstacleColors=[0xe64b4b,0xffb02e,0x9a78ef,0xe8edf3,0x37b66b];
+function spawnTraffic(){const l=Math.floor(Math.random()*3),car=makeCar(obstacleColors[Math.floor(Math.random()*obstacleColors.length)]);car.position.set(lanes[l],0,-115);car.scale.setScalar(.9+Math.random()*.15);scene.add(car);objects.push(car)}
+function move(dir){if(!active||paused)return;lane=Math.max(0,Math.min(2,lane+dir))}
+function endGame(){active=false;paused=false;pauseBtn.hidden=true;const final=Math.floor(distance);if(final>best){best=final;localStorage.setItem('survivalRaceBest',String(best));bestEl.textContent=best+' m'}overlay.style.display='grid';document.querySelector('#panel').innerHTML='<h1>RUN <span>OVER</span></h1><p class="tag">You survived <b>'+final+' metres</b>.<br>Best run: '+best+' m. Ready for another attempt?</p><button class="btn" id="start">RACE AGAIN</button><div class="keys">Dodge traffic by switching lanes.</div>';document.querySelector('#start').addEventListener('click',begin)}
+function begin(){objects.forEach(o=>scene.remove(o));objects=[];lane=1;player.position.x=0;distance=0;elapsed=0;speed=25;spawnTimer=0;scoreEl.textContent='0 m';active=true;paused=false;overlay.style.display='none';pauseBtn.hidden=false;pauseBtn.textContent='Ⅱ Pause'}
+function togglePause(){if(!active)return;paused=!paused;pauseBtn.textContent=paused?'▶ Resume':'Ⅱ Pause';if(paused){overlay.style.display='grid';document.querySelector('#panel').innerHTML='<h1>PAUSED</h1><p class="tag">Take a breather. Your race is waiting.</p><button class="btn" id="resume">RESUME RACE</button>';document.querySelector('#resume').addEventListener('click',togglePause)}else overlay.style.display='none'}
+startBtn.addEventListener('click',begin);pauseBtn.addEventListener('click',togglePause);
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.repeat)return;if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.key.toLowerCase()==='p')togglePause()});
+document.querySelector('#left').addEventListener('pointerdown',e=>{e.preventDefault();move(-1)});document.querySelector('#right').addEventListener('pointerdown',e=>{e.preventDefault();move(1)});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(active&&!paused){elapsed+=dt;speed=Math.min(48,25+elapsed*.48);distance+=speed*dt*.72;scoreEl.textContent=Math.floor(distance)+' m';player.position.x=THREE.MathUtils.damp(player.position.x,lanes[lane],12,dt);player.rotation.z=THREE.MathUtils.damp(player.rotation.z,(lanes[lane]-player.position.x)*-.045,8,dt);spawnTimer+=dt;if(spawnTimer>Math.max(.62,1.55-elapsed*.008)){spawnTraffic();spawnTimer=0}for(const m of laneMarks){m.position.z+=speed*dt;if(m.position.z>12)m.position.z-=198}for(let i=objects.length-1;i>=0;i--){const o=objects[i];o.position.z+=speed*dt;if(Math.abs(o.position.z-player.position.z)<1.85&&Math.abs(o.position.x-player.position.x)<1.25){endGame();break}if(o.position.z>15){scene.remove(o);objects.splice(i,1)}}}renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
