@@ -2,8 +2,8 @@
   <a href="https://tangelakecjs.github.io/My-game/">
     <img src="https://img.shields.io/badge/🖱️-CLICKER_GAME-16a34a?style=for-the-badge" />
   </a>
-  <a href="https://tangelakecjs.github.io/My-game/racing.html?v=5">
-    <img src="https://img.shields.io/badge/🏎️-F1_RACING_GAME-dc2626?style=for-the-badge" />
+  <a href="https://tangelakecjs.github.io/My-game/racing.html?v=6">
+    <img src="https://img.shields.io/badge/🏎️-F1_SIMULATOR-dc2626?style=for-the-badge" />
   </a>
 </p>
 
