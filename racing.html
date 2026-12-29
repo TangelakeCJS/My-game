@@ -20,14 +20,14 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=s=>document.querySelector(s),mount=$('#game'),overlay=$('#overlay'),panel=$('#panel'),pauseBtn=$('#pause');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bbbd0);scene.fog=new THREE.Fog(0x8bbbd0,90,210);
-const camera=new THREE.PerspectiveCamera( sixty=65,innerWidth/innerHeight,.1,500);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe4f6ff,0x3d5942,2.1));const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(-45,75,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
 const mat=(c,r=.72)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const grass=mat(0x39764b),asphalt=mat(0x30363d),white=mat(0xf4f4ec),red=mat(0xe33b42),kerbRed=mat(0xe63b42),kerbWhite=mat(0xf5f0e8),rubber=mat(0x101316),glass=mat(0x8ed7e8,.2);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.35;ground.receiveShadow=true;scene.add(ground);
 // Elliptical circuit: wide tarmac ring, striped kerbs, barriers and grandstands.
-const track=new THREE.Mesh(new THREE.RingGeometry(28,40,180),asphalt);track.rotation.x=-Math.PI/2;track.scale.z=.72;track.position.y=-.12;track.receiveShadow=true;scene.add(track);
+const track=new THREE.Mesh(new THREE.RingGeometry(28,40,180),asphalt);track.rotation.x=-Math.PI/2;track.scale.y=.72;track.position.y=-.12;track.receiveShadow=true;scene.add(track);
 const centerRX=34,centerRZ=24.48,innerRX=28,innerRZ=20.16,outerRX=40,outerRZ=28.8;
 function makeLoop(radiusX,radiusZ,y,material,tube=.22){const pts=[];for(let i=0;i<=240;i++){const a=i/240*Math.PI*2;pts.push(new THREE.Vector3(Math.sin(a)*radiusX,y,Math.cos(a)*radiusZ))}const curve=new THREE.CatmullRomCurve3(pts,true);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,480,tube,6,true),material);scene.add(mesh);return mesh}
 makeLoop(28.2,20.3,.03,kerbRed,.32);makeLoop(39.8,28.65,.03,white,.32);
