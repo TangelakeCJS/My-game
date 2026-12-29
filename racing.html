@@ -1,59 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d14"><title>Formula Sim — Racing Simulator</title><style>
-*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#080d14;color:#fff;font-family:Inter,system-ui,Arial}#game{position:fixed;inset:0}.hud{position:fixed;inset:12px 12px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.group{display:flex;gap:7px;flex-wrap:wrap}.metric,.panel{background:#09131ddd;border:1px solid #ffffff2b;border-radius:11px;backdrop-filter:blur(9px)}.metric{padding:8px 11px;min-width:66px}.metric small{display:block;font-size:9px;letter-spacing:1.3px;color:#aabaca;font-weight:900}.metric b{font-size:19px;font-variant-numeric:tabular-nums}.metric em{font-size:10px;color:#aabaca;font-style:normal}.controls{position:fixed;right:12px;top:100px;display:flex;gap:6px}.ui{pointer-events:auto;padding:9px 12px;border-radius:9px;border:1px solid #ffffff40;background:#101e2c;color:#fff;font-weight:800}#telemetry{position:fixed;bottom:12px;left:12px;padding:10px 13px;font-size:11px;line-height:1.8;color:#c7d3df}#telemetry b{color:white}#message{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap}#touch{position:fixed;bottom:18px;left:0;right:0;padding:0 14px;display:flex;justify-content:space-between;pointer-events:none}.tg{display:flex;gap:8px;pointer-events:auto}.tb{width:58px;height:55px;border-radius:13px;border:1px solid #ffffff55;background:#091827ed;color:white;font-size:20px;font-weight:900;touch-action:none}.pedal{width:68px;font-size:11px}.gas{background:#075b4c}.brake{background:#662b36}#overlay{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#050a12bb}#dialog{width:min(500px,100%);padding:25px;text-align:center}.eyebrow{color:#ff4254;font-size:10px;font-weight:950;letter-spacing:3px}h1{font-size:clamp(34px,8vw,52px);margin:10px 0}p{font-size:13px;line-height:1.65;color:#bdcad6}.primary{background:#ed3347;color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:950}.settings{display:flex;justify-content:center;gap:12px;margin:14px}.settings select{background:#152333;color:#fff;padding:6px;border:1px solid #ffffff40;border-radius:6px}@media(min-width:850px){#touch{display:none}}@media(max-width:600px){.metric{min-width:57px;padding:7px}.metric b{font-size:16px}#telemetry{bottom:80px}#message{display:none}}
-</style></head><body><div id="game"></div>
-<div class="hud"><div class="group"><div class="metric"><small>LAP</small><b id="lap">1 / 5</b></div><div class="metric"><small>SESSION</small><b id="clock">00:00</b></div></div><div class="group"><div class="metric"><small>SPEED</small><b><span id="speed">0</span><em> KM/H</em></b></div><div class="metric"><small>GEAR</small><b id="gear">N</b></div><div class="metric"><small>RPM</small><b id="rpm">900</b></div></div></div>
-<div class="controls"><button class="ui" id="camera">CHASE</button><button class="ui" id="pause">Ⅱ</button></div><div id="telemetry" class="panel">THROTTLE <b id="throttle">0%</b><br>BRAKE <b id="brakeRead">0%</b><br>LATERAL G <b id="gforce">0.0</b><br>TRACK <b id="surface">ASPHALT</b></div><div id="message">W / ↑ throttle · S / ↓ brake · A / D steer · SPACE handbrake · C camera · P pause</div>
-<div id="touch"><div class="tg"><button class="tb" id="left">◀</button><button class="tb" id="right">▶</button></div><div class="tg"><button class="tb pedal brake" id="brake">BRAKE</button><button class="tb pedal gas" id="gas">THROTTLE</button></div></div>
-<div id="overlay"><section id="dialog" class="panel"><div class="eyebrow">SINGLE SEATER • DRIVER TRAINING</div><h1>FORMULA <span style="color:#ff4254">SIM</span></h1><p>A rebuilt driving simulator with a dynamic vehicle model. Control throttle, braking, steering angle, gears and tyre grip. Brake before the corner, turn in smoothly, then accelerate on exit.</p><div class="settings"><label>Assist <select id="assist"><option value="1">Realistic</option><option value=".82">Assisted</option></select></label><label>Laps <select id="laps"><option>5</option><option>3</option><option>10</option></select></label></div><button class="primary" id="start">START SESSION</button><p style="font-size:11px">Keyboard: W/↑ throttle · S/↓ brake · A/D steer · Space handbrake<br>Mobile: hold pedals and steering buttons</p></section></div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const $=s=>document.querySelector(s),scene=new THREE.Scene();scene.background=new THREE.Color(0x91b5c6);scene.fog=new THREE.Fog(0x91b5c6,190,440);
-const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,1000),renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;$('#game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xeaf7ff,0x45513d,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-90,130,60);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),grass=mat(0x39764a),roadmat=mat(0x30343a),red=mat(0xe83a48),white=mat(0xf2f2ed),dark=mat(0x111820);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(900,900),grass);floor.rotation.x=-Math.PI/2;floor.position.y=-.5;floor.receiveShadow=true;scene.add(floor);
-// Purpose-built closed GP layout: long main straight, sweeping turns and a tight final sector.
-const knots=[[-110,-58],[-65,-70],[5,-70],[75,-64],[111,-43],[119,-10],[105,20],[78,31],[58,48],[65,70],[45,91],[5,94],[-30,80],[-48,55],[-82,48],[-112,25],[-122,-8],[-116,-38]];
-const spline=new THREE.CatmullRomCurve3(knots.map(p=>new THREE.Vector3(p[0],0,p[1])),true,'centripetal');
-const N=1000,pts=[],dist=[0];let length=0;for(let i=0;i<=N;i++){pts.push(spline.getPointAt(i/N));if(i){length+=pts[i].distanceTo(pts[i-1]);dist.push(length)}}
-function sample(s){s=((s%length)+length)%length;let lo=0,hi=N;while(lo<hi){let m=(lo+hi)>>1;if(dist[m]<s)lo=m+1;else hi=m}let i=Math.max(1,lo),f=(s-dist[i-1])/(dist[i]-dist[i-1]),p=pts[i-1].clone().lerp(pts[i],f),t=pts[i].clone().sub(pts[i-1]).normalize();return{p,t,n:new THREE.Vector3(-t.z,0,t.x)}}
-const W=18,v=[],idx=[];for(let i=0;i<=N;i++){let t=pts[Math.min(N,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize(),n=new THREE.Vector3(-t.z,0,t.x);for(let side of [-1,1]){let q=pts[i].clone().addScaledVector(n,side*W/2);v.push(q.x,-.08,q.z)}if(i<N){let j=i*2;idx.push(j,j+2,j+1,j+1,j+2,j+3)}}
-let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();let road=new THREE.Mesh(g,roadmat);road.receiveShadow=true;scene.add(road);
-for(let side of [-1,1]){let line=[];for(let i=0;i<=N;i++){let a=sample(length*i/N),q=a.p.clone().addScaledVector(a.n,side*(W/2+.15));q.y=.02;line.push(q)}scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line,true),N,.24,6,true),side<0?red:white))}
-for(let i=0;i<260;i+=2){let a=sample(length*i/260);for(let side of [-1,1]){let q=a.p.clone().addScaledVector(a.n,side*(W/2-.5)),b=new THREE.Mesh(new THREE.BoxGeometry(1.3,.12,.7),i%4?red:white);b.position.set(q.x,.03,q.z);b.rotation.y=Math.atan2(-a.t.x,-a.t.z);scene.add(b)}}
-for(let i=0;i<56;i++){let a=sample(length*i/56),q=a.p.clone().addScaledVector(a.n,(i%2?1:-1)*(W/2+3)),b=new THREE.Mesh(new THREE.BoxGeometry(4,.9,.65),i%2?white:red);b.position.set(q.x,.25,q.z);b.rotation.y=Math.atan2(-a.t.x,-a.t.z);scene.add(b)}
-let start=sample(0),finishLine=new THREE.Mesh(new THREE.BoxGeometry(W,.04,1.4),white);finishLine.position.set(start.p.x,.02,start.p.z);finishLine.rotation.y=Math.atan2(-start.t.x,-start.t.z);scene.add(finishLine);
-for(let i=0;i<38;i++){let a=sample(length*i/38),q=a.p.clone().addScaledVector(a.n,(i%2?1:-1)*(W/2+24)),tr=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2.5,7),mat(0x75523b)),tree=new THREE.Mesh(new THREE.ConeGeometry(2,5,8),mat(0x205b39));tr.position.set(q.x,1,q.z);tree.position.set(q.x,4,q.z);scene.add(tr,tree)}
-// Formula car, wheel assemblies and cockpit silhouette.
-const car=new THREE.Group();scene.add(car);function box(w,h,d,c,x,y,z){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,.35));m.position.set(x,y,z);m.castShadow=true;car.add(m);return m}
-box(1.65,.28,3.4,0xe52c40,0,.65,0);box(1.9,.16,.85,0x171d25,0,.48,-1.65);box(.16,.34,1,0x171d25,-.85,.48,-1.65);box(.16,.34,1,0x171d25,.85,.48,-1.65);let nose=new THREE.Mesh(new THREE.ConeGeometry(.35,2.3,5),mat(0xe52c40,.35));nose.rotation.x=-Math.PI/2;nose.position.set(0,.58,-2.15);car.add(nose);box(1.45,.18,.55,0x171d25,0,1.15,1.55);box(.13,.8,.35,0x171d25,-.65,.85,1.55);box(.13,.8,.35,0x171d25,.65,.85,1.55);
-let cockpit=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),mat(0x111820,.2));cockpit.scale.set(1,.65,1.2);cockpit.position.set(0,.94,.05);car.add(cockpit);let wheels=[];for(let x of [-1,1])for(let z of [-1.12,1.15]){let w=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.3,24),dark);w.rotation.z=Math.PI/2;w.position.set(x*.94,.43,z);car.add(w);wheels.push(w)}
-const keys={throttle:false,brake:false,left:false,right:false,hand:false};function hold(id,k){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=true});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))}
-hold('#gas','throttle');hold('#brake','brake');hold('#left','left');hold('#right','right');
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='w'||k==='arrowup')keys.throttle=true;if(k==='s'||k==='arrowdown')keys.brake=true;if(k==='a'||k==='arrowleft')keys.left=true;if(k==='d'||k==='arrowright')keys.right=true;if(k===' ')keys.hand=true;if(k==='p'&&!e.repeat)pause();if(k==='c')cameraMode()});
-addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')keys.throttle=false;if(k==='s'||k==='arrowdown')keys.brake=false;if(k==='a'||k==='arrowleft')keys.left=false;if(k==='d'||k==='arrowright')keys.right=false;if(k===' ')keys.hand=false});
-let progress=0,offset=0,heading=0,speed=0,steer=0,gear=1,rpm=900,elapsed=0,lap=0,laps=5,active=false,paused=false,assist=1,cam=0,lapStart=0,lapTimes=[];
-const clamp=THREE.MathUtils.clamp,damp=THREE.MathUtils.damp;
-function place(){let a=sample(progress),p=a.p.clone().addScaledVector(a.n,offset);car.position.set(p.x,0,p.z);car.rotation.y=Math.atan2(-a.t.x,-a.t.z)+heading;wheels.forEach((w,i)=>{if(i<2)w.rotation.y=steer})}
-function time(t){return Math.floor(t/60).toString().padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0')}
-function hud(){let kmh=Math.round(speed*3.6);$('#speed').textContent=kmh;$('#gear').textContent=speed<.5?'N':gear;$('#rpm').textContent=Math.round(rpm).toLocaleString();$('#lap').textContent=Math.min(lap+1,laps)+' / '+laps;$('#clock').textContent=time(elapsed);$('#throttle').textContent=(keys.throttle?100:0)+'%';$('#brakeRead').textContent=(keys.brake?100:0)+'%';$('#gforce').textContent=(Math.abs(speed*speed*Math.tan(steer)/2.7/9.81)).toFixed(1)+' G';$('#surface').textContent=Math.abs(offset)>W/2-1?'RUN-OFF':'ASPHALT'}
-function overlay(title,body,label,fn){$('#dialog').innerHTML='<div class="eyebrow">FORMULA SIM</div><h1>'+title+'</h1><p>'+body+'</p><button class="primary" id="again">'+label+'</button>';$('#again').onclick=fn;$('#overlay').style.display='grid'}
-function startSession(){assist=Number($('#assist').value);laps=Number($('#laps').value);progress=0;offset=0;heading=0;speed=0;steer=0;gear=1;rpm=900;elapsed=0;lap=0;lapStart=0;lapTimes=[];active=true;paused=false;$('#overlay').style.display='none';place();hud()}
-function pause(){if(!active)return;paused=!paused;if(paused)overlay('PAUSED','Session paused.','RESUME',()=>{paused=false;$('#overlay').style.display='none'});else $('#overlay').style.display='none'}
-function cameraMode(){cam=(cam+1)%3;$('#camera').textContent=['CHASE','TV','HOOD'][cam]}
-function finish(){active=false;let best=Math.min(...lapTimes);overlay('SESSION COMPLETE','Best lap: <b>'+time(best)+'</b><br>Total time: <b>'+time(elapsed)+'</b>','DRIVE AGAIN',startSession)}
-$('#start').onclick=startSession;$('#pause').onclick=pause;$('#camera').onclick=cameraMode;
-let last=performance.now();function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.035);last=now;
-if(active&&!paused){elapsed+=dt;let gas=keys.throttle?1:0,br=keys.brake?1:0,input=(keys.right?1:0)-(keys.left?1:0);
-const ratios=[0,105,155,205,250,295,340],max=340/3.6;let drive=gas*(gear===1?10.5:8.5)*(1-speed/max*.62),brakeForce=br*(17+speed*.045),drag=.42*speed+.012*speed*speed+.16;speed=clamp(speed+(drive-brakeForce-drag-(keys.hand?9:0))*dt,0,max);
-let targetRpm=900+speed*3.6/(ratios[gear]||105)*6500;if(targetRpm>8800&&gear<6)gear++;if(targetRpm<3300&&gear>1)gear--;rpm=clamp(900+speed*3.6/(ratios[gear]||105)*6500,900,12000);
-let maxSteer=THREE.MathUtils.degToRad(25)*(1-.48*clamp(speed/85,0,1));steer=damp(steer,input*maxSteer,5.5,dt);
-let a=sample(progress),b=sample(progress+1),curvature=Math.atan2(a.t.x*b.t.z-a.t.z*b.t.x,a.t.x*b.t.x+a.t.z*b.t.z);
-let yawRate=speed/2.7*Math.tan(steer)*assist,progressRate=speed*Math.cos(heading);heading=clamp(heading+(yawRate-curvature*progressRate)*dt,-1.5,1.5);offset+=speed*Math.sin(heading)*dt;
-if(Math.abs(offset)>W/2-1){speed=Math.max(0,speed-(3.5+speed*.09)*dt);offset=clamp(offset,-W/2-5,W/2+5);heading*=Math.exp(-.7*dt)}
-progress+=Math.max(0,progressRate)*dt;if(progress>=length){progress-=length;lap++;lapTimes.push(elapsed-lapStart);lapStart=elapsed;if(lap>=laps)finish()}
-place();hud()}
-if(cam===0){let p=car.localToWorld(new THREE.Vector3(0,5.2,11.5));camera.position.lerp(p,1-Math.exp(-4.5*dt));camera.lookAt(car.localToWorld(new THREE.Vector3(0,1,-13)))}else if(cam===1){let p=car.localToWorld(new THREE.Vector3(0,10,17));camera.position.lerp(p,1-Math.exp(-3*dt));camera.lookAt(car.position)}else{let p=car.localToWorld(new THREE.Vector3(0,1.55,-.1));camera.position.lerp(p,1-Math.exp(-10*dt));camera.lookAt(car.localToWorld(new THREE.Vector3(0,1.35,-25)))}
-renderer.render(scene,camera)}
-place();requestAnimationFrame(frame);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f7e9d8"><title>Little Paws — Pet Game</title>
+<style>
+:root{--ink:#493c39;--muted:#887a72;--cream:#fffaf3;--pink:#f4a6a6;--green:#a8c9a0;--line:#eadfd2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f8e9dc,#e7f0df);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh;padding:18px}
+main{width:min(760px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}.brand{font-weight:1000;letter-spacing:1px;font-size:19px}.day{background:#fff9;padding:9px 13px;border:1px solid #fff;border-radius:99px;font-size:12px;font-weight:800}
+.card{background:#fffaf0eF;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 35px #775a3b18;padding:18px;margin-bottom:14px}
+.pet-area{position:relative;overflow:hidden;min-height:280px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 76%,#d9e9c9 0 28%,transparent 29%),linear-gradient(#d8eaf0,#f8e9d9);border-radius:20px}
+.sun{position:absolute;width:65px;height:65px;border-radius:50%;background:#ffe6a2;right:12%;top:12%}.cloud{position:absolute;color:#fff;font-size:48px;opacity:.8}.c1{left:8%;top:17%}.c2{right:13%;top:43%;font-size:32px}
+.pet{font-size:clamp(105px,25vw,155px);filter:drop-shadow(0 12px 5px #5b493526);z-index:1;transform-origin:50% 85%;animation:bob 2.8s ease-in-out infinite;user-select:none}.pet.play{animation:hop .45s ease-in-out 3}.pet.sleep{transform:rotate(12deg);animation:none}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes hop{50%{transform:translateY(-35px) rotate(12deg)}}
+.pet-name{font-size:22px;font-weight:1000;text-align:center;margin:14px 0 2px}.mood{text-align:center;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px}.stat-head{display:flex;justify-content:space-between;font-size:12px;font-weight:850;margin-bottom:6px}.track{height:11px;background:#eee6dc;border-radius:99px;overflow:hidden}.fill{height:100%;width:70%;border-radius:99px;transition:width .25s}.hunger{background:#e9b45e}.happy{background:#ef9da9}.energy{background:#8eb7df}.clean{background:#8fbe9a}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action{border:0;border-radius:16px;padding:13px 5px;background:#f5e8dc;color:var(--ink);font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:transform .12s,filter .12s}.action:active{transform:scale(.95)}.action .emoji{display:block;font-size:25px;margin-bottom:5px}.action:disabled{opacity:.4;filter:grayscale(1)}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}button{font-family:inherit}.small{border:1px solid var(--line);background:#fff8;padding:8px 12px;border-radius:99px;color:var(--ink);font-weight:800}.toast{min-height:20px;text-align:center;color:#8c6659;font-weight:800;font-size:13px;margin-top:10px}
+.modal{position:fixed;inset:0;background:#463b35a8;display:grid;place-items:center;padding:20px}.dialog{width:min(390px,100%);background:var(--cream);border-radius:24px;padding:24px;text-align:center}.choices{display:flex;justify-content:center;gap:12px;margin:18px}.choice{font-size:46px;border:2px solid transparent;background:#f5e8dc;border-radius:18px;padding:12px}.choice.selected{border-color:#d58d87;background:#fff0e9}.dialog input{padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;width:100%;text-align:center}.primary{margin-top:14px;background:#d98e86;color:white;border:0;padding:13px 25px;border-radius:99px;font-weight:950;font-size:14px}
+@media(max-width:430px){body{padding:12px}.card{padding:14px;border-radius:20px}.actions{gap:6px}.action{padding:11px 2px;font-size:11px}.stat-head{font-size:11px}.pet-area{min-height:245px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">🐾 LITTLE PAWS</div><div class="day" id="day">DAY 1</div></header>
+<section class="card">
+ <div class="pet-area"><div class="sun"></div><div class="cloud c1">☁</div><div class="cloud c2">☁</div><div class="pet" id="pet">🐱</div></div>
+ <div class="pet-name" id="petName">Mochi</div><div class="mood" id="mood">Your new friend is happy to see you!</div>
+</section>
+<section class="card"><div class="stats">
+ <div><div class="stat-head"><span>🍎 Hunger</span><span id="hungerN">80%</span></div><div class="track"><div class="fill hunger" id="hunger"></div></div></div>
+ <div><div class="stat-head"><span>💗 Happiness</span><span id="happyN">85%</span></div><div class="track"><div class="fill happy" id="happy"></div></div></div>
+ <div><div class="stat-head"><span>⚡ Energy</span><span id="energyN">90%</span></div><div class="track"><div class="fill energy" id="energy"></div></div></div>
+ <div><div class="stat-head"><span>🫧 Cleanliness</span><span id="cleanN">90%</span></div><div class="track"><div class="fill clean" id="clean"></div></div></div>
+ </div></section>
+<section class="card"><div class="actions">
+ <button class="action" id="feed"><span class="emoji">🥣</span>FEED</button>
+ <button class="action" id="play"><span class="emoji">🧶</span>PLAY</button>
+ <button class="action" id="wash"><span class="emoji">🛁</span>WASH</button>
+ <button class="action" id="sleep"><span class="emoji">🛏️</span>REST</button>
+ </div><div class="toast" id="toast">Take good care of your little friend!</div></section>
+<footer class="card bottom"><span>🌼 A little love goes a long way.</span><button class="small" id="rename">✏️ Rename pet</button><button class="small" id="reset">↻ New pet</button></footer>
+</main>
+<div class="modal" id="welcome"><div class="dialog"><div style="font-size:48px">🐾</div><h2>Meet your new pet!</h2><p>Choose a friend and give them a name. Look after their needs every day.</p><div class="choices"><button class="choice selected" data-pet="🐱">🐱</button><button class="choice" data-pet="🐶">🐶</button><button class="choice" data-pet="🐰">🐰</button></div><input id="nameInput" maxlength="16" placeholder="Your pet's name" value="Mochi"><br><button class="primary" id="adopt">ADOPT MY PET</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={pet:"🐱",name:"Mochi",day:1,hunger:80,happy:85,energy:90,clean:90,last:Date.now()};
+let state;try{state={...defaults,...JSON.parse(localStorage.getItem("littlePawsSave")||"{}")}}catch{state={...defaults}}
+let selected=state.pet, sleeping=false;
+function save(){state.last=Date.now();try{localStorage.setItem("littlePawsSave",JSON.stringify(state))}catch{}}
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
+function mood(){if(sleeping)return "Zzz... sweet dreams!";if(state.hunger<25)return "A little hungry...";if(state.energy<20)return "Feeling sleepy...";if(state.clean<25)return "Could use a bath!";if(state.happy<30)return "Could use some playtime.";return "Your little friend is happy to see you!"}
+function render(){ $("pet").textContent=state.pet;$("petName").textContent=state.name;$("day").textContent="DAY "+state.day;$("mood").textContent=mood();for(let k of ["hunger","happy","energy","clean"]){$(k).style.width=state[k]+"%";$(k+"N").textContent=state[k]+"%"}$("pet").className="pet"+(sleeping?" sleep":"");$("sleep").innerHTML='<span class="emoji">'+(sleeping?"☀️":"🛏️")+'</span>'+(sleeping?"WAKE UP":"REST")}
+function say(t){$("toast").textContent=t;render();save()}
+function action(kind){if(kind!=="sleep"&&sleeping){say("Wake your pet up first!");return}
+if(kind==="feed"){if(state.hunger>94){say(state.name+" is full already!");return}state.hunger=clamp(state.hunger+28);state.happy=clamp(state.happy+5);say("Yum! "+state.name+" enjoyed the food. 🥣")}
+if(kind==="play"){if(state.energy<18){say(state.name+" is too tired to play. Let them rest!");return}state.happy=clamp(state.happy+24);state.energy=clamp(state.energy-17);state.hunger=clamp(state.hunger-8);$("pet").classList.add("play");setTimeout(()=>$("pet").classList.remove("play"),1400);say("Wheee! That was fun! 🧶")}
+if(kind==="wash"){state.clean=clamp(state.clean+38);state.happy=clamp(state.happy-2);say("All fresh and clean! 🫧")}
+if(kind==="sleep"){sleeping=true;state.energy=clamp(state.energy+28);state.hunger=clamp(state.hunger-5);say(state.name+" is having a little nap.")}
+}
+["feed","play","wash"].forEach(k=>$(k).onclick=()=>action(k));
+$("sleep").onclick=()=>{if(sleeping){sleeping=false;say(state.name+" is wide awake! ☀️")}else action("sleep")};
+$("rename").onclick=()=>{let n=prompt("What would you like to call your pet?",state.name);if(n&&n.trim()){state.name=n.trim().slice(0,16);say("Hello, "+state.name+"! 💛")}};
+$("reset").onclick=()=>{if(confirm("Start a new pet? Your current pet save will be replaced.")){localStorage.removeItem("littlePawsSave");state={...defaults,last:Date.now()};sleeping=false;$("welcome").style.display="grid";$("nameInput").value="Mochi";selected="🐱";document.querySelectorAll(".choice").forEach(b=>b.classList.toggle("selected",b.dataset.pet===selected));render()}};
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{selected=b.dataset.pet;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b))});
+$("adopt").onclick=()=>{state.pet=selected;state.name=$("nameInput").value.trim().slice(0,16)||"Mochi";$("welcome").style.display="none";say("A new adventure with "+state.name+" begins! 🐾")};
+if(!localStorage.getItem("littlePawsSave"))$("welcome").style.display="grid";else $("welcome").style.display="none";
+let passed=Math.min(12,Math.floor((Date.now()-(state.last||Date.now()))/60000));if(passed>0){state.hunger=clamp(state.hunger-passed*2);state.happy=clamp(state.happy-passed);state.energy=clamp(state.energy-passed);state.clean=clamp(state.clean-passed);state.day+=Math.floor(passed/6);save()}
+render();setInterval(()=>{if(!sleeping){state.hunger=clamp(state.hunger-.35);state.happy=clamp(state.happy-.18);state.energy=clamp(state.energy-.16);state.clean=clamp(state.clean-.12)}else{state.energy=clamp(state.energy+2.2);state.hunger=clamp(state.hunger-.12)}render();save()},10000);
 </script></body></html>
