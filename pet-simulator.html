@@ -89,7 +89,6 @@ document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.quer
 $("sortPower").onclick=()=>{collectionSort="power";renderInventory()};$("sortRarity").onclick=()=>{collectionSort="rarity";renderInventory()};$("sortName").onclick=()=>{collectionSort="name";renderInventory()};$("sortNewest").onclick=()=>{collectionSort="newest";renderInventory()};
 $("inventory").onclick=e=>{const b=e.target.closest("[data-equip]");if(!b)return;const p=state.pets.find(x=>x.id===Number(b.dataset.equip));if(!p)return;if(p.equipped){p.equipped=false}else{if(equipped().length>=3){say("Your team is full! Unequip a pet first.");return}p.equipped=true}render();save()};
 $("hatchOkay").onclick=()=>$("hatchModal").hidden=true;
-$("teamToggle").onclick=()=>{const panel=$("teamPanel"),collapsed=panel.classList.toggle("collapsed");$("teamToggle").setAttribute("aria-expanded",String(!collapsed));$("teamChevron").textContent=collapsed?"▼":"▲"};
 $("openPets").onclick=()=>document.querySelector("[data-page=pets]").click();
 $("startGame").onclick=()=>{$("introModal").hidden=true;try{localStorage.setItem("petWorldsIntroSeen","yes")}catch{}};
 setInterval(tick,100);render();
