@@ -82,7 +82,7 @@ const defs=[
 {id:"timeWarp",name:"Time Warp",icon:"⏳",desc:"Increase your passive production.",base:80000000000,growth:1.4,type:"auto",power:5200000000},
 {id:"galaxyCore",name:"Galaxy Core",icon:"🌌",desc:"A galaxy-sized production network.",base:400000000000,growth:1.42,type:"auto",power:32000000000},
 {id:"infinityTap",name:"Infinity Tap",icon:"♾️",desc:"Massively increase tap strength.",base:80000000000,growth:1.43,type:"tap",power:250},
-{id:"singularity",name:"Coin Singularity",icon:"🕳️",desc:"An extraordinary source of passive Coins.",base:2000000000000,growth:1.45,type:"auto",power:200000000000}
+{id:"singularity",name:"Coin Singularity",icon:"🕳️",desc:"An extraordinary source of passive Coins.",base:2000000000000,growth:1.45,type:"auto",power:200000000000},{id:"voidEngine",name:"Void Engine",icon:"🌀",desc:"Draw endless Coins from a distant dimension.",base:12000000000000,growth:1.46,type:"auto",power:900000000000},{id:"quantumGloves",name:"Quantum Gloves",icon:"🧤",desc:"Make every tap echo with quantum energy.",base:5000000000000,growth:1.44,type:"tap",power:1200},{id:"multiverse",name:"Multiverse Mint",icon:"🌐",desc:"Build a network of coin-producing universes.",base:80000000000000,growth:1.48,type:"auto",power:6500000000000}
 ];
 const fresh=()=>({coins:0,lifetime:0,taps:0,best:0,autoClicks:0,highest:0,play:0,gems:0,rebirths:0,areas:[0],perks:{tap:0,auto:0,start:0,critical:0,combo:0,fortune:0},combo:0,lastTap:0,levels:{},settings:{theme:"dark",format:"short",autosave:true,sound:true,music:false},lastSeen:Date.now(),dailyDate:"",dailyStreak:0});
 let s=fresh(),buyMode="1",lastSave=0,toastTimer,acc=0,lastTick=Date.now(),lastShopRender=0,shopDirty=true;
