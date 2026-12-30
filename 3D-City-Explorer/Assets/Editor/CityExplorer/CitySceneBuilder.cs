@@ -26,6 +26,9 @@ public static class CitySceneBuilder
             new EditorBuildSettingsScene(scenePath, true)
         };
 
+        PlayerSettings.productName = "3D City Explorer";
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+
         AssetDatabase.Refresh();
         EditorUtility.DisplayDialog("3D City Explorer", "Demo scene created at " + scenePath + ". Open it and press Play.", "OK");
     }
