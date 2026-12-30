@@ -26,6 +26,7 @@ namespace CityExplorer
 
             Vector3 target = player.transform.position + Vector3.up * (firstPerson ? 1.55f : 1.35f);
             cameraPivot.position = target;
+            cameraPivot.rotation = player.transform.rotation;
             if (firstPerson)
             {
                 gameCamera.transform.localPosition = Vector3.zero;
@@ -45,7 +46,7 @@ namespace CityExplorer
 
         private void BuildCity()
         {
-            CreatePrimitive(PrimitiveType.Plane, "City Ground", new Vector3(0f, -0.12f, 0f), new Vector3(16f, 1f, 16f), new Color(0.27f, 0.36f, 0.29f));
+            CreatePrimitive(PrimitiveType.Plane, "City Ground", new Vector3(0f, -0.12f, 0f), new Vector3(24f, 1f, 24f), new Color(0.27f, 0.36f, 0.29f));
 
             // Main crossing roads.
             CreatePrimitive(PrimitiveType.Cube, "North-South Road", new Vector3(0f, -0.035f, 0f), new Vector3(9f, 0.08f, 220f), new Color(0.12f, 0.13f, 0.15f));
@@ -95,6 +96,12 @@ namespace CityExplorer
                 CreatePrimitive(PrimitiveType.Cylinder, "Street Lamp Pole", new Vector3(7f, 2.2f, z), new Vector3(0.08f, 2.2f, 0.08f), new Color(0.18f, 0.19f, 0.2f));
                 CreatePrimitive(PrimitiveType.Cube, "Street Lamp Head", new Vector3(7f, 4.4f, z), new Vector3(0.8f, 0.12f, 0.25f), new Color(0.95f, 0.84f, 0.55f));
             }
+
+            GameObject sunObject = new GameObject("City Sun");
+            Light sun = sunObject.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.intensity = 1.15f;
+            sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
             RenderSettings.ambientLight = new Color(0.62f, 0.66f, 0.72f);
             RenderSettings.fog = true;
@@ -187,6 +194,13 @@ namespace CityExplorer
             firstPerson = !firstPerson;
             if (gameCamera != null)
                 gameCamera.transform.localPosition = firstPerson ? Vector3.zero : new Vector3(0f, 1f, -5.2f);
+
+            if (player != null)
+            {
+                Renderer[] visuals = player.GetComponentsInChildren<Renderer>();
+                foreach (Renderer visual in visuals)
+                    visual.enabled = !firstPerson;
+            }
         }
 
         private GameObject CreatePrimitive(PrimitiveType type, string objectName, Vector3 position, Vector3 scale, Color color)
