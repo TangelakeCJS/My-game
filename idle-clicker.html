@@ -593,6 +593,8 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 /* Keep the coin at the true viewport centre during its dedicated scene. */
 .rebirth-stage{top:50%!important;transition:opacity .42s ease,visibility .42s ease}
 .rebirth-transition.loading-stage .rebirth-stage{opacity:0;visibility:hidden}
+/* Once the old coin breaks, keep the reconstruction stage visible above the app and navigation. */
+.rebirth-transition.active:not(.loading-stage) .rebirth-stage{opacity:1!important;visibility:visible!important;display:grid!important}
 .rebirth-transition.active{touch-action:none!important}
 
 
@@ -1206,7 +1208,10 @@ async function playRebirthTransition(){
   stage.classList.remove("cracking");
   stage.classList.add("new-coin-mode","scraps-visible");
   tapTarget.disabled=true;
-  copy.classList.add("visible");overlay.classList.add("loading-stage");
+  copy.classList.add("visible");
+  /* The loading-stage CSS intentionally hides the coin stage. Do not apply it during reconstruction. */
+  overlay.classList.remove("loading-stage");
+  stage.style.setProperty("opacity","1","important");stage.style.setProperty("visibility","visible","important");
   message.textContent="COIN CORE SHATTERED";
   const coinPieces=[...newCoin.querySelectorAll(".rebirth-new-coin-pieces i")];
   newCoin.classList.remove("visible","complete");
