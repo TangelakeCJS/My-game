@@ -25,7 +25,7 @@ button:active{background:#2563eb}
 #help h1{margin:0 0 8px;font-size:24px}#help p{color:#cbd5e1;font-size:14px;line-height:1.5}
 #start{background:#2563eb;padding:0 24px;min-height:48px;font-size:14px}
 @media(min-width:800px){#stick{width:145px;height:145px}#nub{left:43px;top:43px}}
-</style>
+#hud .world-ui{position:absolute;left:12px;top:60px;display:flex;gap:8px;pointer-events:auto}.world-ui .panel{font-size:12px;line-height:1.5}#mini{width:132px;height:132px;background:#142234;border-radius:10px}#world-actions{position:absolute;right:12px;bottom:146px;display:flex;flex-direction:column;gap:6px;pointer-events:auto}#world-actions button{min-height:38px;padding:0 10px;border-radius:10px}#toast{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);opacity:0;transition:opacity .2s}#pausePanel{position:fixed;inset:0;background:#080e19cc;display:none;place-items:center;pointer-events:auto;z-index:5}#pausePanel section{background:#152137;border-radius:18px;padding:22px;text-align:center}#pausePanel button{padding:0 15px;min-height:42px}</style>
 </head>
 <body>
 <div id="game"></div>
@@ -44,6 +44,7 @@ button:active{background:#2563eb}
   </div>
  </div>
 </div>
+<div class="world-ui"><div class="panel"><canvas id="mini" width="132" height="132"></canvas></div><div class="panel">CASH <b id="cash">$1,200</b><br><span id="objective">Meet Mira at the plaza.</span><br><small id="district">CENTRAL DISTRICT</small></div></div><div id="world-actions"><button id="missionBtn">START DELIVERY</button><button id="weatherBtn">WEATHER: CLEAR</button></div><div id="toast" class="panel"></div><div id="pausePanel"><section><h2>Paused</h2><p>Progress saves automatically.</p><button id="resumeBtn">RESUME</button><button id="saveBtn">SAVE</button></section></div>
 <div id="help">
  <h1>3D City Explorer</h1>
  <p>Explore a small 3D city. Move with the joystick, hold RUN to move faster, tap JUMP, and switch between first-person and third-person views.</p>
@@ -111,15 +112,31 @@ renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX<innerWidth*.
 renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=clamp(pitch+dy*.003,-.75,.55)});
 renderer.domElement.addEventListener('pointerup',()=>lookId=null);renderer.domElement.addEventListener('pointercancel',()=>lookId=null);
 document.querySelector('#start').onclick=()=>{document.querySelector('#help').remove();started=true};
+
+const saveKey='harborlight-save-v1';let profile={};try{profile=JSON.parse(localStorage.getItem(saveKey)||'{}')}catch{}
+let cash=Number.isFinite(profile.cash)?profile.cash:1200,mission=profile.mission||'meet',weather=0,elapsed=0,driving=false,paused=false,carSpeed=0,carYaw=0,timer=0,toastTime=0,autoSave=0;
+const hudCash=document.querySelector('#cash'),objective=document.querySelector('#objective'),district=document.querySelector('#district'),mini=document.querySelector('#mini'),mc=mini.getContext('2d');
+const say=(t)=>{const q=document.querySelector('#toast');q.textContent=t;q.style.opacity=1;toastTime=2.5};
+function save(){localStorage.setItem(saveKey,JSON.stringify({cash,mission,x:player.position.x,z:player.position.z}))}
+function setCash(n){cash=n;hudCash.textContent='$'+cash.toLocaleString();save()}
+if(Number.isFinite(profile.x)&&Number.isFinite(profile.z))player.position.set(clamp(profile.x,-160,160),0,clamp(profile.z,-160,160));setCash(cash);
+const ride=new THREE.Group();scene.add(ride);const shell=new THREE.Mesh(new THREE.BoxGeometry(2.15,.8,4.1),new THREE.MeshStandardMaterial({color:0xe1a33a,metalness:.18,roughness:.45}));shell.position.y=.72;ride.add(shell);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.6,.65,1.8),mats.glass);cabin.position.set(0,1.4,-.15);ride.add(cabin);for(const x of [-.95,.95])for(const z of [-1.3,1.3]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,10),mats.dark);w.rotation.z=Math.PI/2;w.position.set(x,.35,z);ride.add(w)}ride.visible=false;
+const walkers=[];for(let i=0;i<18;i++){const n=new THREE.Group(),shirt=new THREE.Mesh(new THREE.CapsuleGeometry(.26,.6,3,6),new THREE.MeshStandardMaterial({color:[0x4caf96,0xd97667,0x8f78d0,0xd4bc65][i%4]})),face=new THREE.Mesh(new THREE.SphereGeometry(.22,8,7),skin);shirt.position.y=1.05;face.position.y=1.65;n.add(shirt,face);let a=Math.random()*6.28,r=26+Math.random()*125;n.position.set(Math.cos(a)*r,0,Math.sin(a)*r);n.userData={a,s:1+Math.random()};scene.add(n);walkers.push(n)}
+const traffic=[];for(let i=0;i<6;i++){const t=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.6,3.4),new THREE.MeshStandardMaterial({color:[0x5795bb,0x9a6d79,0x79a66b][i%3]}));b.position.y=.6;t.add(b);t.userData={lane:i%2?34:-34,p:i*53-150,s:5+i%3};scene.add(t);traffic.push(t)}
+const target=new THREE.Mesh(new THREE.TorusGeometry(2,.2,8,24),new THREE.MeshBasicMaterial({color:0xffd65a}));target.rotation.x=Math.PI/2;target.position.set(-70,.25,70);scene.add(target);
+const keys={};addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'){driving=!driving;if(driving){ride.position.copy(player.position);ride.position.y=0;carYaw=player.rotation.y;say('Entered the car · WASD to drive')}else{player.position.x=ride.position.x+2;player.position.z=ride.position.z;say('Back on foot')}}if(k==='escape'){paused=!paused;document.querySelector('#pausePanel').style.display=paused?'grid':'none'}if(k==='m')document.querySelector('#missionBtn').click()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelector('#resumeBtn').onclick=()=>{paused=false;document.querySelector('#pausePanel').style.display='none'};document.querySelector('#saveBtn').onclick=()=>{save();say('Progress saved')};
+document.querySelector('#missionBtn').onclick=()=>{mission='active';timer=90;objective.textContent='Reach the gold marker within 90 seconds.';document.querySelector('#missionBtn').textContent='DELIVERY ACTIVE';save();say('Delivery started')};
+document.querySelector('#weatherBtn').onclick=()=>{weather=(weather+1)%3;let w=['CLEAR','FOG','RAIN'][weather];document.querySelector('#weatherBtn').textContent='WEATHER: '+w;say(w+' weather')};
+function area(){let x=player.position.x,z=player.position.z;if(Math.abs(x)>125||Math.abs(z)>125)return 'COUNTRYSIDE EDGE';if(x>55&&z>55)return 'INDUSTRIAL QUARTER';if(x<-55&&z>55)return 'RIVERSIDE';if(x>55&&z<-55)return 'NORTH HOMES';if(x<-55&&z<-55)return 'MARKET DISTRICT';return 'CENTRAL DISTRICT'}
+function mapDraw(){mc.clearRect(0,0,132,132);mc.fillStyle='#142234';mc.fillRect(0,0,132,132);mc.strokeStyle='#607184';mc.lineWidth=4;for(let i=-3;i<=3;i++){let p=66+i*11;mc.beginPath();mc.moveTo(p,0);mc.lineTo(p,132);mc.moveTo(0,p);mc.lineTo(132,p);mc.stroke()}mc.fillStyle='#75d8b6';for(const n of walkers)mc.fillRect((n.position.x+170)/340*132,(n.position.z+170)/340*132,2,2);mc.fillStyle='#ffd45a';mc.beginPath();mc.arc((target.position.x+170)/340*132,(target.position.z+170)/340*132,4,0,7);mc.fill();mc.fillStyle='white';mc.beginPath();mc.arc((player.position.x+170)/340*132,(player.position.z+170)/340*132,4,0,7);mc.fill()}
+
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started){
- const speed=running?18:6.5;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const move=forward.multiplyScalar(moveY).add(right.multiplyScalar(moveX));if(move.length()>1)move.normalize();
- player.position.addScaledVector(move,speed*dt);player.position.x=clamp(player.position.x,-160,160);player.position.z=clamp(player.position.z,-160,160);
- if(move.lengthSq()>.01)player.rotation.y=Math.atan2(move.x,move.z);
- velocityY-=18*dt;player.position.y+=velocityY*dt;if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}
- }
- updateCamera();renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!paused){elapsed+=dt;autoSave+=dt;if(autoSave>5){save();autoSave=0}if(toastTime>0&&(toastTime-=dt)<=0)document.querySelector('#toast').style.opacity=0;const d=(Math.sin(elapsed*.025)+1)/2;sun.intensity=.35+d*1.9;const sky=weather===2?0x52687b:weather===1?0x778894:d>.25?0x8fc5e8:0x101b32;scene.background.set(sky);scene.fog.color.copy(scene.background);scene.fog.near=weather===1?28:90;scene.fog.far=weather===1?140:260;
+for(const n of walkers){n.userData.a+=dt*.25*n.userData.s;n.position.x=clamp(n.position.x+Math.cos(n.userData.a)*dt*n.userData.s,-158,158);n.position.z=clamp(n.position.z+Math.sin(n.userData.a)*dt*n.userData.s,-158,158)}
+for(const t of traffic){t.userData.p+=dt*t.userData.s;if(t.userData.p>165)t.userData.p=-165;if(t.userData.lane===34){t.position.set(34,0,t.userData.p);t.rotation.y=0}else{t.position.set(t.userData.p,0,-34);t.rotation.y=Math.PI/2}}
+if(driving){let gas=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),turn=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);carSpeed=clamp(carSpeed+gas*14*dt,-8,22)*Math.pow(.94,dt*60);carYaw+=turn*dt*Math.abs(carSpeed)*.065;ride.position.x=clamp(ride.position.x-Math.sin(carYaw)*carSpeed*dt,-160,160);ride.position.z=clamp(ride.position.z-Math.cos(carYaw)*carSpeed*dt,-160,160);player.position.copy(ride.position);player.rotation.y=carYaw;ride.visible=true;player.visible=false;document.querySelector('#speed').textContent=Math.round(Math.abs(carSpeed*3.6))+' KM/H'}else{ride.visible=false;player.visible=true;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),y=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(x||y){const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),v=f.multiplyScalar(y).add(r.multiplyScalar(x)).normalize();player.position.addScaledVector(v,(keys.shift?14:6.5)*dt);player.position.x=clamp(player.position.x,-160,160);player.position.z=clamp(player.position.z,-160,160);player.rotation.y=Math.atan2(v.x,v.z)}}
+if(mission==='active'){timer-=dt;if(player.position.distanceTo(target.position)<4){mission='done';setCash(cash+500);objective.textContent='Delivery complete. $500 earned.';document.querySelector('#missionBtn').textContent='REPLAY DELIVERY';say('Delivery complete · $500 earned')}else if(timer<=0){mission='meet';objective.textContent='Delivery timed out. Try again.';document.querySelector('#missionBtn').textContent='TRY DELIVERY AGAIN';say('Time ran out · Try again')}}target.rotation.z+=dt;district.textContent=area();mapDraw()}updateCamera();renderer.render(scene,camera)}
 animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
