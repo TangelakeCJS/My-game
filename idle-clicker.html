@@ -111,7 +111,7 @@ const MAX_GAME_NUMBER=Number.MAX_VALUE;
 const SHORT_SUFFIXES=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc","Ud","Dd","Td","Qad","Qid","Sxd","Spd","Ocd","Nod"];
 const SHORT_UNITS=["","U","D","T","Qa","Qi","Sx","Sp","Oc","No"];
 const SHORT_TENS={2:"Vg",3:"Tg",4:"Qg",5:"Qqg",6:"Sg",7:"Stg",8:"Og",9:"Ng",10:"Cg"};
-function shortSuffix(group){if(group<=20)return SHORT_SUFFIXES[group-1]||"K";const decade=Math.floor(group/10),unit=group%10,base=SHORT_TENS[decade];return base?(unit?SHORT_UNITS[unit]+base:base):"MAX";}
+function shortSuffix(group){if(group<=20)return SHORT_SUFFIXES[group-1]||"K";const decade=Math.floor((group-1)/10)*10,unit=group-decade-1,base=SHORT_TENS[decade/10];return base?(unit?SHORT_UNITS[unit]+base:base):"MAX";}
 function safeAdd(a,b){a=Number(a)||0;b=Number(b)||0;if(a>=MAX_GAME_NUMBER-b)return MAX_GAME_NUMBER;return Math.max(0,a+b)}
 function safeMul(a,b){a=Number(a)||0;b=Number(b)||0;if(a<=0||b<=0)return 0;if(a>MAX_GAME_NUMBER/b)return MAX_GAME_NUMBER;return a*b}
 function safePow(base,exponent){if(base<=0)return 0;if(!exponent)return 1;const logValue=Math.log(base)*exponent;if(!Number.isFinite(logValue)||logValue>=Math.log(MAX_GAME_NUMBER))return MAX_GAME_NUMBER;return Math.exp(logValue)}
