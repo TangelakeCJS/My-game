@@ -238,6 +238,9 @@ button,select,input{font:inherit}button{transition:transform .18s cubic-bezier(.
 .page{transform-origin:50% 12%;backface-visibility:hidden}
 .page.active{animation:pageEnter .28s cubic-bezier(.22,.75,.25,1) both}
 .page.leaving{display:block;animation:pageExit .14s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.page.active{animation-duration:calc(.28s * var(--motion-speed,1))}
+.page.leaving{animation-duration:calc(.14s * var(--motion-speed,1))}
+.nav button,.action,.buy,.data-action,.dev-action{transition-duration:calc(.18s * var(--motion-speed,1))}
 @keyframes pageExit{to{opacity:0;transform:translateY(-7px) scale(.99)}}
 .upgrade.purchased{animation:purchaseGlow .55s ease-out}
 @keyframes purchaseGlow{0%{border-color:var(--good);box-shadow:0 0 0 0 #45d6a055;transform:scale(.99)}45%{border-color:var(--good);box-shadow:0 0 22px #45d6a044;transform:scale(1.008)}100%{border-color:var(--line);box-shadow:none;transform:scale(1)}}
