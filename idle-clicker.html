@@ -992,10 +992,10 @@ function gemBonusRate(){return Math.min(1,Math.max(0,Number(s.gems)||0)*0.001)}
 function gemMultiplier(){return 1+gemBonusRate()}
 function globalMultiplier(){return safeMul(gemMultiplier()*(1+Math.max(0,s.perks?.tap||0)*.10),areaMultiplier())}
 function autoMultiplier(){return safeMul(gemMultiplier()*(1+Math.max(0,s.perks?.auto||0)*.10),areaMultiplier())}
-function baseTap(){const base=defs.filter(d=>d.type==="tap").reduce((v,d)=>safeAdd(v,safeMul(s.levels[d.id]||0,d.power)),1);return Math.max(1,Math.floor(safeMul(safeMul(base,safePow(1.5,s.levels.multiplier||0)),globalMultiplier())))}
+function baseTap(){const base=defs.filter(d=>d.type==="tap").reduce((v,d)=>safeAdd(v,safeMul(s.levels[d.id]||0,d.power)),1),multi=defs.filter(d=>d.type==="multi").reduce((v,d)=>safeMul(v,safePow(1+d.power,s.levels[d.id]||0)),1);return Math.max(1,Math.floor(safeMul(safeMul(base,multi),globalMultiplier())))}
 function tap(){return baseTap()}
-function criticalChance(){return Math.min(1,(s.levels.critical||0)*.02+(s.perks?.critical||0)*.02)}
-function comboBonus(){return ((s.levels.combo||0)*.01+(s.perks?.combo||0)*.02)}
+function criticalChance(){const normal=defs.filter(d=>d.type==="crit").reduce((v,d)=>v+(s.levels[d.id]||0)*d.power,0);return Math.min(1,normal+(s.perks?.critical||0)*.02)}
+function comboBonus(){const normal=defs.filter(d=>d.type==="combo").reduce((v,d)=>v+(s.levels[d.id]||0)*d.power,0);return normal+(s.perks?.combo||0)*.02}
 function rollTap(){const critical=Math.random()<criticalChance(),combo=Math.min(100,Math.max(0,s.combo||0));return Math.max(1,Math.floor(safeMul(safeMul(baseTap(),critical?3:1),1+combo*comboBonus())))}
 function rate(){const base=defs.filter(d=>d.type==="auto").reduce((v,d)=>safeAdd(v,safeMul(s.levels[d.id]||0,d.power)),0);return safeMul(base,autoMultiplier())}
 function totalLevels(){return Object.values(s.levels).reduce((a,b)=>a+b,0)}
