@@ -695,7 +695,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 @media(max-width:600px){
  .top{order:1!important;margin-bottom:8px!important}
  .nav{order:2!important;flex:0 0 auto!important;margin:0 0 9px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel)!important;box-shadow:0 5px 18px #0002!important;padding:4px!important;backdrop-filter:none!important}
- .nav button{flex:1 1 auto!important;min-height:46px!important;padding:8px 2px!important;gap:2px!important;font-size:clamp(7.6px,2.45vw,9.5px)!important}
+ .nav button{flex:0 1 auto!important;min-height:46px!important;padding:8px clamp(2px,.7vw,8px)!important;gap:2px!important;font-size:clamp(8px,2.45vw,9.5px)!important}
  .scroll-area{order:3!important;min-height:0!important}
 }
 @media(max-width:360px){
@@ -704,6 +704,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
  .nav button .nav-icon{font-size:1.08em}
 }
 .rebirth-transition{isolation:isolate!important}
+.rebirth-stage{animation:none!important}
 .rebirth-stage{
  top:clamp(105px,30dvh,245px)!important;width:clamp(170px,54vw,270px)!important;height:clamp(170px,54vw,270px)!important;
  overflow:visible!important;z-index:2!important;transform:translate3d(-50%,-50%,0)!important;
@@ -836,7 +837,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 </main><div class="rebirth-transition" id="rebirthTransition" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="System upgrade sequence">
   <div class="cinema-vignette" aria-hidden="true"></div>
   <div class="continue-energy-wave" id="continueEnergyWave" aria-hidden="true"></div><div class="continue-energy-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="rebirth-stage" id="rebirthStage">
+  <div class="rebirth-stage" id="rebirthStage" data-hit-count="6">
     <div class="rebirth-aura"></div><div class="rebirth-ring"></div>
     <button class="rebirth-tap-target" id="rebirthTapTarget" type="button" aria-label="Tap the golden coin to begin the system upgrade"><span class="rebirth-coin"><span class="coin-face">C</span><span class="coin-reflection" aria-hidden="true"></span><span class="coin-crack-line crack-one"></span><span class="coin-crack-line crack-two"></span><span class="coin-crack-line crack-three"></span><span class="coin-crack-line crack-four"></span></span></button>
     <div class="rebuild-energy" aria-hidden="true"></div><div class="coin-split-pieces" aria-hidden="true"><i class="coin-piece piece-a"></i><i class="coin-piece piece-b"></i><i class="coin-piece piece-c"></i><i class="coin-piece piece-d"></i></div>
