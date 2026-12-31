@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10172b" id="themeColor">
 <meta name="description" content="Build your coin empire in Clicker — Idle Game.">
-<title>Clicker — Idle Game · Beta 1.6</title>
+<title>Clicker — Idle Game · Beta 1.7</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141d33;--panel2:#1c2945;--line:#2b3a5d;--text:#f4f7ff;--muted:#98a8c9;--accent:#8298ff;--accent2:#b5c2ff;--good:#45d6a0;--gold:#ffc85a;--danger:#ff7188;--shadow:0 18px 48px #0005}
 :root[data-theme=light]{color-scheme:light;--bg:#f7f9ff;--panel:#fff;--panel2:#f0f4ff;--line:#d9e2f4;--text:#1b2540;--muted:#697997;--accent:#526be2;--accent2:#536de5;--good:#0b9b6b;--gold:#bd7b12;--danger:#d64d67;--shadow:0 14px 36px #40558218}
@@ -250,7 +250,7 @@ button,select,input{font:inherit}button{transition:transform .18s cubic-bezier(.
 :root[data-animations="off"] *,:root[data-animations="off"] *::before,:root[data-animations="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){.page.active,.page.leaving,.upgrade.purchased{animation:none!important}.page.leaving{display:none}}
 
-/* Beta 1.6 — cohesive UI system and responsive layout polish. */
+/* Beta 1.7 — cohesive UI system and responsive layout polish. */
 :root{
  --ui-radius-sm:10px;--ui-radius-md:14px;--ui-radius-lg:19px;
  --ui-gap:10px;--ui-focus:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);
@@ -341,9 +341,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(prefers-reduced-motion:reduce){
  .nav button,.nav button::after,.upgrade,.data-action,.buy,.page.active{animation:none!important;transition:none!important}
 }
-/* Beta 1.6 sizing and intro/offline sequencing */
+/* Beta 1.7 sizing and intro/offline sequencing */
 .coin{width:184px;height:184px;font-size:31px}.click-zone{min-height:238px}.entry-screen{z-index:200}@media(max-width:390px){.coin{width:168px;height:168px}.click-zone{min-height:220px}}
-/* Beta 1.6 interface refinement */
+/* Beta 1.7 interface refinement */
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 14px}.head>div{min-width:0}.head h2{margin:0 0 4px;line-height:1.2}.head p{margin:0;line-height:1.5}.panel{padding:clamp(13px,2.4vw,18px);margin:0 0 12px}.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.statbox{min-width:0;padding:12px;border-radius:13px}.statbox span{display:block;line-height:1.35}.statbox strong{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.25;margin-top:6px}.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stats-row .stat{min-width:0;text-align:center}.stats-row .stat strong{display:block;overflow-wrap:anywhere}.shop-tabs,.buybar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 11px}.buybar{grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-radius:13px;background:var(--panel)}.buybar button{min-width:0;min-height:40px;padding:8px 5px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:900}.buybar button.active{background:var(--panel2);border-color:var(--line);color:var(--accent2)}.upgrade-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}.upgrade{min-width:0;display:flex;align-items:center;gap:10px}.upgrade .uinfo{min-width:0;flex:1}.upgrade .uinfo strong,.upgrade .uinfo small{overflow-wrap:anywhere}.upgrade .buy{flex:0 0 auto;max-width:42%;white-space:normal}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions .action{width:100%;min-width:0}.data-actions,.dev-grid{align-items:stretch}.data-action,.dev-action{min-width:0;overflow-wrap:anywhere}.nav button{min-width:0;white-space:nowrap;transition:background .2s,color .2s,transform .2s}.nav button:focus-visible,.buybar button:focus-visible,.action:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}.rebirth-message{font-weight:1000}.rebirth-message.is-upgrading .upgrade-dots:after{content:"";display:inline-block;width:1.6em;text-align:left;animation:upgradeDots 1.25s steps(4,end) infinite}@keyframes upgradeDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}.rebirth-start{min-height:48px;min-width:170px}.rebirth-load-track i{transition:none}.rebirth-crack path{fill:none;stroke:#70400f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:460;stroke-dashoffset:460;animation:rebirthCrackDraw 2.1s 2.15s cubic-bezier(.2,.7,.2,1) forwards}.rebirth-crack path.crack-glint{stroke:#fff8c7;stroke-width:1.25;stroke-dasharray:460;stroke-dashoffset:460;animation:rebirthCrackDraw 1.6s 2.55s ease-out forwards}.rebirth-core{animation:rebirthCoreBreak 6.4s cubic-bezier(.32,.06,.7,.5) both}.rebirth-crack{animation:coinCrack 6.4s ease both}.rebirth-stage{animation:coinRattle 6.4s ease both}@keyframes rebirthCrackDraw{to{stroke-dashoffset:0}}@media(min-width:760px){.statgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.upgrade-list{grid-template-columns:repeat(2,minmax(0,1fr))}.page{max-width:100%}.panel{margin-bottom:14px}}@media(max-width:600px){.head{margin-bottom:11px}.panel{padding:13px;margin-bottom:10px}.statgrid{gap:7px}.statbox{padding:10px}.stats-row{gap:6px}.upgrade-list{grid-template-columns:1fr;gap:8px}.upgrade{padding:11px}.upgrade .buy{max-width:38%;min-width:88px}.actions{grid-template-columns:1fr}.shop-tabs{gap:6px}.shop-tabs button{min-height:44px}.buybar{gap:5px}.buybar button{min-height:42px}.nav{grid-template-columns:repeat(5,minmax(0,1fr))}.nav button{font-size:clamp(8px,2.4vw,10px)}}@media(max-width:370px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrade .buy{min-width:78px}.panel{padding:11px}.nav button{letter-spacing:-.2px}}@media(prefers-reduced-motion:reduce){.rebirth-crack path,.rebirth-crack path.crack-glint{animation:none;stroke-dashoffset:0}.rebirth-message.is-upgrading .upgrade-dots:after{animation:none;content:"..."}}
 
 /* Premium system-upgrade cinematic */
@@ -417,7 +417,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(prefers-reduced-motion:reduce){.rebirth-transition,.app.cinematic-blur{transition:none!important}.rebirth-stage,.rebirth-coin,.rebirth-aura,.rebirth-ring,.rebirth-fragments i,.rebirth-particles:before,.rebirth-particles:after,.load-sheen,.upgrade-dots:after,.rebirth-start,.upgrade-complete-mark{animation:none!important}.rebirth-stage.cracking{transform:translate(-50%,-50%)}.rebirth-coin{opacity:0}.rebirth-copy{transition:none}.rebirth-copy.visible{opacity:1}.rebirth-start:not([hidden]){opacity:1;transform:none}}
 
 
-/* Beta 1.6 cinematic upgrade polish */
+/* Beta 1.7 cinematic upgrade polish */
 .rebirth-transition{background:radial-gradient(ellipse at 50% 38%,#172746 0%,#080e1b 48%,#02040a 100%);isolation:isolate}
 .rebirth-transition.active{animation:cinemaOverlayIn .72s cubic-bezier(.2,.8,.2,1) both}
 .rebirth-transition.exit{animation:cinemaOverlayOut .9s cubic-bezier(.4,0,.2,1) both}
@@ -455,6 +455,75 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(max-width:380px){.rebirth-copy{width:94vw}.rebirth-message{font-size:17px;letter-spacing:.7px}.upgrade-kicker{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.rebirth-transition.active,.rebirth-transition.exit,.rebirth-stage,.rebirth-coin,.coin-piece,.rebirth-fragments i,.rebirth-particles:before,.rebirth-particles:after,.rebirth-aura,.rebirth-ring,.rebirth-copy,.rebirth-start,.upgrade-complete-mark{animation:none!important;transition:none!important}.rebirth-transition.active{opacity:1}.rebirth-stage.cracking{transform:translate(-50%,-50%)}.coin-piece{display:none}.rebirth-coin{opacity:0}.rebirth-copy.visible{opacity:1;transform:translate(-50%,0)}.rebirth-start:not([hidden]){opacity:1;transform:none}}
 
+
+/* Beta 1.7 — viewport-safe upgrade layout and cinematic return */
+.rebirth-transition{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ box-sizing:border-box!important;margin:0!important;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))!important;
+ overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-x pan-y!important;
+}
+.rebirth-transition *,.rebirth-transition *:before,.rebirth-transition *:after{box-sizing:border-box}
+html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){overflow:hidden!important;overscroll-behavior:none!important}
+.rebirth-transition.active{display:block!important}
+.rebirth-stage{left:50%!important;top:43%!important;width:min(64vw, min(34dvh,290px))!important;height:min(64vw, min(34dvh,290px))!important;max-width:290px;max-height:290px}
+.rebirth-coin{width:clamp(124px, min(37vw,25dvh),184px)!important;height:clamp(124px, min(37vw,25dvh),184px)!important}
+.coin-piece{width:clamp(124px, min(37vw,25dvh),184px)!important;height:clamp(124px, min(37vw,25dvh),184px)!important}
+.rebirth-copy{
+ position:absolute!important;left:50%!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;
+ width:min( min(88vw,470px), 100%)!important;max-width:470px!important;max-height:44dvh!important;
+ overflow:hidden!important;padding:10px 8px 0!important;margin:0!important;
+ transform:translate(-50%,12px)!important;
+}
+.rebirth-copy.visible{transform:translate(-50%,0)!important}
+.rebirth-message{font-size:clamp(17px,4.8vw,26px)!important;line-height:1.15!important;padding:4px 0 12px!important}
+.rebirth-log{height:clamp(52px,10dvh,82px)!important;min-height:0!important;padding:7px 2px 0!important;overflow:hidden!important;font-size:clamp(10px,2.8vw,12px)!important;line-height:1.45!important}
+.rebirth-load{gap:9px!important}
+.rebirth-load-track{height:13px!important;min-width:0}
+.rebirth-start{position:relative!important;margin:clamp(8px,1.8dvh,14px) auto 0!important;min-height:52px!important;width:min(100%,260px)!important;padding:14px 24px!important;touch-action:manipulation!important}
+.upgrade-complete-mark{margin:2px auto!important}
+.continue-energy-wave{position:absolute;z-index:12;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--wave-x,50%) var(--wave-y,80%),#fff6c8 0%,#ffd56c 8%,#d99531 23%,#f8c85b55 42%,transparent 68%);clip-path:circle(0 at var(--wave-x,50%) var(--wave-y,80%));}
+.rebirth-transition.continue-transition .continue-energy-wave{opacity:1;animation:continueWaveExpand 1.65s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes continueWaveExpand{0%{clip-path:circle(0 at var(--wave-x) var(--wave-y));opacity:.92;filter:blur(0)}55%{opacity:.72}100%{clip-path:circle(155vmax at var(--wave-x) var(--wave-y));opacity:0;filter:blur(8px)}}
+.continue-energy-particles{position:absolute;z-index:13;left:var(--wave-x,50%);top:var(--wave-y,80%);width:0;height:0;pointer-events:none;opacity:0}
+.rebirth-transition.continue-transition .continue-energy-particles{opacity:1}
+.continue-energy-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe6a0;box-shadow:0 0 12px 3px #ffc34d;opacity:0;transform:translate(0,0);animation:continueParticle .9s ease-out .08s forwards}
+.continue-energy-particles i:nth-child(1){--px:-75px;--py:-65px}.continue-energy-particles i:nth-child(2){--px:65px;--py:-88px}.continue-energy-particles i:nth-child(3){--px:105px;--py:5px}.continue-energy-particles i:nth-child(4){--px:-110px;--py:18px}.continue-energy-particles i:nth-child(5){--px:-48px;--py:94px}.continue-energy-particles i:nth-child(6){--px:52px;--py:112px}.continue-energy-particles i:nth-child(7){--px:145px;--py:-58px}.continue-energy-particles i:nth-child(8){--px:-145px;--py:-42px}
+@keyframes continueParticle{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0)}}
+.rebirth-start.activating{animation:continueButtonLaunch .42s cubic-bezier(.2,.8,.2,1) forwards!important;pointer-events:none!important}
+@keyframes continueButtonLaunch{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(.94);filter:brightness(1.5);box-shadow:0 0 42px #ffe08a,0 0 80px #f5bb4b99}72%{transform:scale(1.09);filter:brightness(1.35)}100%{transform:scale(.78);opacity:0;filter:brightness(1.8)}}
+.app.upgrade-returning{animation:gameReturnFade .72s cubic-bezier(.16,1,.3,1) both}
+@keyframes gameReturnFade{from{opacity:.35;filter:blur(5px);transform:scale(1.012)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+.app.upgrade-returning .top{animation:gameHudReturn .65s cubic-bezier(.16,1,.3,1) .04s both}
+.app.upgrade-returning .nav{animation:gameHudReturn .65s cubic-bezier(.16,1,.3,1) .12s both}
+.app.upgrade-returning .stats-row>*{animation:gameInfoReturn .55s cubic-bezier(.16,1,.3,1) both}
+.app.upgrade-returning .stats-row>*:nth-child(2){animation-delay:.07s}
+.app.upgrade-returning .stats-row>*:nth-child(3){animation-delay:.14s}
+.app.upgrade-returning .stats-row>*:nth-child(4){animation-delay:.21s}
+@keyframes gameHudReturn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gameInfoReturn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:740px){
+ .rebirth-stage{top:39%!important;width:min(58vw, min(31dvh,250px))!important;height:min(58vw, min(31dvh,250px))!important}
+ .rebirth-copy{max-height:47dvh!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ .rebirth-log{height:clamp(44px,8dvh,66px)!important}
+ .rebirth-message{padding-bottom:8px!important}
+ .rebirth-start{min-height:48px!important;margin-top:7px!important}
+}
+@media(max-width:390px){
+ .rebirth-transition{padding-left:12px!important;padding-right:12px!important}
+ .rebirth-copy{width:calc(100vw - 24px)!important}
+ .rebirth-message{letter-spacing:.6px!important}
+}
+@media(max-height:600px){
+ .rebirth-stage{top:34%!important;width:min(48vw,26dvh,190px)!important;height:min(48vw,26dvh,190px)!important}
+ .rebirth-coin,.coin-piece{width:clamp(106px,22dvh,132px)!important;height:clamp(106px,22dvh,132px)!important}
+ .rebirth-copy{max-height:53dvh!important}
+ .rebirth-log{height:40px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .rebirth-transition.continue-transition .continue-energy-wave,.rebirth-transition.continue-transition .continue-energy-particles i,.rebirth-start.activating,.app.upgrade-returning,.app.upgrade-returning .top,.app.upgrade-returning .nav,.app.upgrade-returning .stats-row>*{animation:none!important}
+ .rebirth-transition.continue-transition .continue-energy-wave{clip-path:circle(155vmax at var(--wave-x) var(--wave-y));opacity:0}
+}
+
 </style>
 
 
@@ -472,7 +541,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 </a>
 </div>
 </div></div></div><main class="app intro-mode">
-<header class="top"><div class="brand"><div class="logo">🪙</div><div><span>CLICKER</span><span class="version-badge">BETA 1.6</span><small>IDLE GAME</small></div></div><div class="topright"><span class="pill" id="level">LEVEL 1</span><span class="save-state" id="saveState" aria-live="polite">● Saved</span></div></header>
+<header class="top"><div class="brand"><div class="logo">🪙</div><div><span>CLICKER</span><span class="version-badge">BETA 1.7</span><small>IDLE GAME</small></div></div><div class="topright"><span class="pill" id="level">LEVEL 1</span><span class="save-state" id="saveState" aria-live="polite">● Saved</span></div></header>
 <nav class="nav" aria-label="Main navigation"><button class="active" data-page="game" aria-current="page" data-nav-unlock="play">🎮 Play</button><button data-page="upgrades" data-nav-unlock="shop" hidden>⚡ Shop</button><button data-page="stats" data-nav-unlock="stats" hidden>📊 Progress</button><button data-page="rebirth" data-nav-unlock="rebirth" hidden>💎 Rebirth</button><button data-page="settings" data-nav-unlock="settings" hidden>⚙️ Settings</button></nav>
 <div class="scroll-area" id="scrollArea">
 <section class="page active" id="page-game">
@@ -488,6 +557,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 </div>
 </main><div class="rebirth-transition" id="rebirthTransition" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="System upgrade sequence">
   <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="continue-energy-wave" id="continueEnergyWave" aria-hidden="true"></div><div class="continue-energy-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="rebirth-stage" id="rebirthStage" aria-hidden="true">
     <div class="rebirth-aura"></div><div class="rebirth-ring"></div>
     <div class="rebirth-coin"><span class="coin-face">C</span><span class="coin-crack-line crack-one"></span><span class="coin-crack-line crack-two"></span><span class="coin-crack-line crack-three"></span><span class="coin-crack-line crack-four"></span></div>
@@ -506,7 +576,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 </div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="offline" id="offline" hidden><div class="modal"><div style="font-size:32px">🌙</div><h2>Welcome Back!</h2><p>Your automated upgrades kept earning at your current Coins/sec rate while you were away.</p><strong id="offlineCoins">+0 Coins</strong><p id="offlineDetails" class="offline-details"></p><button id="offlineClose">COLLECT COINS</button></div></div>
 <script>
 "use strict";
-const GAME_VERSION="1.6";
+const GAME_VERSION="1.7";
 const $=id=>document.getElementById(id),KEY="clickerRemakeSave";
 document.title="Clicker — Idle Game · Beta "+GAME_VERSION;
 const versionBadge=document.querySelector(".version-badge");if(versionBadge)versionBadge.textContent="BETA "+GAME_VERSION;
@@ -716,12 +786,20 @@ async function playRebirthTransition(cost){
   await wait(1000);
   start.hidden=false;start.disabled=false;start.focus({preventScroll:true});
   await new Promise(resolve=>start.addEventListener("click",resolve,{once:true}));
-  start.disabled=true;start.hidden=true;
-  start.classList.add("pressed");
-  await wait(180);
-  overlay.classList.add("exit");await wait(900);
-  overlay.classList.remove("active","exit");overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
+  if(start.disabled)throw new Error("Continue already activated");
+  start.disabled=true;start.classList.add("activating");
+  const rect=start.getBoundingClientRect();
+  overlay.style.setProperty("--wave-x",(rect.left+rect.width/2)+"px");
+  overlay.style.setProperty("--wave-y",(rect.top+rect.height/2)+"px");
+  overlay.classList.add("continue-transition");
+  app?.classList.add("upgrade-returning");
+  await wait(1900);
+  start.hidden=true;
+  overlay.classList.remove("active","exit","continue-transition");overlay.hidden=true;overlay.setAttribute("aria-hidden","true");
   app?.classList.remove("cinematic-blur");
+  void app?.offsetWidth;
+  app?.classList.add("upgrade-returning");
+  window.setTimeout(()=>app?.classList.remove("upgrade-returning"),1150);
  }finally{
   if(!overlay.hidden){overlay.classList.remove("active","exit");overlay.hidden=true;overlay.setAttribute("aria-hidden","true")}
   start?.classList.remove("pressed");app?.classList.remove("cinematic-blur");rebirthTransitionRunning=false;
