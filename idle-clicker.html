@@ -1153,6 +1153,12 @@ async function playRebirthTransition(){
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
  const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
  const fragments=[...stage.querySelectorAll(".rebirth-fragments i")];
+ const addLog=text=>{
+  if(!log)return;
+  log.replaceChildren();
+  const line=document.createElement("div");line.className="rebirth-log-line";line.textContent=text;log.append(line);
+  if(!reduced&&line.animate)line.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,easing:"ease-out"});
+ };
  const totalHits=Math.max(3,Math.min(12,Number(stage.dataset.hitCount)||6));
  const scatter=[
   [-104,-78,-125,-48,-39,-18],[-48,-105,82,-12,-52,12],[22,-108,-62,29,-48,-10],[100,-70,145,51,-15,20],
@@ -1171,7 +1177,7 @@ async function playRebirthTransition(){
   stage.style.removeProperty("--rebuild-progress");stage.style.removeProperty("--rebuild-angle");
   fragments.forEach(f=>{f.getAnimations().forEach(a=>a.cancel());f.style.opacity="0";f.style.visibility="";f.style.transform="";});
   copy.classList.remove("visible","rebirth-complete");
-  progress.style.width="0%";percent.textContent="0%";log.replaceChildren();
+  progress.style.width="0%";percent.textContent="0%";log.replaceChildren();addLog("Breaking Old Coin");
   hitCount.hidden=false;hitCount.setAttribute("aria-hidden","false");hitCount.textContent="HITS 0 / "+totalHits;
   startButton.hidden=true;startButton.disabled=true;startButton.classList.remove("activating","pressed");
   message.innerHTML='SYSTEM UPGRADING<span class="upgrade-dots" aria-hidden="true"></span>';
@@ -1220,7 +1226,6 @@ async function playRebirthTransition(){
   overlay.classList.remove("loading-stage");
   stage.style.setProperty("opacity","1","important");stage.style.setProperty("visibility","visible","important");
   message.textContent="COIN CORE SHATTERED";
-  addLog("Breaking Old Coin");
   const coinPieces=[...newCoin.querySelectorAll(".rebirth-new-coin-pieces i")];
   newCoin.classList.remove("visible","complete");
   newCoin.style.opacity="0";newCoin.style.visibility="hidden";
@@ -1229,11 +1234,6 @@ async function playRebirthTransition(){
    progress.style.width=v+"%";percent.textContent=v+"%";
    stage.style.setProperty("--rebuild-progress",String(value));
    stage.style.setProperty("--rebuild-angle",(value*360)+"deg");
-  };
-  const addLog=text=>{
-   log.replaceChildren();
-   const line=document.createElement("div");line.className="rebirth-log-line";line.textContent=text;log.append(line);
-   if(!reduced&&line.animate)line.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,easing:"ease-out"});
   };
   const animateProgress=(from,to,duration)=>new Promise(resolve=>{
    const begin=performance.now();
