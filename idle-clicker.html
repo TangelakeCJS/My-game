@@ -1138,8 +1138,8 @@ $("areaCount").textContent=unlocked.size+" / "+areaDefs.length;$("areaBonus").te
 function unlockArea(i){const a=areaDefs[i];if(!a)return;if((s.areas||[0]).includes(i)){s.activeArea=i;applyAreaTheme();renderAreas();save();toast("Travelled to "+a.name);return}if(i!==(s.areas||[0]).length||s.coins<areaCost(i)){toast("Unlock the previous area first");return}s.coins-=areaCost(i);s.areas=[...(s.areas||[0]),i];s.activeArea=i;shopDirty=true;renderMain();renderShop();save();toast(a.name+" unlocked! You travelled there.")}
 let rebirthTransitionRunning=false;
 async function playRebirthTransition(){
- const overlay=$("rebirthTransition"),stage=$("rebirthStage"),copy=$("rebirthCopy"),progress=$("rebirthLoadBar"),percent=$("rebirthPercent"),log=$("rebirthLog"),startButton=$("rebirthStart"),message=$("rebirthMessage"),app=document.querySelector(".app"),tapTarget=$("rebirthTapTarget"),hitCount=$("rebirthHitCount");
- if(!overlay||!stage||!tapTarget||rebirthTransitionRunning)return;
+ const overlay=$("rebirthTransition"),stage=$("rebirthStage"),copy=$("rebirthCopy"),progress=$("rebirthLoadBar"),percent=$("rebirthPercent"),log=$("rebirthLog"),startButton=$("rebirthStart"),message=$("rebirthMessage"),app=document.querySelector(".app"),tapTarget=$("rebirthTapTarget"),hitCount=$("rebirthHitCount"),newCoin=$("rebirthNewCoin");
+ if(!overlay||!stage||!tapTarget||!newCoin||rebirthTransitionRunning)return;
  rebirthTransitionRunning=true;
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||document.documentElement.dataset.animations==="off";
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
@@ -1156,10 +1156,12 @@ async function playRebirthTransition(){
  try{
   overlay.hidden=false;overlay.setAttribute("aria-hidden","false");
   overlay.classList.remove("active","exit","loading-stage","continue-transition");
-  stage.classList.remove("cracking","reassembling","restored","scattered","rebuilding","hit-feedback");
+  stage.classList.remove("cracking","reassembling","restored","scattered","rebuilding","hit-feedback","new-coin-mode","scraps-visible","scraps-gathering","coin-assembling","coin-complete");
+  newCoin.classList.remove("visible","complete");newCoin.style.opacity="0";newCoin.style.visibility="hidden";
+  newCoin.getAnimations().forEach(a=>a.cancel());newCoin.querySelectorAll("*").forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.opacity="";el.style.transform="";});
   for(let i=1;i<=12;i++)stage.classList.remove("hit-"+i);
   stage.style.removeProperty("--rebuild-progress");stage.style.removeProperty("--rebuild-angle");
-  fragments.forEach(f=>{f.style.opacity="0";f.style.transform="";});
+  fragments.forEach(f=>{f.getAnimations().forEach(a=>a.cancel());f.style.opacity="0";f.style.visibility="";f.style.transform="";});
   copy.classList.remove("visible","rebirth-complete");
   progress.style.width="0%";percent.textContent="0%";log.replaceChildren();
   hitCount.textContent="HITS 0 / "+totalHits;
@@ -1206,7 +1208,6 @@ async function playRebirthTransition(){
   tapTarget.disabled=true;
   copy.classList.add("visible");overlay.classList.add("loading-stage");
   message.textContent="COIN CORE SHATTERED";
-  const newCoin=$("rebirthNewCoin");
   const coinPieces=[...newCoin.querySelectorAll(".rebirth-new-coin-pieces i")];
   newCoin.classList.remove("visible","complete");
   newCoin.style.opacity="0";newCoin.style.visibility="hidden";
