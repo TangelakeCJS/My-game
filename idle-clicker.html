@@ -550,7 +550,7 @@ root.innerHTML=visible.map(a=>{
 const i=areaDefs.indexOf(a),current=(s.activeArea||0)===i;
 return '<article class="upgrade area-card"><div class="uicon">'+a.icon+'</div><div class="uinfo"><strong>'+a.name+'</strong><small>'+(i===0?"Your starting world.":"Permanent +15% area bonus.")+'</small><em>'+(current?"CURRENT AREA":"UNLOCKED")+'</em></div><button class="buy '+(!current?"ready":"")+'" data-area="'+i+'" '+(current?"disabled":"")+'>'+(current?"CURRENT":"TRAVEL")+'<small>'+(current?"Active":"Visit area")+'</small></button></article>';
 }).join("");
-if(nextArea)root.innerHTML+= '<article class="upgrade mystery-upgrade"><div class="uicon">🔒</div><div class="uinfo"><strong>???</strong><small>Unlock the next area to reveal this world.</small><em>UNDISCOVERED AREA</em></div><button class="buy '+(s.coins>=areaCost(nextIndex)?"ready":"")+'" data-area="'+nextIndex+'" '+(s.coins<areaCost(nextIndex)?"disabled":"")+'>'+(s.coins>=nextArea.cost?"UNLOCK":"LOCKED")+'<small>'+num(areaCost(nextIndex))+' Coins</small></button></article>';
+if(nextArea)root.innerHTML+= '<article class="upgrade mystery-upgrade"><div class="uicon">🔒</div><div class="uinfo"><strong>???</strong><small>Unlock the next area to reveal this world.</small><em>UNDISCOVERED AREA</em></div><button class="buy '+(s.coins>=areaCost(nextIndex)?"ready":"")+'" data-area="'+nextIndex+'" '+(s.coins<areaCost(nextIndex)?"disabled":"")+'>'+(s.coins>=areaCost(nextIndex)?"UNLOCK":"LOCKED")+'<small>'+num(areaCost(nextIndex))+' Coins</small></button></article>';
 $("areaCount").textContent=unlocked.size+" / "+areaDefs.length;$("areaBonus").textContent="+"+Math.round((areaMultiplier()-1)*100)+"%";applyAreaTheme()
 }
 
