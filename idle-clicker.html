@@ -871,6 +871,41 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
  .rebirth-log{height:34px!important}
 }
 
+
+/* Beta 2.1 — explicit scrap gathering and a separate reconstructed coin */
+.rebirth-stage{z-index:20!important;overflow:visible!important}
+.rebirth-stage.new-coin-mode .rebirth-tap-target .rebirth-coin{opacity:0!important;visibility:hidden!important;animation:none!important}
+.rebirth-stage.new-coin-mode .coin-split-pieces{opacity:0!important;visibility:hidden!important}
+.rebirth-stage .rebirth-fragments{z-index:24!important;overflow:visible!important;isolation:isolate}
+.rebirth-stage .rebirth-fragments i{width:clamp(25px,7.5vw,42px)!important;height:clamp(30px,8vw,48px)!important;border:1px solid #fff0a0!important;background:linear-gradient(145deg,#fffde0 0%,#ffe27a 22%,#f4a82e 62%,#8e4811 100%)!important;box-shadow:0 0 7px 2px #ffdc70,0 0 18px 4px #f5a92b99!important;filter:drop-shadow(0 0 7px #ffd66d)!important;will-change:transform,opacity,filter}
+.rebirth-stage.scraps-visible .rebirth-fragments,
+.rebirth-stage.scraps-gathering .rebirth-fragments{display:block!important;visibility:visible!important;opacity:1!important}
+.rebirth-stage.scraps-visible .rebirth-fragments i,
+.rebirth-stage.scraps-gathering .rebirth-fragments i{visibility:visible!important;opacity:1!important}
+.rebirth-new-coin{position:absolute!important;left:50%!important;top:50%!important;width:clamp(124px,min(36vw,25dvh),184px)!important;height:clamp(124px,min(36vw,25dvh),184px)!important;z-index:32!important;display:grid!important;place-items:center!important;transform:translate3d(-50%,-50%,0)!important;opacity:0;visibility:hidden;pointer-events:none!important;overflow:visible!important;filter:drop-shadow(0 0 18px #ffce59aa)}
+.rebirth-new-coin.visible{opacity:1!important;visibility:visible!important}
+.rebirth-new-coin-core{position:absolute;inset:0;border:5px solid #fff3ae;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 27% 18%,#fffef0 0%,#fff0a6 12%,#ffd65d 30%,#eaa12d 57%,#a85b16 83%,#66330d 100%);box-shadow:inset 0 8px 17px #fff,inset 0 -13px 20px #783d1099,0 0 0 3px #f6c75b88,0 0 30px 10px #ffc85a99,0 13px 0 #87440f,0 24px 40px #000b;opacity:0;transform:scale(.35) rotateY(70deg);overflow:hidden}
+.rebirth-new-coin-core>span{position:relative;z-index:2;font:1000 clamp(56px,15vw,82px)/1 Georgia,serif;color:#985611;text-shadow:0 2px #fff7c7,0 -2px #7d430c,0 0 13px #fff6}
+.rebirth-new-coin-core:before{content:"";position:absolute;inset:8px;border:3px double #a96a20;border-radius:50%;box-shadow:inset 0 0 0 4px #fff8a855,0 0 0 2px #fff8}
+.rebirth-new-coin-core:after{content:"";position:absolute;inset:17px;border:2px dashed #9d5c1b99;border-radius:50%}
+.rebirth-new-coin-shine{position:absolute;z-index:3;inset:-25% -50%;background:linear-gradient(105deg,transparent 38%,#fff0 44%,#fffde5ee 50%,#fff6 54%,transparent 62%);transform:translateX(-90%) rotate(12deg);opacity:0;pointer-events:none}
+.rebirth-new-coin-pieces{position:absolute;inset:0;z-index:4;pointer-events:none}
+.rebirth-new-coin-pieces i{position:absolute;inset:0;border:4px solid #fff1a0;border-radius:50%;background:linear-gradient(145deg,#fff7bf,#ffc343 48%,#a85a16);box-shadow:0 0 17px #ffc85a;opacity:0}
+.rebirth-new-coin-pieces i:nth-child(1){clip-path:polygon(0 0,100% 0,50% 50%,0 100%)}
+.rebirth-new-coin-pieces i:nth-child(2){clip-path:polygon(100% 0,100% 100%,50% 50%,0 0)}
+.rebirth-new-coin-pieces i:nth-child(3){clip-path:polygon(0 100%,0 0,50% 50%,100% 100%)}
+.rebirth-new-coin-pieces i:nth-child(4){clip-path:polygon(100% 100%,0 100%,50% 50%,100% 0)}
+.rebirth-stage.coin-assembling .rebirth-new-coin-core{opacity:.24!important;transform:scale(.88) rotateY(0)!important;transition:opacity .45s ease,transform .45s ease}
+.rebirth-stage.coin-complete .rebirth-new-coin-core{opacity:1!important;animation:newCoinFinalReveal .82s cubic-bezier(.16,1,.3,1) both,newCoinTurn 4.2s ease-in-out .82s infinite alternate!important}
+.rebirth-stage.coin-complete .rebirth-new-coin-shine{opacity:1;animation:newCoinShine 1.25s ease-in-out .12s both}
+.rebirth-stage.coin-complete .rebirth-new-coin{filter:drop-shadow(0 0 25px #ffdc70) drop-shadow(0 0 48px #f6ad36aa)}
+@keyframes newCoinFinalReveal{0%{opacity:0;transform:scale(.62) rotateY(75deg);filter:brightness(2)}65%{opacity:1;transform:scale(1.1) rotateY(-10deg);filter:brightness(1.35)}100%{opacity:1;transform:scale(1) rotateY(0);filter:brightness(1)}}
+@keyframes newCoinTurn{0%,100%{transform:scale(1) rotateY(-9deg) rotateZ(-2deg)}50%{transform:scale(1.025) rotateY(9deg) rotateZ(2deg)}}
+@keyframes newCoinShine{0%{opacity:0;transform:translateX(-90%) rotate(12deg)}25%{opacity:1}100%{opacity:0;transform:translateX(90%) rotate(12deg)}}
+.rebirth-stage.coin-complete:after{content:"";position:absolute;z-index:30;inset:-28%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff8c877 0%,#ffc84d44 34%,transparent 68%);animation:newCoinHalo 1.2s ease-out both}
+@keyframes newCoinHalo{0%{opacity:0;transform:scale(.45)}35%{opacity:1}100%{opacity:0;transform:scale(1.55)}}
+@media(prefers-reduced-motion:reduce){.rebirth-new-coin-core,.rebirth-new-coin-shine,.rebirth-new-coin-pieces i,.rebirth-stage.coin-complete:after{animation:none!important;transition:none!important}.rebirth-stage.coin-complete .rebirth-new-coin-core{opacity:1!important;transform:none!important}.rebirth-new-coin-shine{opacity:0!important}}
+
 </style>
 
 
@@ -909,7 +944,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
     <div class="rebirth-aura"></div><div class="rebirth-ring"></div>
     <button class="rebirth-tap-target" id="rebirthTapTarget" type="button" aria-label="Tap the golden coin to begin the system upgrade"><span class="rebirth-coin"><span class="coin-face">C</span><span class="coin-reflection" aria-hidden="true"></span><span class="coin-crack-line crack-one"></span><span class="coin-crack-line crack-two"></span><span class="coin-crack-line crack-three"></span><span class="coin-crack-line crack-four"></span></span></button>
     <div class="rebuild-energy" aria-hidden="true"></div><div class="coin-split-pieces" aria-hidden="true"><i class="coin-piece piece-a"></i><i class="coin-piece piece-b"></i><i class="coin-piece piece-c"></i><i class="coin-piece piece-d"></i></div>
-    <div class="rebirth-fragments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rebirth-hit-count" id="rebirthHitCount" aria-live="polite">HITS 0 / 6</div>
+    <div class="rebirth-fragments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rebirth-new-coin" id="rebirthNewCoin" aria-hidden="true"><div class="rebirth-new-coin-core"><span>C</span><i class="rebirth-new-coin-shine"></i></div><div class="rebirth-new-coin-pieces"><i></i><i></i><i></i><i></i></div></div><div class="rebirth-hit-count" id="rebirthHitCount" aria-live="polite">HITS 0 / 6</div>
     <div class="rebirth-particles"></div>
   </div>
   <div class="rebirth-copy" id="rebirthCopy">
@@ -1165,44 +1200,96 @@ async function playRebirthTransition(){
   });
   tapTarget.disabled=true;
   stage.classList.add("cracking");
-  await wait(1120);
+  await wait(920);
   stage.classList.remove("cracking");
-  stage.classList.add("scattered");
-  const fitScale=Math.max(.48,Math.min(1,(window.innerWidth/2-30)/145,(window.innerHeight*.38)/155));
-  fragments.forEach((f,i)=>{
-   const [sx,sy,rotation]=scatter[i%scatter.length];
-   f.style.opacity="1";
-   f.style.transform="translate3d(calc(-50% + "+(sx*fitScale)+"px),calc(-50% + "+(sy*fitScale)+"px),0) rotate("+rotation+"deg)";
+  stage.classList.add("new-coin-mode","scraps-visible");
+  tapTarget.disabled=true;
+  copy.classList.add("visible");overlay.classList.add("loading-stage");
+  message.textContent="COIN CORE SHATTERED";
+  const newCoin=$("rebirthNewCoin");
+  const coinPieces=[...newCoin.querySelectorAll(".rebirth-new-coin-pieces i")];
+  newCoin.classList.remove("visible","complete");
+  newCoin.style.opacity="0";newCoin.style.visibility="hidden";
+  const setProgress=value=>{
+   const v=Math.max(0,Math.min(100,Math.round(value*100)));
+   progress.style.width=v+"%";percent.textContent=v+"%";
+   stage.style.setProperty("--rebuild-progress",String(value));
+   stage.style.setProperty("--rebuild-angle",(value*360)+"deg");
+  };
+  const addLog=text=>{
+   const line=document.createElement("div");line.className="rebirth-log-line";line.textContent=text;log.append(line);
+   while(log.children.length>3)log.firstElementChild.remove();
+  };
+  const animateProgress=(from,to,duration)=>new Promise(resolve=>{
+   const begin=performance.now();
+   const frame=()=>{
+    const raw=reduced?1:Math.min(1,(performance.now()-begin)/duration);
+    const eased=1-Math.pow(1-raw,1.15);setProgress(from+(to-from)*eased);
+    if(raw>=1)resolve();else requestAnimationFrame(frame);
+   };frame();
   });
-  copy.classList.add("visible");overlay.classList.add("loading-stage");stage.classList.add("rebuilding");
-  const duration=reduced?0:7200,started=performance.now();let currentMessage=-1,lastPaint=-1,progressValue=0;
-  while(progressValue<1){
-   const raw=reduced?1:Math.min(1,(performance.now()-started)/duration);
-   progressValue=1-Math.pow(1-raw,1.18);
-   const value=Math.min(100,Math.floor(progressValue*100));
-   if(value!==lastPaint){progress.style.width=value+"%";percent.textContent=value+"%";lastPaint=value;}
-   stage.style.setProperty("--rebuild-progress",String(progressValue));
-   stage.style.setProperty("--rebuild-angle",(progressValue*360)+"deg");
-   fragments.forEach((f,i)=>{
-    const [sx,sy,rotation,tx,ty,targetRotation]=scatter[i%scatter.length];
-    const curve=Math.sin(Math.PI*progressValue);
-    const x=(sx*(1-progressValue)+tx*progressValue)*fitScale+curve*((i%2?1:-1)*9);
-    const y=(sy*(1-progressValue)+ty*progressValue)*fitScale-curve*7;
-    const spin=rotation*(1-progressValue)+targetRotation*progressValue;
-    const scale=.72+.28*progressValue;
-    f.style.transform="translate3d(calc(-50% + "+x+"px),calc(-50% + "+y+"px),0) rotate("+spin+"deg) scale("+scale+")";
-    f.style.opacity="1";
+  const fitScale=Math.max(.48,Math.min(1,(window.innerWidth/2-30)/145,(window.innerHeight*.34)/155));
+  const offsets=scatter.map(v=>[v[0]*fitScale,v[1]*fitScale,v[2]]);
+  fragments.forEach((f,i)=>{
+   f.getAnimations().forEach(a=>a.cancel());
+   f.style.opacity="1";f.style.visibility="visible";
+   f.style.transform="translate3d(-50%,-50%,0) scale(.2)";
+  });
+  addLog("New coin fragments detected...");
+  if(!reduced){
+   const burst=fragments.map((f,i)=>{
+    const [x,y,r]=offsets[i%offsets.length];
+    return f.animate([
+     {opacity:0,transform:"translate3d(-50%,-50%,0) scale(.12) rotate(0deg)",filter:"brightness(2.2) drop-shadow(0 0 14px #fff0a0)"},
+     {opacity:1,transform:"translate3d(calc(-50% + "+x+"px),calc(-50% + "+y+"px),0) scale(1) rotate("+r+"deg)",filter:"brightness(1.35) drop-shadow(0 0 12px #ffc85a)"}
+    ],{duration:520,delay:i*18,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
    });
-   const idx=messages.reduce((found,item,i)=>raw>=item.at?i:found,-1);
-   if(idx!==currentMessage&&idx>=0){currentMessage=idx;const line=document.createElement("div");line.className="rebirth-log-line";line.textContent=messages[idx].text;log.append(line);while(log.children.length>3)log.firstElementChild.remove();}
-   if(progressValue>=1)break;
-   await nextFrame();
+   await Promise.all([Promise.all(burst.map(a=>a.finished.catch(()=>{}))),animateProgress(0,.24,760)]);
+  }else{
+   fragments.forEach((f,i)=>{const [x,y,r]=offsets[i%offsets.length];f.style.opacity="1";f.style.transform="translate3d(calc(-50% + "+x+"px),calc(-50% + "+y+"px),0) rotate("+r+"deg)";});
+   setProgress(.24);
   }
-  progressValue=1;progress.style.width="100%";percent.textContent="100%";
+  stage.classList.add("scraps-gathering");
+  message.textContent="GATHERING NEW COIN SCRAPS";
+  addLog("Gathering fragments at the reconstruction core...");
+  if(!reduced){
+   const gather=fragments.map((f,i)=>{
+    const [x,y,r]=offsets[i%offsets.length],dx=(i%4-1.5)*3,dy=(Math.floor(i/4)-1)*3;
+    return f.animate([
+     {opacity:1,transform:"translate3d(calc(-50% + "+x+"px),calc(-50% + "+y+"px),0) scale(1) rotate("+r+"deg)",filter:"brightness(1.4) drop-shadow(0 0 12px #ffc85a)"},
+     {opacity:1,transform:"translate3d(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px),0) scale(.48) rotate("+(r+180)+"deg)",filter:"brightness(2) drop-shadow(0 0 18px #fff0a0)"}
+    ],{duration:1150,delay:i*22,easing:"cubic-bezier(.2,.75,.2,1)",fill:"forwards"});
+   });
+   await Promise.all([Promise.all(gather.map(a=>a.finished.catch(()=>{}))),animateProgress(.24,.52,1250)]);
+  }else{fragments.forEach(f=>{f.style.opacity="0"});setProgress(.52);}
+  fragments.forEach(f=>{f.style.opacity="0";f.style.visibility="hidden";f.getAnimations().forEach(a=>a.cancel());});
+  stage.classList.remove("scraps-visible","scraps-gathering");
+  stage.classList.add("coin-assembling");
+  newCoin.style.visibility="visible";newCoin.style.opacity="1";newCoin.classList.add("visible");
+  message.textContent="ASSEMBLING THE NEW COIN";
+  addLog("Reconstructing the golden coin, piece by piece...");
+  const pieceOffsets=[[-34,-30, -32],[34,-30,32],[-34,30,28],[34,30,-28]];
+  if(!reduced){
+   const assembly=coinPieces.map((piece,i)=>{
+    const [x,y,r]=pieceOffsets[i];
+    return piece.animate([
+     {opacity:0,transform:"translate("+x+"px,"+y+"px) scale(.68) rotate("+r+"deg)",filter:"brightness(1.8) drop-shadow(0 0 12px #ffd66d)"},
+     {opacity:1,transform:"translate(0,0) scale(1) rotate(0deg)",filter:"brightness(1.1) drop-shadow(0 0 8px #ffc85a)"}
+    ],{duration:760,delay:i*125,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
+   });
+   await Promise.all([Promise.all(assembly.map(a=>a.finished.catch(()=>{}))),animateProgress(.52,.82,1280)]);
+  }else{coinPieces.forEach(p=>p.style.opacity="0");setProgress(.82);}
+  newCoin.classList.add("complete");
+  await wait(260);
+  coinPieces.forEach(p=>{p.style.opacity="0";p.getAnimations().forEach(a=>a.cancel());});
+  stage.classList.remove("coin-assembling");
+  stage.classList.add("coin-complete","restored");
+  message.textContent="POLISHING THE REBORN COIN";
+  addLog("Golden core stabilized. Applying final energy polish...");
+  if(!reduced)await animateProgress(.82,1,850);else setProgress(1);
+  progress.style.width="100%";percent.textContent="100%";
   stage.style.setProperty("--rebuild-progress","1");stage.style.setProperty("--rebuild-angle","360deg");
-  await wait(220);
-  fragments.forEach(f=>{f.style.opacity="0";});
-  stage.classList.remove("rebuilding","scattered");stage.classList.add("restored");
+  await wait(520);
   message.textContent="SYSTEM UPGRADE COMPLETE";copy.classList.add("rebirth-complete");
   await wait(700);
   startButton.hidden=false;startButton.disabled=false;
