@@ -589,6 +589,12 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
  .rebirth-start.activating{animation:none!important;opacity:0}
 }
 
+
+/* Keep the coin at the true viewport centre during its dedicated scene. */
+.rebirth-stage{top:50%!important;transition:opacity .42s ease,visibility .42s ease}
+.rebirth-transition.loading-stage .rebirth-stage{opacity:0;visibility:hidden}
+.rebirth-transition.active{touch-action:none!important}
+
 </style>
 
 
@@ -829,14 +835,14 @@ async function playRebirthTransition(cost){
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
  const messages=[{at:0,text:"Initializing game systems..."},{at:.2,text:"Optimizing game performance..."},{at:.42,text:"Updating game interface..."},{at:.66,text:"Synchronizing game data..."},{at:.86,text:"Finalizing improvements..."}];
  try{
-  overlay.hidden=false;overlay.setAttribute("aria-hidden","false");overlay.classList.remove("active","exit");stage.classList.remove("cracking");copy.classList.remove("visible","rebirth-complete");
+  overlay.hidden=false;overlay.setAttribute("aria-hidden","false");overlay.classList.remove("active","exit","loading-stage");stage.classList.remove("cracking");copy.classList.remove("visible","rebirth-complete");
   progress.style.width="0%";percent.textContent="0%";log.replaceChildren();start.hidden=true;start.disabled=true;message.innerHTML='SYSTEM UPGRADING<span class="upgrade-dots" aria-hidden="true"></span>';
   app?.classList.add("cinematic-blur");void overlay.offsetWidth;overlay.classList.add("active");
   if(s.settings.sound)playRebirthCrackSound();
   await wait(1000);
   stage.classList.add("cracking");
   await wait(1500);
-  copy.classList.add("visible");
+  copy.classList.add("visible");overlay.classList.add("loading-stage");
   const duration=reduced?0:6500,started=performance.now();let currentMessage=-1;
   while(true){
    const raw=reduced?1:Math.min(1,(performance.now()-started)/duration);
