@@ -43,26 +43,6 @@ button:active{background:#2563eb}
    <button id="reset">↺ RESET</button>
   </div>
  </div>
-
-<style>
-#hud .game-hud{position:absolute;left:12px;top:58px;display:flex;gap:8px;align-items:flex-start;pointer-events:auto}
-#hud .game-hud .panel{font-size:12px}
-#mini{width:142px;height:142px;border-radius:12px;border:1px solid #ffffff55;background:#101827dd}
-#missionBox{max-width:230px;line-height:1.45}
-#gameActions{position:absolute;right:12px;bottom:145px;display:flex;flex-direction:column;gap:7px;pointer-events:auto}
-#gameActions button{min-height:38px;padding:0 11px;border-radius:11px}
-#toast{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);min-width:200px;text-align:center;opacity:0;transition:opacity .2s}
-#pausePanel{position:absolute;inset:0;background:#080e19cc;display:none;place-items:center;pointer-events:auto}
-#pausePanel section{background:#152137;border:1px solid #ffffff2d;border-radius:18px;padding:22px;min-width:240px;text-align:center}
-#pausePanel button{padding:0 18px;min-height:44px}
-</style>
-<div class="game-hud">
- <div class="panel"><canvas id="mini" width="142" height="142"></canvas></div>
- <div id="missionBox" class="panel">CASH <b id="cash">$1,200</b><br><span id="objective">Meet Mira at the central plaza.</span><br><small id="region">CENTRAL DISTRICT</small></div>
-</div>
-<div id="gameActions"><button id="missionBtn">START DELIVERY</button><button id="weatherBtn">WEATHER: CLEAR</button></div>
-<div id="toast" class="panel"></div>
-<div id="pausePanel"><section><h2>Paused</h2><p>Progress saves automatically.</p><button id="resumeBtn">RESUME</button><button id="saveBtn">SAVE NOW</button></section></div>
 </div>
 <div id="help">
  <h1>3D City Explorer</h1>
@@ -130,85 +110,7 @@ let lookId=null,lastX=0,lastY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX<innerWidth*.38&&e.clientY>innerHeight*.55)return;lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(lookId)});
 renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=clamp(pitch+dy*.003,-.75,.55)});
 renderer.domElement.addEventListener('pointerup',()=>lookId=null);renderer.domElement.addEventListener('pointercancel',()=>lookId=null);
-document.querySelector('#start').onclick=()=>{document.querySelector('#help').remove();started=true;toast('Welcome to Harborlight · Find Mira in the plaza')};
-
-/* Harborlight: playable city systems */
-const saveKey='harborlight-save-v1';
-const saved=(()=>{try{return JSON.parse(localStorage.getItem(saveKey)||'{}')}catch{return {}}})();
-let cash=Number.isFinite(saved.cash)?saved.cash:1200, missionState=saved.missionState||'meet', driving=false, paused=false, weather=0, elapsed=0, deliveryEnd=0;
-let toastTimer=0;
-const toast=(message)=>{const el=document.querySelector('#toast');el.textContent=message;el.style.opacity=1;toastTimer=2.4};
-const persist=()=>localStorage.setItem(saveKey,JSON.stringify({cash,missionState,x:player.position.x,z:player.position.z,ownedCar:!!saved.ownedCar}));
-const cashEl=document.querySelector('#cash'),objective=document.querySelector('#objective'),regionEl=document.querySelector('#region');
-function setCash(n){cash=n;cashEl.textContent='
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started&&!paused){
- elapsed+=dt; autosave+=dt; if(autosave>5){persist();autosave=0}
- if(toastTimer>0&&(toastTimer-=dt)<=0)document.querySelector('#toast').style.opacity=0;
- const day=(Math.sin(elapsed*.025)+1)/2;sun.intensity=0.3+day*2;scene.background.set(weather===2?0x52687b:weather===1?0x778894:day>.25?0x8fc5e8:0x101b32);scene.fog.color.copy(scene.background);scene.fog.near=weather===1?30:90;scene.fog.far=weather===1?145:260;
- for(let i=0;i<pedestrians.length;i++){const n=pedestrians[i];n.userData.phase+=dt*n.userData.speed*.25;n.position.x+=Math.cos(n.userData.phase)*dt*n.userData.speed;n.position.z+=Math.sin(n.userData.phase)*dt*n.userData.speed;n.position.x=clamp(n.position.x,-158,158);n.position.z=clamp(n.position.z,-158,158)}
- for(const t of traffic){t.userData.offset+=t.userData.speed*dt;if(t.userData.offset>165)t.userData.offset=-165;if(t.userData.lane===34){t.position.set(t.userData.lane,0,t.userData.offset);t.rotation.y=0}else{t.position.set(t.userData.offset,0,t.userData.lane);t.rotation.y=Math.PI/2}}
- if(driving){const accel=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);carSpeed=clamp(carSpeed+accel*14*dt,-9,24);carSpeed*=Math.pow(.94,dt*60);const steer=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);carYaw+=steer*dt*(Math.abs(carSpeed)*.065);car.position.x-=Math.sin(carYaw)*carSpeed*dt;car.position.z-=Math.cos(carYaw)*carSpeed*dt;car.position.x=clamp(car.position.x,-160,160);car.position.z=clamp(car.position.z,-160,160);player.position.copy(car.position);player.rotation.y=carYaw;player.visible=false;car.visible=true;document.querySelector('#speed').textContent=Math.abs(carSpeed*3.6).toFixed(0)+' KM/H'}else{carSpeed*=.85;player.visible=true;car.visible=false;const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);if(kx||ky){const speed=keys.shift?14:6.5;const f=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),r=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),v=f.multiplyScalar(ky).add(r.multiplyScalar(kx)).normalize();player.position.addScaledVector(v,speed*dt);player.rotation.y=Math.atan2(v.x,v.z)}}
- marker.rotation.z+=dt*.9;
- if(missionState==='active'&&player.position.distanceTo(marker.position)<4){missionState='done';setCash(cash+500);document.querySelector('#missionBtn').textContent='REPLAY DELIVERY';toast('Delivery complete · $500 earned');saveMissionText()}
- if(missionState==='active'&&performance.now()>deliveryEnd){missionState='meet';document.querySelector('#missionBtn').textContent='TRY DELIVERY AGAIN';toast('Time ran out · Try again');saveMissionText()}
- regionEl.textContent=regionName();drawMini();
-}updateCamera();renderer.render(scene,camera);/*
- const speed=running?18:6.5;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const move=forward.multiplyScalar(moveY).add(right.multiplyScalar(moveX));if(move.length()>1)move.normalize();
- player.position.addScaledVector(move,speed*dt);player.position.x=clamp(player.position.x,-160,160);player.position.z=clamp(player.position.z,-160,160);
- if(move.lengthSq()>.01)player.rotation.y=Math.atan2(move.x,move.z);
- velocityY-=18*dt;player.position.y+=velocityY*dt;if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}
- }*/}
-animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body></html>+cash.toLocaleString();persist()}
-setCash(cash);
-if(Number.isFinite(saved.x)&&Number.isFinite(saved.z))player.position.set(clamp(saved.x,-160,160),0,clamp(saved.z,-160,160));
-const car=new THREE.Group();scene.add(car);
-const carBody=new THREE.Mesh(new THREE.BoxGeometry(2.15,.8,4.2),new THREE.MeshStandardMaterial({color:0xe1a33a,metalness:.2,roughness:.45}));
-carBody.position.y=.75;carBody.castShadow=true;car.add(carBody);
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.65,.68,1.9),mats.glass);cabin.position.set(0,1.42,-.15);car.add(cabin);
-const wheelMat=new THREE.MeshStandardMaterial({color:0x17202a});
-for(const x of [-.95,.95])for(const z of [-1.35,1.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.22,12),wheelMat);w.rotation.z=Math.PI/2;w.position.set(x,.38,z);car.add(w)}
-car.position.set(6,0,5);
-let carSpeed=0,carYaw=0;
-const pedestrians=[];
-const npcColors=[0x54b8a4,0xd77668,0x8f78d0,0xe2cf78,0x719fd1];
-for(let i=0;i<22;i++){
- const npc=new THREE.Group(),c=new THREE.MeshStandardMaterial({color:npcColors[i%npcColors.length]}),skinNpc=new THREE.MeshStandardMaterial({color:0xc98f68});
- const torsoNpc=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.65,3,6),c);torsoNpc.position.y=1.1;npc.add(torsoNpc);
- const headNpc=new THREE.Mesh(new THREE.SphereGeometry(.23,8,7),skinNpc);headNpc.position.y=1.72;npc.add(headNpc);
- const angle=Math.random()*Math.PI*2,rad=30+Math.random()*125;npc.position.set(Math.cos(angle)*rad,0,Math.sin(angle)*rad);
- npc.userData={phase:Math.random()*6.28,speed:1+Math.random()*1.2};scene.add(npc);pedestrians.push(npc)
-}
-const traffic=[];
-for(let i=0;i<8;i++){
- const t=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,3.4),new THREE.MeshStandardMaterial({color:[0x5795bb,0x9a6d79,0x79a66b,0xd4d8dc][i%4]}));body.position.y=.62;t.add(body);
- t.userData={lane:i%2?34:-34,offset:(i*39)-150,speed:5+i%3};scene.add(t);traffic.push(t)
-}
-const marker=new THREE.Mesh(new THREE.TorusGeometry(2.1,.22,8,24),new THREE.MeshBasicMaterial({color:0xffd65a}));marker.rotation.x=Math.PI/2;marker.position.set(-68,.2,68);scene.add(marker);
-const mini=document.querySelector('#mini'),ctx=mini.getContext('2d');
-function drawMini(){
- ctx.clearRect(0,0,142,142);ctx.fillStyle='#142234';ctx.fillRect(0,0,142,142);
- ctx.strokeStyle='#657381';ctx.lineWidth=5;
- for(let k=-3;k<=3;k++){let p=71+k*12;ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,142);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(142,p);ctx.stroke()}
- ctx.fillStyle='#ffcf54';ctx.beginPath();ctx.arc((marker.position.x+170)/340*142,(marker.position.z+170)/340*142,4,0,7);ctx.fill();
- for(const n of pedestrians){ctx.fillStyle='#7de0bd';ctx.fillRect((n.position.x+170)/340*142-1,(n.position.z+170)/340*142-1,2,2)}
- ctx.fillStyle='#fff';ctx.beginPath();ctx.arc((player.position.x+170)/340*142,(player.position.z+170)/340*142,4,0,7);ctx.fill();
- ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(71,71);ctx.lineTo(71+Math.sin(yaw)*8,71+Math.cos(yaw)*8);ctx.stroke()
-}
-function regionName(){const x=player.position.x,z=player.position.z;if(Math.abs(x)>125||Math.abs(z)>125)return 'COUNTRYSIDE EDGE';if(x>55&&z>55)return 'INDUSTRIAL QUARTER';if(x<-55&&z>55)return 'RIVERSIDE';if(x>55&&z<-55)return 'NORTH RESIDENTIAL';if(x<-55&&z<-55)return 'MARKET DISTRICT';return 'CENTRAL DISTRICT'}
-function saveMissionText(){objective.textContent=missionState==='meet'?'Meet Mira at the central plaza.':missionState==='active'?'Reach the gold delivery marker before time runs out.':'Delivery complete. Explore or replay the route.'}
-saveMissionText();
-document.querySelector('#missionBtn').onclick=()=>{if(missionState==='meet'){missionState='active';deliveryEnd=performance.now()+90000;toast('Delivery started · 90 seconds');document.querySelector('#missionBtn').textContent='DELIVERY ACTIVE'}else if(missionState==='done'){missionState='active';deliveryEnd=performance.now()+90000;toast('New delivery started')}persist();saveMissionText()};
-document.querySelector('#weatherBtn').onclick=()=>{weather=(weather+1)%3;document.querySelector('#weatherBtn').textContent='WEATHER: '+['CLEAR','FOG','RAIN'][weather];toast(['Clear skies','Fog rolling in','Rain started'][weather])};
-document.querySelector('#resumeBtn').onclick=()=>{paused=false;document.querySelector('#pausePanel').style.display='none'};
-document.querySelector('#saveBtn').onclick=()=>{persist();toast('Progress saved')};
-const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='e'){driving=!driving;if(driving){car.position.copy(player.position);car.position.y=0;carYaw=player.rotation.y;toast('Vehicle entered · WASD to drive')}else{player.position.x=car.position.x+Math.sin(carYaw+Math.PI/2)*2.2;player.position.z=car.position.z+Math.cos(carYaw+Math.PI/2)*2.2;toast('Vehicle exited')} }if(e.key==='Escape'){paused=!paused;document.querySelector('#pausePanel').style.display=paused?'grid':'none'}if(e.key.toLowerCase()==='m')document.querySelector('#missionBtn').click()});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let autosave=0,oldX=player.position.x,oldZ=player.position.z;
-
+document.querySelector('#start').onclick=()=>{document.querySelector('#help').remove();started=true};
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(started){
  const speed=running?18:6.5;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
