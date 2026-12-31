@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10172b" id="themeColor">
 <meta name="description" content="Build your coin empire in Clicker — Idle Game.">
-<title>Clicker — Idle Game · Beta 1.9</title>
+<title>Clicker — Idle Game · Beta 1.11</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141d33;--panel2:#1c2945;--line:#2b3a5d;--text:#f4f7ff;--muted:#98a8c9;--accent:#8298ff;--accent2:#b5c2ff;--good:#45d6a0;--gold:#ffc85a;--danger:#ff7188;--shadow:0 18px 48px #0005}
 :root[data-theme=light]{color-scheme:light;--bg:#f7f9ff;--panel:#fff;--panel2:#f0f4ff;--line:#d9e2f4;--text:#1b2540;--muted:#697997;--accent:#526be2;--accent2:#536de5;--good:#0b9b6b;--gold:#bd7b12;--danger:#d64d67;--shadow:0 14px 36px #40558218}
@@ -250,7 +250,7 @@ button,select,input{font:inherit}button{transition:transform .18s cubic-bezier(.
 :root[data-animations="off"] *,:root[data-animations="off"] *::before,:root[data-animations="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){.page.active,.page.leaving,.upgrade.purchased{animation:none!important}.page.leaving{display:none}}
 
-/* Beta 1.9 — cohesive UI system and responsive layout polish. */
+/* Beta 1.11 — cohesive UI system and responsive layout polish. */
 :root{
  --ui-radius-sm:10px;--ui-radius-md:14px;--ui-radius-lg:19px;
  --ui-gap:10px;--ui-focus:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);
@@ -341,9 +341,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(prefers-reduced-motion:reduce){
  .nav button,.nav button::after,.upgrade,.data-action,.buy,.page.active{animation:none!important;transition:none!important}
 }
-/* Beta 1.9 sizing and intro/offline sequencing */
+/* Beta 1.11 sizing and intro/offline sequencing */
 .coin{width:184px;height:184px;font-size:31px}.click-zone{min-height:238px}.entry-screen{z-index:200}@media(max-width:390px){.coin{width:168px;height:168px}.click-zone{min-height:220px}}
-/* Beta 1.9 interface refinement */
+/* Beta 1.11 interface refinement */
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 14px}.head>div{min-width:0}.head h2{margin:0 0 4px;line-height:1.2}.head p{margin:0;line-height:1.5}.panel{padding:clamp(13px,2.4vw,18px);margin:0 0 12px}.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.statbox{min-width:0;padding:12px;border-radius:13px}.statbox span{display:block;line-height:1.35}.statbox strong{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.25;margin-top:6px}.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stats-row .stat{min-width:0;text-align:center}.stats-row .stat strong{display:block;overflow-wrap:anywhere}.shop-tabs,.buybar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 11px}.buybar{grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-radius:13px;background:var(--panel)}.buybar button{min-width:0;min-height:40px;padding:8px 5px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:900}.buybar button.active{background:var(--panel2);border-color:var(--line);color:var(--accent2)}.upgrade-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}.upgrade{min-width:0;display:flex;align-items:center;gap:10px}.upgrade .uinfo{min-width:0;flex:1}.upgrade .uinfo strong,.upgrade .uinfo small{overflow-wrap:anywhere}.upgrade .buy{flex:0 0 auto;max-width:42%;white-space:normal}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions .action{width:100%;min-width:0}.data-actions,.dev-grid{align-items:stretch}.data-action,.dev-action{min-width:0;overflow-wrap:anywhere}.nav button{min-width:0;white-space:nowrap;transition:background .2s,color .2s,transform .2s}.nav button:focus-visible,.buybar button:focus-visible,.action:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}.rebirth-message{font-weight:1000}.rebirth-message.is-upgrading .upgrade-dots:after{content:"";display:inline-block;width:1.6em;text-align:left;animation:upgradeDots 1.25s steps(4,end) infinite}@keyframes upgradeDots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}.rebirth-start{min-height:48px;min-width:170px}.rebirth-load-track i{transition:none}.rebirth-crack path{fill:none;stroke:#70400f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:460;stroke-dashoffset:460;animation:rebirthCrackDraw 2.1s 2.15s cubic-bezier(.2,.7,.2,1) forwards}.rebirth-crack path.crack-glint{stroke:#fff8c7;stroke-width:1.25;stroke-dasharray:460;stroke-dashoffset:460;animation:rebirthCrackDraw 1.6s 2.55s ease-out forwards}.rebirth-core{animation:rebirthCoreBreak 6.4s cubic-bezier(.32,.06,.7,.5) both}.rebirth-crack{animation:coinCrack 6.4s ease both}.rebirth-stage{animation:coinRattle 6.4s ease both}@keyframes rebirthCrackDraw{to{stroke-dashoffset:0}}@media(min-width:760px){.statgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.upgrade-list{grid-template-columns:repeat(2,minmax(0,1fr))}.page{max-width:100%}.panel{margin-bottom:14px}}@media(max-width:600px){.head{margin-bottom:11px}.panel{padding:13px;margin-bottom:10px}.statgrid{gap:7px}.statbox{padding:10px}.stats-row{gap:6px}.upgrade-list{grid-template-columns:1fr;gap:8px}.upgrade{padding:11px}.upgrade .buy{max-width:38%;min-width:88px}.actions{grid-template-columns:1fr}.shop-tabs{gap:6px}.shop-tabs button{min-height:44px}.buybar{gap:5px}.buybar button{min-height:42px}.nav{grid-template-columns:repeat(5,minmax(0,1fr))}.nav button{font-size:clamp(8px,2.4vw,10px)}}@media(max-width:370px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrade .buy{min-width:78px}.panel{padding:11px}.nav button{letter-spacing:-.2px}}@media(prefers-reduced-motion:reduce){.rebirth-crack path,.rebirth-crack path.crack-glint{animation:none;stroke-dashoffset:0}.rebirth-message.is-upgrading .upgrade-dots:after{animation:none;content:"..."}}
 
 /* Premium system-upgrade cinematic */
@@ -417,7 +417,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(prefers-reduced-motion:reduce){.rebirth-transition,.app.cinematic-blur{transition:none!important}.rebirth-stage,.rebirth-coin,.rebirth-aura,.rebirth-ring,.rebirth-fragments i,.rebirth-particles:before,.rebirth-particles:after,.load-sheen,.upgrade-dots:after,.rebirth-start,.upgrade-complete-mark{animation:none!important}.rebirth-stage.cracking{transform:translate(-50%,-50%)}.rebirth-coin{opacity:0}.rebirth-copy{transition:none}.rebirth-copy.visible{opacity:1}.rebirth-start:not([hidden]){opacity:1;transform:none}}
 
 
-/* Beta 1.9 cinematic upgrade polish */
+/* Beta 1.11 cinematic upgrade polish */
 .rebirth-transition{background:radial-gradient(ellipse at 50% 38%,#172746 0%,#080e1b 48%,#02040a 100%);isolation:isolate}
 .rebirth-transition.active{animation:cinemaOverlayIn .72s cubic-bezier(.2,.8,.2,1) both}
 .rebirth-transition.exit{animation:cinemaOverlayOut .9s cubic-bezier(.4,0,.2,1) both}
@@ -456,7 +456,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:0;box-shad
 @media(prefers-reduced-motion:reduce){.rebirth-transition.active,.rebirth-transition.exit,.rebirth-stage,.rebirth-coin,.coin-piece,.rebirth-fragments i,.rebirth-particles:before,.rebirth-particles:after,.rebirth-aura,.rebirth-ring,.rebirth-copy,.rebirth-start,.upgrade-complete-mark{animation:none!important;transition:none!important}.rebirth-transition.active{opacity:1}.rebirth-stage.cracking{transform:translate(-50%,-50%)}.coin-piece{display:none}.rebirth-coin{opacity:0}.rebirth-copy.visible{opacity:1;transform:translate(-50%,0)}.rebirth-start:not([hidden]){opacity:1;transform:none}}
 
 
-/* Beta 1.9 — viewport-safe upgrade layout and cinematic return */
+/* Beta 1.11 — viewport-safe upgrade layout and cinematic return */
 .rebirth-transition{
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
  box-sizing:border-box!important;margin:0!important;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))!important;
@@ -525,7 +525,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){overfl
 }
 
 
-/* Beta 1.9 — true viewport fit and refined cinematic return */
+/* Beta 1.11 — true viewport fit and refined cinematic return */
 html,body{box-sizing:border-box}
 *,*:before,*:after{box-sizing:border-box}
 .rebirth-transition{
@@ -598,7 +598,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 .rebirth-transition.active{touch-action:none!important}
 
 
-/* Beta 1.9 — stable coin hit target and premium rebirth choreography */
+/* Beta 1.11 — stable coin hit target and premium rebirth choreography */
 .coin{display:grid;place-items:center;position:relative;transform:none!important;transition:filter .16s ease!important;overflow:hidden;isolation:isolate;touch-action:manipulation;will-change:auto}
 .coin:hover{transform:none!important;filter:brightness(1.05)}
 .coin:active{transform:none!important;filter:brightness(1.08)}
@@ -908,6 +908,12 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 @keyframes newCoinHalo{0%{opacity:0;transform:scale(.45)}35%{opacity:1}100%{opacity:0;transform:scale(1.55)}}
 @media(prefers-reduced-motion:reduce){.rebirth-new-coin-core,.rebirth-new-coin-shine,.rebirth-new-coin-pieces i,.rebirth-stage.coin-complete:after{animation:none!important;transition:none!important}.rebirth-stage.coin-complete .rebirth-new-coin-core{opacity:1!important;transform:none!important}.rebirth-new-coin-shine{opacity:0!important}}
 
+
+/* Rebirth stage label refinement — v1.11 */
+.rebirth-log{display:grid!important;place-items:center!important;height:clamp(34px,5dvh,48px)!important;min-height:34px!important;padding:5px 8px!important;overflow:hidden!important;text-align:center!important}
+.rebirth-log-line{display:block;width:100%;font:900 clamp(11px,3vw,14px)/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.5px!important;color:#263956!important;white-space:nowrap!important;text-align:center!important;animation:none!important}
+.rebirth-hit-count[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}
+
 </style>
 
 
@@ -925,7 +931,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 </a>
 </div>
 </div></div></div><main class="app intro-mode">
-<header class="top"><div class="brand"><div class="logo">🪙</div><div><span>CLICKER</span><span class="version-badge">BETA 1.9</span><small>IDLE GAME</small></div></div><div class="topright"><span class="pill" id="level">LEVEL 1</span><span class="save-state" id="saveState" aria-live="polite">● Saved</span></div></header>
+<header class="top"><div class="brand"><div class="logo">🪙</div><div><span>CLICKER</span><span class="version-badge">BETA 1.11</span><small>IDLE GAME</small></div></div><div class="topright"><span class="pill" id="level">LEVEL 1</span><span class="save-state" id="saveState" aria-live="polite">● Saved</span></div></header>
 <nav class="nav" aria-label="Main navigation"><button class="active" data-page="game" aria-current="page" data-nav-unlock="play"><span class="nav-icon" aria-hidden="true">🎮</span><span class="nav-label">Play</span></button><button data-page="upgrades" data-nav-unlock="shop" hidden><span class="nav-icon" aria-hidden="true">⚡</span><span class="nav-label">Shop</span></button><button data-page="stats" data-nav-unlock="stats" hidden><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">Progress</span></button><button data-page="rebirth" data-nav-unlock="rebirth" hidden><span class="nav-icon" aria-hidden="true">💎</span><span class="nav-label">Rebirth</span></button><button data-page="settings" data-nav-unlock="settings" hidden><span class="nav-icon" aria-hidden="true">⚙️</span><span class="nav-label">Settings</span></button></nav>
 <div class="scroll-area" id="scrollArea">
 <section class="page active" id="page-game">
@@ -960,7 +966,7 @@ html:has(.rebirth-transition.active),body:has(.rebirth-transition.active){width:
 </div><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="offline" id="offline" hidden><div class="modal"><div style="font-size:32px">🌙</div><h2>Welcome Back!</h2><p>Your automated upgrades kept earning at your current Coins/sec rate while you were away.</p><strong id="offlineCoins">+0 Coins</strong><p id="offlineDetails" class="offline-details"></p><button id="offlineClose">COLLECT COINS</button></div></div>
 <script>
 "use strict";
-const GAME_VERSION="1.9";
+const GAME_VERSION="1.11";
 const $=id=>document.getElementById(id),KEY="clickerRemakeSave";
 document.title="Clicker — Idle Game · Beta "+GAME_VERSION;
 const versionBadge=document.querySelector(".version-badge");if(versionBadge)versionBadge.textContent="BETA "+GAME_VERSION;
@@ -1166,7 +1172,7 @@ async function playRebirthTransition(){
   fragments.forEach(f=>{f.getAnimations().forEach(a=>a.cancel());f.style.opacity="0";f.style.visibility="";f.style.transform="";});
   copy.classList.remove("visible","rebirth-complete");
   progress.style.width="0%";percent.textContent="0%";log.replaceChildren();
-  hitCount.textContent="HITS 0 / "+totalHits;
+  hitCount.hidden=false;hitCount.setAttribute("aria-hidden","false");hitCount.textContent="HITS 0 / "+totalHits;
   startButton.hidden=true;startButton.disabled=true;startButton.classList.remove("activating","pressed");
   message.innerHTML='SYSTEM UPGRADING<span class="upgrade-dots" aria-hidden="true"></span>';
   app?.classList.add("cinematic-blur");overlay.classList.add("active");
@@ -1206,6 +1212,7 @@ async function playRebirthTransition(){
   stage.classList.add("cracking");
   await wait(920);
   stage.classList.remove("cracking");
+  hitCount.hidden=true;hitCount.setAttribute("aria-hidden","true");
   stage.classList.add("new-coin-mode","scraps-visible");
   tapTarget.disabled=true;
   copy.classList.add("visible");
@@ -1213,6 +1220,7 @@ async function playRebirthTransition(){
   overlay.classList.remove("loading-stage");
   stage.style.setProperty("opacity","1","important");stage.style.setProperty("visibility","visible","important");
   message.textContent="COIN CORE SHATTERED";
+  addLog("Breaking Old Coin");
   const coinPieces=[...newCoin.querySelectorAll(".rebirth-new-coin-pieces i")];
   newCoin.classList.remove("visible","complete");
   newCoin.style.opacity="0";newCoin.style.visibility="hidden";
@@ -1223,8 +1231,9 @@ async function playRebirthTransition(){
    stage.style.setProperty("--rebuild-angle",(value*360)+"deg");
   };
   const addLog=text=>{
+   log.replaceChildren();
    const line=document.createElement("div");line.className="rebirth-log-line";line.textContent=text;log.append(line);
-   while(log.children.length>3)log.firstElementChild.remove();
+   if(!reduced&&line.animate)line.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:260,easing:"ease-out"});
   };
   const animateProgress=(from,to,duration)=>new Promise(resolve=>{
    const begin=performance.now();
@@ -1241,7 +1250,7 @@ async function playRebirthTransition(){
    f.style.opacity="1";f.style.visibility="visible";
    f.style.transform="translate3d(-50%,-50%,0) scale(.2)";
   });
-  addLog("New coin fragments detected...");
+  addLog("Gathering Pieces");
   if(!reduced){
    const burst=fragments.map((f,i)=>{
     const [x,y,r]=offsets[i%offsets.length];
@@ -1257,7 +1266,7 @@ async function playRebirthTransition(){
   }
   stage.classList.add("scraps-gathering");
   message.textContent="GATHERING NEW COIN SCRAPS";
-  addLog("Gathering fragments at the reconstruction core...");
+  addLog("Gathering Pieces");
   if(!reduced){
    const gather=fragments.map((f,i)=>{
     const [x,y,r]=offsets[i%offsets.length],dx=(i%4-1.5)*3,dy=(Math.floor(i/4)-1)*3;
@@ -1273,7 +1282,7 @@ async function playRebirthTransition(){
   stage.classList.add("coin-assembling");
   newCoin.style.visibility="visible";newCoin.style.opacity="1";newCoin.classList.add("visible");
   message.textContent="ASSEMBLING THE NEW COIN";
-  addLog("Reconstructing the golden coin, piece by piece...");
+  addLog("Building New Coin");
   const pieceOffsets=[[-34,-30, -32],[34,-30,32],[-34,30,28],[34,30,-28]];
   if(!reduced){
    const assembly=coinPieces.map((piece,i)=>{
@@ -1291,12 +1300,12 @@ async function playRebirthTransition(){
   stage.classList.remove("coin-assembling");
   stage.classList.add("coin-complete","restored");
   message.textContent="POLISHING THE REBORN COIN";
-  addLog("Golden core stabilized. Applying final energy polish...");
+  addLog("Almost Ready");
   if(!reduced)await animateProgress(.82,1,850);else setProgress(1);
   progress.style.width="100%";percent.textContent="100%";
   stage.style.setProperty("--rebuild-progress","1");stage.style.setProperty("--rebuild-angle","360deg");
   await wait(520);
-  message.textContent="SYSTEM UPGRADE COMPLETE";copy.classList.add("rebirth-complete");
+  message.textContent="SYSTEM UPGRADE COMPLETE";addLog("Rebirth Complete!");copy.classList.add("rebirth-complete");
   await wait(700);
   startButton.hidden=false;startButton.disabled=false;
   const clicked=new Promise(resolve=>{continueHandler=()=>resolve();startButton.addEventListener("click",continueHandler,{once:true})});
