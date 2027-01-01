@@ -414,9 +414,23 @@ window.NSR = {};
         solid.flat(px0, pz0, px1, pz1, h, 0x14102a);
         solid.box(px0, 0.15, pz0, px1, 5, pz1, pick([0x211a45, 0x2a1540, 0x10243f]));
         const accent = pick(NEON);
+        // rooftop kitbash: a few parts from a small library, merged into the static batch
+        const mx = (px0 + px1) / 2, mz = (pz0 + pz1) / 2;
+        const roof = (x, z, hx, hz, y0, y1, col) => solid.box(mx + x - hx, h + y0, mz + z - hz, mx + x + hx, h + y1, mz + z + hz, col);
+        const part = Math.floor(rnd() * 4);
+        if (part === 0) {          // air conditioning units
+          for (const x of [-4, 0, 4]) { roof(x, -3, 1.4, 1.8, 0, 1.6, 0x3a3658); roof(x, -3, 0.9, 1.2, 1.6, 1.8, 0x15121f); }
+        } else if (part === 1) {   // water tank on legs
+          for (const x of [-1.8, 1.8]) for (const z of [-1.8, 1.8]) roof(x, z, 0.2, 0.2, 0, 2, 0x454066);
+          roof(0, 0, 2.6, 2.6, 2, 5.5, 0x4a3250); roof(0, 0, 2.9, 2.9, 5.5, 6, 0x2a1d38);
+        } else if (part === 2) {   // stepped penthouse
+          roof(0, 0, 5, 5, 0, 3.5, 0x211a45); roof(0, 0, 5.2, 5.2, 3.5, 3.8, accent); roof(0, 0, 2.5, 2.5, 3.8, 6, 0x191434);
+        } else {                   // antenna cluster
+          for (const [x, z, t] of [[-3, -2, 7], [2, 3, 10], [4, -4, 5]]) { roof(x, z, 0.15, 0.15, 0, t, 0x6a6f95); roof(x, z, 0.4, 0.4, t, t + 0.4, 0xff3355); }
+        }
         solid.box(px0 - 0.2, 5, pz0 - 0.2, px1 + 0.2, 5.3, pz1 + 0.2, accent);
         if (rnd() < 0.55) solid.box(px0 - 0.15, h, pz0 - 0.15, px1 + 0.15, h + 0.5, pz1 + 0.15, accent);
-        if (h > 55) solid.box(px0 + cw / 2 - 0.3, h, pz0 + cw / 2 - 0.3, px0 + cw / 2 + 0.3, h + 12, pz0 + cw / 2 + 0.3, 0xff3355);
+        if (h > 55 && part !== 2) solid.box(px0 + cw / 2 - 0.3, h, pz0 + cw / 2 - 0.3, px0 + cw / 2 + 0.3, h + 12, pz0 + cw / 2 + 0.3, 0xff3355);
         const faces = [];
         if (a === 2) faces.push(0); if (a === 0) faces.push(1); if (b === 2) faces.push(2); if (b === 0) faces.push(3);
         for (const f of faces) {
@@ -607,19 +621,92 @@ window.NSR = {};
     return new T.Mesh(g, mat);
   }
 
-  G.makeCar = function (color) {
-    const A = assets(), car = new T.Group(), body = new T.Group();
-    const paint = new T.MeshPhongMaterial({ color, shininess: 110, specular: 0xffffff, emissive: new T.Color(color).multiplyScalar(0.18) });
+  // Glossy lacquer over coloured paint, reflecting the neon environment map.
+  G.paintMat = color => new T.MeshPhysicalMaterial({
+    color, metalness: 0.45, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.06,
+    envMap: G.envMap, envMapIntensity: 1.3, emissive: new T.Color(color).multiplyScalar(0.1)
+  });
+
+  // A tiny scene of light strips, baked once, gives the clearcoat something to reflect.
+  G.makeEnvMap = function (renderer) {
+    const env = new T.Scene();
+    env.background = new T.Color(0x140a30);
+    const strip = (color, w, h, x, y, z) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color, side: T.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m);
+    };
+    strip(0x21d4ff, 3, 12, -10, 3, 2); strip(0xff2bd6, 3, 12, 10, 3, -2);
+    strip(0x8b5cf6, 14, 2, 0, 2, -10); strip(0xffffff, 10, 3, 0, 10, 0); strip(0xffd9a0, 8, 1, 0, 1, 10);
+    const pm = new T.PMREMGenerator(renderer);
+    G.envMap = pm.fromScene(env, 0.02).texture;
+    pm.dispose();
+  };
+
+  // Merge all kit parts sharing a material into one mesh, to keep draw calls low.
+  function weld(parts, mat) {
+    const pos = [], nor = [];
+    for (const g of parts) {
+      const n = g.index ? g.toNonIndexed() : g;
+      for (const v of n.attributes.position.array) pos.push(v);
+      for (const v of n.attributes.normal.array) nor.push(v);
+    }
+    const out = new T.BufferGeometry();
+    out.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    out.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+    return new T.Mesh(out, mat);
+  }
+
+  /* ---- Kitbash library: one shared chassis plus swappable parts. ---- */
+  const KITS = [
+    { wing: 'gt',      scoop: true,  vents: false, pipes: 2 },
+    { wing: 'ducktail', scoop: false, vents: true,  pipes: 4 },
+    { wing: 'twin',    scoop: true,  vents: true,  pipes: 2 },
+    { wing: 'fins',    scoop: false, vents: false, pipes: 4 }
+  ];
+
+  G.makeCar = function (color, kit = 0) {
+    const A = assets(), car = new T.Group(), body = new T.Group(), k = KITS[kit % KITS.length];
+    const paint = G.paintMat(color);
+    const carbon = new T.MeshPhongMaterial({ color: 0x14141c, shininess: 60 });
+    const tail = new T.MeshBasicMaterial({ color: 0x99101c });
     body.add(profile([[-2.25, 0.35], [2.25, 0.35], [2.35, 0.62], [1.6, 0.82], [0.7, 0.95], [-1.5, 1.02], [-2.25, 0.95]], 1.95, paint));
     body.add(profile([[-1.45, 0.98], [0.8, 0.93], [0.05, 1.45], [-0.8, 1.46]], 1.55, A.glass));
-    const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); body.add(m); return m; };
-    box(2.0, 0.08, 0.42, paint, 0, 1.25, -2.05);
-    box(0.08, 0.26, 0.2, paint, 0.7, 1.1, -2.05); box(0.08, 0.26, 0.2, paint, -0.7, 1.1, -2.05);
-    const tail = new T.MeshBasicMaterial({ color: 0x99101c });
+
+    const bins = new Map();
+    const add = (g, mat, x, y, z) => { g.translate(x, y, z); if (!bins.has(mat)) bins.set(mat, []); bins.get(mat).push(g); };
+    const box = (w, h, d, mat, x, y, z, rz = 0) => add(new T.BoxGeometry(w, h, d).rotateZ(rz), mat, x, y, z);
+
+    box(1.35, 0.06, 0.8, paint, 0, 1.52, -0.38);            // roof panel
+    box(2.2, 0.07, 0.4, carbon, 0, 0.27, 2.28);             // front splitter
+    box(1.0, 0.16, 0.06, carbon, 0, 0.47, 2.43);            // grille
+    box(1.9, 0.14, 0.3, carbon, 0, 0.34, -2.3);             // diffuser
+    for (const x of [-0.6, -0.2, 0.2, 0.6]) box(0.05, 0.18, 0.36, carbon, x, 0.3, -2.34);
     for (const s of [-1, 1]) {
+      box(0.12, 0.14, 1.9, carbon, s * 1.07, 0.38, 0);      // side skirt
+      for (const z of [1.45, -1.45]) box(0.16, 0.12, 1.1, carbon, s * 1.08, 0.94, z);   // arch flare
+      box(0.22, 0.06, 0.08, carbon, s * 0.96, 1.08, 0.62);  // mirror stalk
+      box(0.2, 0.14, 0.26, paint, s * 1.14, 1.12, 0.62);    // mirror
       box(0.55, 0.14, 0.1, A.head, s * 0.62, 0.64, 2.42);
       box(0.66, 0.14, 0.1, tail, s * 0.6, 0.82, -2.36);
+      for (let i = 0; i < k.pipes / 2; i++)
+        add(new T.CylinderGeometry(0.09, 0.09, 0.22, 10).rotateX(Math.PI / 2), A.rim, s * (0.45 + i * 0.24), 0.48, -2.38);
+      if (k.vents) for (let i = 0; i < 3; i++) box(0.34, 0.04, 0.07, carbon, s * 0.5, 0.92, 1.05 + i * 0.16);
     }
+    if (k.scoop) { box(0.6, 0.14, 0.6, paint, 0, 0.95, 1.2); box(0.46, 0.07, 0.04, carbon, 0, 0.97, 1.51); }
+
+    if (k.wing === 'gt') {
+      box(2.0, 0.08, 0.42, paint, 0, 1.34, -2.08);
+      for (const s of [-1, 1]) { box(0.08, 0.34, 0.2, carbon, s * 0.7, 1.14, -2.05); box(0.06, 0.24, 0.5, carbon, s * 1.02, 1.34, -2.08); }
+    } else if (k.wing === 'ducktail') {
+      box(1.9, 0.14, 0.34, paint, 0, 1.07, -2.14);
+    } else if (k.wing === 'twin') {
+      for (const y of [1.24, 1.48]) box(1.9, 0.06, 0.34, paint, 0, y, -2.1);
+      for (const s of [-1, 1]) box(0.07, 0.58, 0.3, carbon, s * 0.92, 1.24, -2.1);
+    } else {
+      for (const s of [-1, 1]) box(0.07, 0.34, 0.75, paint, s * 0.85, 1.14, -1.95, -s * 0.25);
+      box(1.5, 0.05, 0.22, carbon, 0, 1.06, -2.18);
+    }
+    bins.forEach((parts, mat) => body.add(weld(parts, mat)));
     car.add(body);
     car.userData.wheels = [];
     for (const [x, z] of [[-1, 1.45], [1, 1.45], [-1, -1.45], [1, -1.45]]) {
@@ -737,12 +824,13 @@ window.NSR = {};
     scene.add(new T.HemisphereLight(0x9db4ff, 0x301040, 0.9));
     const lam = c => new T.MeshPhongMaterial({ color: c, shininess: 25 });
     const lit = c => new T.MeshBasicMaterial({ color: c });
-    const dark = lam(0x14111f), trim = lam(0x231d38), paint = new T.MeshPhongMaterial({ color: 0x1ea7ff, shininess: 120, specular: 0xffffff });
+    const dark = lam(0x14111f), trim = lam(0x231d38), paint = G.paintMat(0x1ea7ff);
     const box = (parent, w, h, d, mat) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); parent.add(m); return m; };
 
     // Parts that stretch with screen width are authored for a 1-unit half width.
     const wide = new T.Group(); scene.add(wide);
     const hood = box(wide, 1.5, 0.04, 0.8, paint); hood.position.set(0, -0.50, -1.45); hood.rotation.x = 0.05;
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) box(wide, 0.16, 0.012, 0.035, dark).position.set(s * 0.42, -0.465, -1.3 - i * 0.09);
     const dash = box(wide, 2.4, 0.34, 0.25, dark); dash.position.set(0, -0.66, -1.0);
     const lip = box(wide, 2.4, 0.035, 0.3, trim); lip.position.set(0, -0.485, -1.0);
     const neon = box(wide, 2.4, 0.008, 0.01, lit(0xff2bd6)); neon.position.set(0, -0.505, -0.845);
@@ -770,7 +858,7 @@ window.NSR = {};
     let last = '';
     return {
       scene, camera,
-      setColor: c => paint.color.setHex(c),
+      setColor: c => { paint.color.setHex(c); paint.emissive.setHex(c).multiplyScalar(0.1); },
       resize(aspect) {
         camera.aspect = aspect; camera.updateProjectionMatrix();
         const half = 0.7 * aspect;    // visible half width at depth 1
@@ -1041,7 +1129,6 @@ window.NSR = {};
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas: $('view'), antialias: window.devicePixelRatio < 2, powerPreference: 'high-performance' }); }
   catch (e) { return fail('This browser could not start 3D graphics (WebGL). Try another browser or enable hardware acceleration.'); }
-  renderer.autoClear = false;
 
   const scene = new T.Scene();
   scene.background = new T.Color(0x070418);
@@ -1051,9 +1138,11 @@ window.NSR = {};
   const sun = new T.DirectionalLight(0xff66dd, 0.55); sun.position.set(1, 2, 0.5); scene.add(sun);
 
   const city = G.buildCity(scene);
+  G.makeEnvMap(renderer);
+  renderer.autoClear = false;
   const cockpit = G.makeCockpit();
   const traffic = G.newTraffic(34).map((t, k) => {
-    t.mesh = G.makeCar([0x39415f, 0x6b2150, 0x1f4d6b, 0x4a3a7a, 0x77787f][k % 5]);
+    t.mesh = G.makeCar([0x39415f, 0x6b2150, 0x1f4d6b, 0x4a3a7a, 0x77787f][k % 5], k % 4);
     scene.add(t.mesh); return t;
   });
 
@@ -1075,7 +1164,7 @@ window.NSR = {};
     spec = G.CARS.find(c => c.id === id);
     G.save.car = id; G.persist();
     if (playerMesh) scene.remove(playerMesh);
-    playerMesh = G.makeCar(spec.color); scene.add(playerMesh);
+    playerMesh = G.makeCar(spec.color, G.CARS.indexOf(spec)); scene.add(playerMesh);
     cockpit.setColor(spec.color);
   }
 
@@ -1126,7 +1215,7 @@ window.NSR = {};
     clearRivals();
     const rivals = G.RIVALS.map(d => {
       const r = Object.assign({}, d, { i: 0, v: 0, ox: 0, done: 0 });
-      r.mesh = G.makeCar(d.color); scene.add(r.mesh);
+      r.mesh = G.makeCar(d.color, G.RIVALS.indexOf(d) + 1); scene.add(r.mesh);
       G.placeRival(r, path);
       return r;
     });
