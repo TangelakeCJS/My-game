@@ -7,7 +7,7 @@ Play the browser games in this repository:
 
 ## Neon Street Racer
 
-A first-person 3D night street racing game in a neon city, built with Three.js. Pick one of four sports cars, then free roam or race three AI rivals through checkpoints on three routes. Settings cover music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects and traffic during races.
+A third-person 3D night street racing game in a neon city, built with Three.js. Pick one of four sports cars, then free roam or race three AI rivals through checkpoints on three routes. Settings cover music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects and traffic during races.
 
 ### Controls
 
