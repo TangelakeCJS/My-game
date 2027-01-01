@@ -3,11 +3,11 @@
 Play the browser games in this repository:
 
 - [Idle Clicker](https://tangelakecjs.github.io/My-game/idle-clicker.html)
-- [Neon Street Racer](https://tangelakecjs.github.io/My-game/neon-street-racer.html)
+- [▶ Play Golden Hour Racer](https://tangelakecjs.github.io/My-game/neon-street-racer.html)
 
-## Neon Street Racer
+## Golden Hour Racer
 
-A third-person 3D night street racing game in a neon city, built with Three.js. Pick one of four sports cars, then free roam or race three AI rivals through checkpoints on three routes. Settings cover music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects and traffic during races.
+A third-person 3D city racing game built with Three.js, featuring a warm golden-hour sunset atmosphere and refreshed UI and environment colours. Pick one of four sports cars, then free roam or race three AI rivals through checkpoints on three routes. Settings cover music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects and traffic during races.
 
 ### Controls
 
