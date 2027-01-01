@@ -8,17 +8,19 @@
 <p align="center">
   <a href="https://tangelakecjs.github.io/My-game/racing-game.html">🏁 Play Racing Game</a>
   &nbsp; · &nbsp;
-  <a href="https://tangelakecjs.github.io/My-game/idle-clicker.html">✨ Play Evolve Clicker</a>
+  <a href="https://tangelakecjs.github.io/My-game/idle-clicker.html">🪙 Play Idle Clicker</a>
+  &nbsp; · &nbsp;
+  <a href="https://tangelakecjs.github.io/My-game/evolve-clicker.html">✨ Play Evolve Clicker</a>
 </p>
 
 ---
 
 ## 🕹️ Choose a Game
 
-| 🏁 **Racing Game** | ✨ **Evolve Clicker** |
-|:---:|:---:|
-| Explore the city, drive different cars, and race against AI rivals. | Tap the button to evolve one little spark through ten beautiful forms. Simple, satisfying, and all about the next evolution. |
-| **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/racing-game.html)** | **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/idle-clicker.html)** |
+| 🏁 **Racing Game** | 🪙 **Idle Clicker** | ✨ **Evolve Clicker** |
+|:---:|:---:|:---:|
+| Explore the city, drive different cars, and race against AI rivals. | Tap to earn coins, buy upgrades, and grow your progress. | Click to give one element energy and evolve it through ten forms. |
+| **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/racing-game.html)** | **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/idle-clicker.html)** | **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/evolve-clicker.html)** |
 
 ---
 
@@ -30,7 +32,7 @@
 - **Automatic saving:** Your clicks and current evolution are saved in your browser.
 - **Mobile friendly:** Designed to work on phones, tablets, and desktop screens.
 
-There are no upgrades, rebirths, areas, shops, or extra game modes. Just click, evolve, and enjoy the journey.
+No upgrades, rebirths, areas, shops, or extra modes — just click, evolve, and enjoy the journey.
 
 ---
 
