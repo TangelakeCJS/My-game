@@ -3,107 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d1b">
-<meta name="description" content="A tiny clicker game about growing one little spark into something extraordinary.">
-<title>EVOLVE — A Tiny Clicker Game</title>
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Give a tiny spark energy and watch it evolve through ten beautiful forms.">
+<title>EVOLVE — A Journey of Life</title>
 <style>
-:root{color-scheme:dark;--bg:#090d1b;--panel:#111a2d;--line:#263451;--muted:#8d9bb7;--text:#f4f7ff;--accent:#8b9cff;--glow:#8196ff}
+:root{color-scheme:dark;--bg:#080b18;--panel:#11182b;--line:#293653;--muted:#91a0bd;--text:#f5f7ff;--a:#a7b6ff;--glow:#8196ff}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 38%,#1b2850 0%,#0d1427 42%,#090d1b 78%)}
-button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.app{width:min(100% - 32px,760px);min-height:100svh;margin:auto;display:flex;flex-direction:column;padding:24px 0 max(22px,env(safe-area-inset-bottom))}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100svh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 34%,#202d55 0%,#111a31 37%,#080b18 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 81% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 83%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 44%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 9%,#fff 99%,transparent);background-size:310px 270px}
+button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.app{position:relative;width:min(100% - 30px,820px);min-height:100svh;margin:auto;padding:20px 0 max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:2.6px;font-size:13px}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #8298ff55;border-radius:13px;background:linear-gradient(145deg,#293a68,#17213c);box-shadow:0 6px 22px #617aff22;font-size:19px}
-.version{font-size:9px;letter-spacing:1.4px;color:#aebbe0;border:1px solid #344363;border-radius:30px;padding:8px 11px}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 0 28px}
-.kicker{font-size:10px;font-weight:900;letter-spacing:3.2px;color:#9eafff;text-transform:uppercase}
-h1{font-size:clamp(32px,8vw,54px);letter-spacing:-2.5px;line-height:1.04;margin:12px 0 8px;font-weight:1000}
-.subtitle{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
-.counter{margin-top:28px;display:flex;align-items:baseline;gap:8px;justify-content:center}
-.counter strong{font-size:clamp(34px,9vw,52px);font-weight:950;letter-spacing:-2px;font-variant-numeric:tabular-nums}
-.counter span{font-size:10px;color:var(--muted);letter-spacing:1.8px;font-weight:850}
-.stage{font-size:11px;color:#d2dcff;font-weight:850;letter-spacing:1.8px;text-transform:uppercase;margin-top:2px}
-.art-wrap{width:min(68vw,300px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:22px auto 25px}
-.ring{position:absolute;inset:5%;border:1px solid #8b9cff2c;border-radius:50%;box-shadow:0 0 60px #7088ff12,inset 0 0 55px #7088ff0b;animation:spin 24s linear infinite}
-.ring:before,.ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#aebaff;box-shadow:0 0 16px #8da1ff;top:13%;left:17%}
-.ring:after{top:auto;left:auto;bottom:11%;right:15%;width:5px;height:5px}
-.orbit{position:absolute;inset:15%;border:1px dashed #9eafff22;border-radius:50%;animation:spin 34s linear infinite reverse}
-.orb{width:63%;height:63%;display:grid;place-items:center;position:relative;border-radius:42% 58% 57% 43% / 45% 42% 58% 55%;background:radial-gradient(circle at 32% 25%,var(--light,#e6edff) 0%,var(--mid,#9cafff) 24%,var(--deep,#536de0) 68%,#263b88 100%);box-shadow:inset -15px -18px 35px #111c52aa,inset 9px 9px 22px #ffffff55,0 0 42px var(--glow),0 0 100px color-mix(in srgb,var(--glow),transparent 55%);transition:background .5s,box-shadow .5s;animation:float 4s ease-in-out infinite}
-.orb:before{content:"";position:absolute;inset:9%;border:1px solid #ffffff48;border-radius:inherit;filter:blur(.2px)}
-.orb-symbol{position:relative;z-index:1;font-size:clamp(54px,15vw,86px);filter:drop-shadow(0 7px 13px #101a4b88);user-select:none;transition:transform .35s}
-.orb.pop{animation:pop .48s cubic-bezier(.2,.8,.2,1)}
-.art-wrap.evolve .orb{animation:evolve .85s ease}
-.progress-wrap{width:min(100%,350px);margin:0 auto 21px}
-.progress-label{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#aebbd8;font-weight:800;margin-bottom:8px}
-.track{height:7px;background:#1b2741;border:1px solid #2b3a5a;border-radius:30px;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6f87ff,#b5c6ff);border-radius:30px;box-shadow:0 0 14px #8298ff88;transition:width .3s ease}
-.click-btn{width:min(100%,350px);min-height:62px;border:1px solid #c3ceff66;border-radius:18px;background:linear-gradient(135deg,#9eafff,#657cf0 58%,#5269db);color:#101a43;font-size:14px;font-weight:1000;letter-spacing:1.4px;box-shadow:0 10px 30px #627bff40,inset 0 1px 0 #ffffffaa;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}
-.click-btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 36px #627bff55}
-.click-btn:active{transform:translateY(2px) scale(.985);filter:brightness(.95)}
-.click-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.tap-hint{font-size:10px;color:#7383a5;margin-top:13px}
-.next{display:flex;align-items:center;gap:9px;margin-top:28px;padding:10px 14px;border:1px solid #273653;border-radius:13px;background:#111a2d88;color:#8797b8;font-size:10px}
-.next strong{color:#d5ddf6;font-weight:850}
-footer{display:flex;justify-content:center;align-items:center;gap:8px;color:#62718f;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;padding-top:14px}
-.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #879aff66;border-radius:30px;background:#182547;color:#e9edff;font-size:12px;font-weight:900;box-shadow:0 12px 35px #0006;transition:.25s;z-index:5;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:1000;letter-spacing:3px}
+.logo{width:38px;height:38px;display:grid;place-items:center;border:1px solid #9aabff66;border-radius:13px;background:linear-gradient(145deg,#344779,#17213d);box-shadow:0 5px 24px #7189ff25;font-size:21px}
+.head-actions{display:flex;gap:8px;align-items:center}
+.pill,.icon-btn{border:1px solid #344363;border-radius:30px;background:#111a2d;color:#b9c6e4;font-size:9px;font-weight:900;letter-spacing:1px;padding:9px 12px}
+.icon-btn{width:37px;height:37px;padding:0;font-size:15px;cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 0 24px}
+.eyebrow{color:#aebaff;font-size:9px;font-weight:950;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(32px,7vw,54px);letter-spacing:-2.5px;line-height:1.03;margin:10px 0 8px;font-weight:1000}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(100%,380px);margin:24px auto 0}
+.stat{padding:12px 10px;border:1px solid #2a3857;border-radius:15px;background:#10182bba}
+.stat strong{display:block;font-size:23px;font-weight:950;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:3px;color:#8292b3;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.stage-name{margin-top:20px;color:#e0e7ff;font-size:11px;font-weight:950;letter-spacing:2px;text-transform:uppercase}
+.stage-sub{margin-top:5px;color:#8798bb;font-size:10px}
+.art{width:min(65vw,280px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:8px auto 13px;isolation:isolate}
+.aura{position:absolute;inset:9%;border-radius:50%;background:var(--glow);opacity:.12;filter:blur(35px);transition:background .5s,opacity .5s}
+.ring{position:absolute;inset:5%;border:1px solid #a7b6ff35;border-radius:50%;box-shadow:0 0 55px #8196ff12,inset 0 0 45px #8196ff0d;animation:spin 28s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#dce4ff;box-shadow:0 0 15px #9eb1ff;top:13%;left:17%}
+.ring:after{top:auto;left:auto;right:13%;bottom:16%;width:5px;height:5px}
+.orbit{position:absolute;inset:15%;border:1px dashed #aab8ff30;border-radius:50%;animation:spin 38s linear infinite reverse}
+.orb{width:61%;height:61%;display:grid;place-items:center;position:relative;border-radius:43% 57% 57% 43% / 45% 42% 58% 55%;background:radial-gradient(circle at 32% 24%,var(--light) 0%,var(--mid) 28%,var(--deep) 75%);box-shadow:inset -15px -18px 35px #101a4c88,inset 8px 8px 22px #ffffff55,0 0 35px var(--glow),0 0 90px color-mix(in srgb,var(--glow),transparent 58%);animation:float 4s ease-in-out infinite;transition:background .6s,box-shadow .6s}
+.orb:before{content:"";position:absolute;inset:9%;border:1px solid #ffffff55;border-radius:inherit}
+.symbol{position:relative;font-size:clamp(54px,15vw,84px);filter:drop-shadow(0 7px 12px #11194488);user-select:none}
+.orb.tap{animation:tap .38s ease}
+.art.evolving .orb{animation:evolve .9s ease}
+.progress{width:min(100%,380px);margin:0 auto 17px;text-align:left}
+.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#aab8d5;font-size:9px;font-weight:850}
+.track{height:8px;border:1px solid #334363;border-radius:20px;background:#18233c;overflow:hidden}
+.track-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#738bff,#c5d0ff);box-shadow:0 0 15px #8ba1ff88;transition:width .35s ease}
+.progress-note{margin-top:7px;color:#7182a5;font-size:9px}
+.click-btn{width:min(100%,380px);min-height:62px;border:1px solid #d4dcff80;border-radius:18px;background:linear-gradient(130deg,#c0cbff,#8298ff 55%,#6578e9);color:#101a42;font-size:13px;font-weight:1000;letter-spacing:1.4px;box-shadow:0 10px 30px #627bff45,inset 0 1px 0 #ffffffb8;cursor:pointer;transition:transform .14s,filter .14s,box-shadow .14s}
+.click-btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 36px #627bff60}
+.click-btn:active{transform:translateY(2px) scale(.985)}
+.click-btn:disabled{opacity:.8;cursor:default}
+.hint{margin-top:10px;color:#7889aa;font-size:9px}
+.next-card{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,380px);margin-top:22px;padding:12px;border:1px solid #2a3856;border-radius:14px;background:#111a2bbd;text-align:left}
+.next-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#202d4c;font-size:19px}
+.next-copy{flex:1}.next-copy span{display:block;color:#7889a9;font-size:8px;font-weight:900;letter-spacing:1.5px}.next-copy strong{display:block;margin-top:3px;color:#e1e8ff;font-size:11px}
+.next-count{color:#9dadd0;font-size:9px;font-weight:900}
+.collection{width:100%;margin-top:28px;text-align:left}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:11px}
+.section-head strong{font-size:11px;letter-spacing:1.5px}
+.section-head span{font-size:9px;color:#8292b1}
+.forms{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.form{min-width:0;padding:10px 3px 9px;border:1px solid #293653;border-radius:12px;background:#10182a;text-align:center;opacity:.45;filter:saturate(.35)}
+.form.unlocked{opacity:1;filter:none;background:#17233b;border-color:#53658c}
+.form.current{border-color:#a9b8ff;box-shadow:0 0 18px #8298ff25}
+.form .emoji{display:block;font-size:21px}
+.form small{display:block;margin-top:5px;color:#aebbd7;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{display:flex;justify-content:center;gap:8px;padding-top:15px;color:#62718f;font-size:8px;letter-spacing:1.5px;text-transform:uppercase}
+.toast{position:fixed;z-index:10;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;max-width:calc(100% - 30px);padding:12px 17px;border:1px solid #9aabff77;border-radius:30px;background:#1a2849;color:#f0f3ff;font-size:11px;font-weight:900;box-shadow:0 12px 35px #0008;transition:.25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.particle{position:absolute;left:50%;top:50%;font-size:17px;pointer-events:none;animation:burst .8s ease-out forwards;z-index:4}
+.particle{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;font-size:17px;animation:burst .9s ease-out forwards}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.83) rotate(-7deg)}70%{transform:scale(1.1) rotate(5deg)}100%{transform:scale(1)}}
-@keyframes evolve{0%{transform:scale(1)}35%{transform:scale(.7) rotate(-12deg);filter:brightness(1.8)}70%{transform:scale(1.18) rotate(8deg);filter:brightness(1.3)}100%{transform:scale(1);filter:brightness(1)}}
-@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.4) rotate(100deg)}}
-@media(max-height:700px){.app{padding-top:15px}main{padding:20px 0 15px}.counter{margin-top:15px}.art-wrap{width:min(52vw,220px);margin:12px auto 14px}.next{margin-top:16px}}
+@keyframes tap{0%{transform:scale(1)}35%{transform:scale(.88) rotate(-5deg)}75%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1)}}
+@keyframes evolve{0%{transform:scale(1)}30%{transform:scale(.65) rotate(-12deg);filter:brightness(1.8)}65%{transform:scale(1.2) rotate(8deg);filter:brightness(1.4)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3) rotate(130deg)}}
+@media(max-width:520px){.app{width:min(100% - 24px,820px);padding-top:14px}main{padding-top:25px}.art{width:min(64vw,250px)}.forms{gap:5px}.form{padding:8px 1px}.form .emoji{font-size:18px}.form small{font-size:7px}}
+@media(max-height:760px){main{padding-top:18px}.stats{margin-top:15px}.art{width:min(48vw,210px);margin:4px auto 8px}.stage-name{margin-top:13px}.next-card{margin-top:15px}.collection{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><span class="brand-mark">✧</span><span>EVOLVE</span></div><span class="version">A TINY CLICKER GAME</span></header>
+<header>
+ <div class="brand"><span class="logo">✧</span><span>EVOLVE</span></div>
+ <div class="head-actions"><span class="pill">A JOURNEY OF LIFE</span><button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button><button class="icon-btn" id="resetBtn" type="button" aria-label="Reset game" title="Reset progress">↻</button></div>
+</header>
 <main>
-<div class="kicker">EVERY CLICK CHANGES EVERYTHING</div>
-<h1>From tiny to cosmic.</h1>
-<p class="subtitle">Give your little element some energy.<br>See what it becomes.</p>
-<div class="counter"><strong id="clickCount">0</strong><span>TOTAL CLICKS</span></div>
-<div class="stage" id="stageName">01 · Tiny Spark</div>
-<div class="art-wrap" id="artWrap"><div class="ring"></div><div class="orbit"></div><div class="orb" id="orb"><span class="orb-symbol" id="symbol">✦</span></div></div>
-<div class="progress-wrap"><div class="progress-label"><span id="progressText">Evolution progress</span><span id="progressCount">0 / 8</span></div><div class="track"><i id="progressBar"></i></div></div>
-<button class="click-btn" id="clickButton" type="button">✦ &nbsp; GIVE IT ENERGY</button>
-<div class="tap-hint">One click. One step closer to the next form.</div>
-<div class="next"><span>✧</span><span>UP NEXT</span><strong id="nextName">Little Sprout</strong></div>
+ <div class="eyebrow">A little energy goes a long way</div>
+ <h1>From tiny to cosmic.</h1>
+ <p class="subtitle">Every tap brings a new form to life.<br>Keep going and discover what comes next.</p>
+ <div class="stats">
+  <div class="stat"><strong id="clickCount">0</strong><span>TOTAL ENERGY GIVEN</span></div>
+  <div class="stat"><strong id="formCount">1 / 10</strong><span>FORMS DISCOVERED</span></div>
+ </div>
+ <div class="stage-name" id="stageName">01 · Tiny Spark</div>
+ <div class="stage-sub" id="stageSub">A new beginning.</div>
+ <div class="art" id="art"><div class="aura"></div><div class="ring"></div><div class="orbit"></div><div class="orb" id="orb"><span class="symbol" id="symbol">✦</span></div></div>
+ <div class="progress">
+  <div class="progress-label"><span id="progressTitle">NEXT EVOLUTION</span><span id="progressCount">0 / 8 energy</span></div>
+  <div class="track"><div class="track-fill" id="progressBar"></div></div>
+  <div class="progress-note" id="progressNote">Give it energy to help it grow.</div>
+ </div>
+ <button class="click-btn" id="clickButton" type="button">✦ &nbsp; GIVE IT ENERGY</button>
+ <div class="hint">Tap anywhere on the button · Your progress saves automatically</div>
+ <div class="next-card"><div class="next-icon" id="nextIcon">🌱</div><div class="next-copy"><span>YOUR NEXT DISCOVERY</span><strong id="nextName">Little Sprout</strong></div><div class="next-count" id="nextCount">8 energy</div></div>
+ <section class="collection">
+  <div class="section-head"><strong>THE EVOLUTION JOURNEY</strong><span id="collectionCount">1 of 10 discovered</span></div>
+  <div class="forms" id="forms"></div>
+ </section>
 </main>
-<footer><span>✦</span><span>A small journey of evolution</span><span>✦</span></footer>
+<footer><span>✦</span><span>Keep growing. Keep glowing.</span><span>✦</span></footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-(()=>{
+(()=> {
 "use strict";
 const stages=[
-{name:"Tiny Spark",icon:"✦",need:8,light:"#fff4c7",mid:"#ffd978",deep:"#e58a39",glow:"#ffc45c"},
-{name:"Little Sprout",icon:"🌱",need:12,light:"#e5ffd7",mid:"#8ee6a0",deep:"#269b71",glow:"#65e6a0"},
-{name:"Blooming Life",icon:"🌸",need:16,light:"#ffe5f3",mid:"#ff9fc9",deep:"#d94e9c",glow:"#ff83c2"},
-{name:"Crystal Heart",icon:"💎",need:20,light:"#e4ffff",mid:"#83e8ff",deep:"#388edb",glow:"#62dfff"},
-{name:"Flame Spirit",icon:"🔥",need:24,light:"#fff0b8",mid:"#ff9c52",deep:"#db453d",glow:"#ff754d"},
-{name:"Moon Guardian",icon:"🌙",need:28,light:"#f1edff",mid:"#b5a7ff",deep:"#6254c8",glow:"#a99aff"},
-{name:"Star Creator",icon:"🌟",need:32,light:"#fff9c9",mid:"#ffe17b",deep:"#d99b35",glow:"#ffdb70"},
-{name:"Cosmic World",icon:"🪐",need:40,light:"#e5dfff",mid:"#a98bff",deep:"#5946ba",glow:"#a48aff"},
-{name:"Galaxy Core",icon:"🌌",need:50,light:"#f5dfff",mid:"#d18aff",deep:"#7540bd",glow:"#ca8aff"},
-{name:"Eternal Light",icon:"☀️",need:60,light:"#fffde0",mid:"#fff0a0",deep:"#e4a93e",glow:"#ffe68a"}
+ {name:"Tiny Spark",icon:"✦",need:8,desc:"Every great journey starts with a spark.",colors:["#fff4c7","#ffd978","#e58a39","#ffc45c"]},
+ {name:"Little Sprout",icon:"🌱",need:12,desc:"A little life is beginning to grow.",colors:["#e5ffd7","#8ee6a0","#269b71","#65e6a0"]},
+ {name:"Blooming Life",icon:"🌸",need:16,desc:"Your spark has blossomed into something beautiful.",colors:["#ffe5f3","#ff9fc9","#d94e9c","#ff83c2"]},
+ {name:"Crystal Heart",icon:"💎",need:20,desc:"A brilliant heart, shining from within.",colors:["#e4ffff","#83e8ff","#388edb","#62dfff"]},
+ {name:"Flame Spirit",icon:"🔥",need:24,desc:"A bold spirit burns with endless energy.",colors:["#fff0b8","#ff9c52","#db453d","#ff754d"]},
+ {name:"Moon Guardian",icon:"🌙",need:28,desc:"A quiet guardian lights up the night.",colors:["#f1edff","#b5a7ff","#6254c8","#a99aff"]},
+ {name:"Star Creator",icon:"🌟",need:32,desc:"A star is born, brighter than ever.",colors:["#fff9c9","#ffe17b","#d99b35","#ffdb70"]},
+ {name:"Cosmic World",icon:"🪐",need:40,desc:"A whole new world begins to spin.",colors:["#e5dfff","#a98bff","#5946ba","#a48aff"]},
+ {name:"Galaxy Core",icon:"🌌",need:50,desc:"Countless stars gather into one galaxy.",colors:["#f5dfff","#d18aff","#7540bd","#ca8aff"]},
+ {name:"Eternal Light",icon:"☀️",need:0,desc:"The final form. Your little spark became a universe.",colors:["#fffde0","#fff0a0","#e4a93e","#ffe68a"]}
 ];
-const key="evolve-clicker-save-v1";
-let state={clicks:0,stage:0,progress:0};
+const STORAGE_KEY="evolve-clicker-save-v2";
+let state={clicks:0,stage:0,progress:0,sound:false};
 const $=id=>document.getElementById(id);
-const safeLoad=()=>{try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&Number.isSafeInteger(raw.clicks)&&raw.clicks>=0){state.clicks=raw.clicks;state.stage=Math.min(stages.length-1,Math.max(0,Number(raw.stage)||0));state.progress=Math.max(0,Number(raw.progress)||0);while(state.stage<stages.length-1&&state.progress>=stages[state.stage].need){state.progress-=stages[state.stage].need;state.stage++}}}catch(e){}};
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}};
-let toastTimer;
-function toast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
-function render(){const s=stages[state.stage],next=stages[Math.min(state.stage+1,stages.length-1)];$("clickCount").textContent=state.clicks.toLocaleString();$("stageName").textContent=String(state.stage+1).padStart(2,"0")+" · "+s.name;$("symbol").textContent=s.icon;$("orb").style.setProperty("--light",s.light);$("orb").style.setProperty("--mid",s.mid);$("orb").style.setProperty("--deep",s.deep);$("orb").style.setProperty("--glow",s.glow);$("progressText").textContent=state.stage===stages.length-1?"Final form reached":"Evolution progress";$("progressCount").textContent=state.stage===stages.length-1?"MAX":state.progress+" / "+s.need;$("progressBar").style.width=state.stage===stages.length-1?"100%":(state.progress/s.need*100)+"%";$("nextName").textContent=state.stage===stages.length-1?"You reached the final form":next.name;$("clickButton").innerHTML=state.stage===stages.length-1?"✧ &nbsp; KEEP THE LIGHT ALIVE":"✦ &nbsp; GIVE IT ENERGY";}
-function burst(){const wrap=$("artWrap");for(let i=0;i<9;i++){const p=document.createElement("span");p.className="particle";p.textContent=["✦","✧","·","✺"][i%4];const angle=(Math.PI*2*i)/9,distance=90+Math.random()*55;p.style.setProperty("--x",Math.cos(angle)*distance+"px");p.style.setProperty("--y",Math.sin(angle)*distance+"px");p.style.color=stages[state.stage].light;wrap.appendChild(p);setTimeout(()=>p.remove(),850)}}
-function click(){state.clicks++;if(state.stage<stages.length-1){state.progress++;if(state.progress>=stages[state.stage].need){state.progress=0;state.stage++;$("artWrap").classList.remove("evolve");void $("artWrap").offsetWidth;$("artWrap").classList.add("evolve");burst();toast("✨ Evolved into "+stages[state.stage].name+"!")}else{$("orb").classList.remove("pop");void $("orb").offsetWidth;$("orb").classList.add("pop")}}else{$("orb").classList.remove("pop");void $("orb").offsetWidth;$("orb").classList.add("pop")}render();save()}
+let toastTimer,audioContext=null;
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!data||!Number.isSafeInteger(data.clicks)||data.clicks<0)return;
+  state.clicks=data.clicks;
+  state.stage=Math.max(0,Math.min(stages.length-1,Math.floor(Number(data.stage)||0)));
+  state.progress=Math.max(0,Math.floor(Number(data.progress)||0));
+  state.sound=data.sound===true;
+  while(state.stage<stages.length-1&&state.progress>=stages[state.stage].need){state.progress-=stages[state.stage].need;state.stage++}
+  if(state.stage===stages.length-1)state.progress=0;
+ }catch(e){}
+}
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function playTone(evolved){
+ if(!state.sound)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  audioContext=audioContext||new Ctx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(evolved?660:420,audioContext.currentTime);
+  if(evolved)osc.frequency.exponentialRampToValueAtTime(990,audioContext.currentTime+.22);
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.09,audioContext.currentTime+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+(evolved?.34:.12));
+  osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+(evolved?.36:.14));
+ }catch(e){}
+}
+function render(){
+ const s=stages[state.stage],final=state.stage===stages.length-1,next=stages[Math.min(state.stage+1,stages.length-1)];
+ $("clickCount").textContent=state.clicks.toLocaleString();
+ $("formCount").textContent=(state.stage+1)+" / "+stages.length;
+ $("stageName").textContent=String(state.stage+1).padStart(2,"0")+" · "+s.name;
+ $("stageSub").textContent=s.desc;
+ $("symbol").textContent=s.icon;
+ const orb=$("orb");
+ ["--light","--mid","--deep","--glow"].forEach((p,i)=>orb.style.setProperty(p,s.colors[i]));
+ $("art").style.setProperty("--glow",s.colors[3]);
+ $("progressTitle").textContent=final?"EVOLUTION COMPLETE":"NEXT EVOLUTION";
+ $("progressCount").textContent=final?"MAX LEVEL":state.progress+" / "+s.need+" energy";
+ $("progressBar").style.width=final?"100%":(state.progress/s.need*100)+"%";
+ $("progressNote").textContent=final?"You discovered every form. Keep giving your light energy!":(s.need-state.progress)+" more energy until the next form.";
+ $("clickButton").innerHTML=final?"✧ &nbsp; KEEP YOUR LIGHT GLOWING":"✦ &nbsp; GIVE IT ENERGY";
+ $("nextIcon").textContent=final?"🏆":next.icon;
+ $("nextName").textContent=final?"All forms discovered":next.name;
+ $("nextCount").textContent=final?"Complete":next.need+" energy";
+ $("collectionCount").textContent=(state.stage+1)+" of "+stages.length+" discovered";
+ $("soundBtn").textContent=state.sound?"♫":"♪";
+ $("soundBtn").style.borderColor=state.sound?"#9aabff":"#344363";
+ $("forms").innerHTML=stages.map((form,i)=>'<div class="form '+(i<=state.stage?"unlocked ":"")+(i===state.stage?"current":"")+'" title="'+(i<=state.stage?form.name:"Undiscovered form")+'"><span class="emoji">'+(i<=state.stage?form.icon:"？")+'</span><small>'+(i<=state.stage?form.name:"?????")+'</small></div>').join("");
+}
+function burst(){
+ const wrap=$("art"),symbols=["✦","✧","·","✺","✴"];
+ for(let i=0;i<16;i++){
+  const p=document.createElement("span"),angle=2*Math.PI*i/16,distance=85+Math.random()*65;
+  p.className="particle";p.textContent=symbols[i%symbols.length];
+  p.style.setProperty("--x",Math.cos(angle)*distance+"px");
+  p.style.setProperty("--y",Math.sin(angle)*distance+"px");
+  p.style.color=stages[state.stage].colors[0];wrap.appendChild(p);
+  setTimeout(()=>p.remove(),950);
+ }
+}
+function animateTap(){
+ const orb=$("orb");orb.classList.remove("tap");void orb.offsetWidth;orb.classList.add("tap");
+}
+function click(){
+ state.clicks++;
+ let evolved=false;
+ if(state.stage<stages.length-1){
+  state.progress++;
+  if(state.progress>=stages[state.stage].need){
+   state.progress=0;state.stage++;evolved=true;
+   $("art").classList.remove("evolving");void $("art").offsetWidth;$("art").classList.add("evolving");
+   burst();showToast("✧ New form discovered: "+stages[state.stage].name+"!");
+  }else animateTap();
+ }else animateTap();
+ playTone(evolved);render();save();
+}
 $("clickButton").addEventListener("click",click);
-safeLoad();render();
+$("soundBtn").addEventListener("click",()=>{state.sound=!state.sound;render();save();showToast(state.sound?"Sound effects on":"Sound effects off");if(state.sound)playTone(false)});
+$("resetBtn").addEventListener("click",()=>{
+ if(!window.confirm("Start a new journey? Your current evolution progress will be reset."))return;
+ state={clicks:0,stage:0,progress:0,sound:state.sound};save();render();showToast("A fresh little spark. A new beginning!");
+});
+load();render();
 })();
 </script>
 </body>
