@@ -3,7 +3,7 @@
 Play the browser games in this repository:
 
 - [Idle Clicker](https://tangelakecjs.github.io/My-game/idle-clicker.html)
-- [▶ Play Golden Hour Racer](https://tangelakecjs.github.io/My-game/neon-street-racer.html)
+- [▶ Play Golden Hour Racer](https://tangelakecjs.github.io/My-game/)
 
 ## Golden Hour Racer
 
