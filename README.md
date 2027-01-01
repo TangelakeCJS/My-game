@@ -4,10 +4,10 @@ Choose a game and start playing.
 
 ## 🏁 Games
 
-### 🌅 Golden Hour Racer
-A 3D city racing game with sunset visuals, four cars, free roam, and races against AI rivals.
+### 🏁 Racing Game
+A 3D city racing game with golden-hour visuals, four cars, free roam, and races against AI rivals.
 
-**[▶ Play Golden Hour Racer](https://tangelakecjs.github.io/My-game/)**
+**[▶ Play Racing Game](https://tangelakecjs.github.io/My-game/racing-game.html)**
 
 ### 🪙 Idle Clicker
 Click, upgrade, and build your progress.
@@ -16,7 +16,7 @@ Click, upgrade, and build your progress.
 
 ---
 
-## Golden Hour Racer Controls
+## Racing Game Controls
 
 | Action | Controls |
 |---|---|
