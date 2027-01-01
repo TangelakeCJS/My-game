@@ -257,6 +257,127 @@ window.NSR = {};
   if (!['chase','far','hood','cockpit'].includes(G.save.settings.camera)) G.save.settings.camera = 'chase';
   G.save.settings.traffic = true;
   G.persist = () => { try { localStorage.setItem(KEY, JSON.stringify(G.save)); } catch (e) {} };
+
+  /* OPEN WORLD v2: irregular connected districts, scenic terrain and a curved road graph. */
+  G.GRID = 7; G.SPACING = 145; G.SIZE = 870;
+  const worldNodes = [];
+  const xBase = [-470,-330,-185,-25,145,320,490];
+  const zBase = [-455,-305,-150,15,175,330,485];
+  for (let j=0;j<7;j++) for(let i=0;i<7;i++) {
+    const bendX = Math.sin(j*0.78+i*0.22)*24 + Math.sin(j*0.31)*13;
+    const bendZ = Math.cos(i*0.72+j*0.19)*22 + Math.sin(i*0.38)*12;
+    worldNodes.push({x:xBase[i]+bendX,z:zBase[j]+bendZ});
+  }
+  G.node=(i,j)=>worldNodes[Math.max(0,Math.min(6,j))*7+Math.max(0,Math.min(6,i))];
+  G.worldNodes=worldNodes;
+
+  G.buildCity = function(scene) {
+    const city={solids:[],poles:[],glows:[],beacons:[],lamps:{ns:[],ew:[]},clock:0};
+    const T=THREE, mat=(color,roughness=.85,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+    const ground=new T.Mesh(new T.PlaneGeometry(2400,2400),mat(0x64764c));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;ground.receiveShadow=true;scene.add(ground);
+    const roadMat=mat(0x34383a,.94), shoulderMat=mat(0x77766d), lineMat=mat(0xe8dfc9,.8);
+    const roadPos=[],roadIdx=[],shoulderPos=[],shoulderIdx=[],markPos=[];
+    const pushStrip=(curve,width,y,positions,indices)=>{
+      const pts=curve.getPoints(Math.max(12,Math.ceil(curve.getLength()/9)));
+      const start=positions.length/3;
+      for(let k=0;k<pts.length;k++){
+        const a=pts[Math.max(0,k-1)],b=pts[Math.min(pts.length-1,k+1)];
+        const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1,nx=-dz/len,nz=dx/len,p=pts[k];
+        positions.push(p.x+nx*width/2,y,p.z+nz*width/2,p.x-nx*width/2,y,p.z-nz*width/2);
+        if(k<pts.length-1){const q=start+k*2;indices.push(q,q+1,q+2,q+1,q+3,q+2);}
+      }
+      return pts;
+    };
+    const edges=[];
+    const addEdge=(a,b,kind="street")=>{
+      const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),bend=(Math.sin((a.x+b.z)*.013)+Math.cos((b.x-a.z)*.009))*Math.min(15,len*.07);
+      const mx=(a.x+b.x)/2-dz/len*bend,mz=(a.z+b.z)/2+dx/len*bend;
+      const curve=new T.QuadraticBezierCurve3(new T.Vector3(a.x,.12,a.z),new T.Vector3(mx,.12,mz),new T.Vector3(b.x,.12,b.z));
+      const pts=pushStrip(curve,kind==="highway"?25:kind==="residential"?12:17,.08,roadPos,roadIdx);
+      pushStrip(curve,(kind==="highway"?31:kind==="residential"?16:21),.025,shoulderPos,shoulderIdx);
+      for(let k=2;k<pts.length-2;k+=5){const p=pts[k];markPos.push(p.x-.45,.105,p.z,p.x+.45,.105,p.z);}
+      edges.push({a,b,curve,kind});
+    };
+    // Curved collector roads with selected local links removed to open green corridors.
+    for(let j=0;j<7;j++)for(let i=0;i<6;i++){
+      
+      addEdge(G.node(i,j),G.node(i+1,j),i===3&&j===1?"highway":"street");
+    }
+    for(let j=0;j<6;j++)for(let i=0;i<7;i++){
+      
+      addEdge(G.node(i,j),G.node(i,j+1),i===5&&j===1?"highway":"street");
+    }
+    // Scenic diagonal links create shortcuts and a less repetitive street silhouette.
+    [[0,1,2,2],[2,0,3,2],[3,3,5,4],[1,4,3,5],[4,1,6,2],[0,5,2,6]].forEach(v=>addEdge(G.node(v[0],v[1]),G.node(v[2],v[3]),"residential"));
+    const meshFrom=(pos,idx,material)=>{const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,material);m.receiveShadow=true;scene.add(m);return m;};
+    meshFrom(shoulderPos,shoulderIdx,shoulderMat);meshFrom(roadPos,roadIdx,roadMat);
+    if(markPos.length){const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(markPos,3));const m=new T.LineSegments(g,lineMat);scene.add(m);}
+    // A broad winding river and two water channels; the road network bridges crossings.
+    const waterMat=new T.MeshStandardMaterial({color:0x397f91,roughness:.2,metalness:.18,transparent:true,opacity:.94});
+    const riverCurve=new T.CatmullRomCurve3([[-650,0,-210],[-430,0,-125],[-250,0,-55],[-65,0,5],[120,0,95],[300,0,195],[520,0,310],[680,0,430]].map(p=>new T.Vector3(p[0],-.08,p[2])));
+    const waterPts=riverCurve.getPoints(100),waterP=[],waterI=[];
+    for(let k=0;k<waterPts.length;k++){const a=waterPts[Math.max(0,k-1)],b=waterPts[Math.min(waterPts.length-1,k+1)],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,p=waterPts[k];waterP.push(p.x+nx*24,p.y,p.z+nz*24,p.x-nx*24,p.y,p.z-nz*24);if(k<waterPts.length-1){const q=k*2;waterI.push(q,q+1,q+2,q+1,q+3,q+2);}}
+    meshFrom(waterP,waterI,waterMat);
+    const bankMat=mat(0x9a9875);const bank=new T.Mesh(new T.TubeGeometry(riverCurve,100,25,8,false),bankMat);bank.position.y=-.2;bank.scale.y=.025;scene.add(bank);
+    // A smaller lake with a curved shoreline.
+    const lake=new T.Mesh(new T.CircleGeometry(88,64),waterMat);lake.rotation.x=-Math.PI/2;lake.scale.set(1.25,.72,1);lake.position.set(-365,-.04,300);scene.add(lake);
+    const island=new T.Mesh(new T.CylinderGeometry(7,9,1.2,12),mat(0x8b8662));island.position.set(-360,.05,302);scene.add(island);
+    // Road bridges at key river crossings, with piers and guard rails.
+    const bridgeMat=mat(0xaaa99d,.65),railMat=mat(0xd1c5aa,.55,.12);
+    [[-250,-55],[120,95],[300,195]].forEach(([x,z])=>{
+      const g=new T.Group(),deck=new T.Mesh(new T.BoxGeometry(30,1.1,24),bridgeMat);deck.position.y=.8;g.add(deck);
+      for(const side of [-1,1]){const rail=new T.Mesh(new T.BoxGeometry(30,1.15,.35),railMat);rail.position.set(0,1.75,side*11.5);g.add(rail);for(let q=-13;q<=13;q+=5){const pier=new T.Mesh(new T.BoxGeometry(1.2,9,1.2),bridgeMat);pier.position.set(q,-4,side*7);g.add(pier);}}
+      g.position.set(x,0,z);g.rotation.y=-.48;scene.add(g);
+    });
+    // District-specific buildings. Downtown rises at the centre; suburbs, villas and industry sit farther out.
+    const buildingMats=[0xd5c6ac,0xb97958,0x9aabb0,0xe0d6c2,0x777f83,0xc5a27a,0x8d7967,0xd4c0a1].map(c=>mat(c,.76,.06));
+    const glassMat=mat(0x66808a,.22,.38),roofMat=mat(0x514c46,.9);
+    const boxGeo=new T.BoxGeometry(1,1,1);
+    const buildingBatches=buildingMats.map(m=>new T.InstancedMesh(boxGeo,m,260));
+    buildingBatches.forEach(m=>{m.castShadow=true;m.receiveShadow=true;scene.add(m);});
+    let counts=buildingBatches.map(()=>0),dummy=new T.Object3D();
+    for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+      const a=G.node(i,j),b=G.node(i+1,j+1),cx=(a.x+b.x)/2,cz=(a.z+b.z)/2;
+      const dist=Math.hypot(cx,cz),district=dist<230?"downtown":dist>430?"suburb":(cx>100&&cz>80?"industrial":"midtown");
+      const lots=district==="downtown"?3:district==="suburb"?2:3;
+      for(let n=0;n<lots;n++){
+        const w=(district==="suburb"?22:district==="industrial"?34:25)+Math.random()*16;
+        const d=(district==="suburb"?20:district==="industrial"?32:24)+Math.random()*18;
+        const ox=(Math.random()-.5)*70,oz=(Math.random()-.5)*65;
+        const x=cx+ox,z=cz+oz;
+        if(Math.hypot(x+365,z-300)<125||Math.abs(x)<60&&Math.abs(z)<85)continue;
+        let h=district==="downtown"?48+Math.random()*145:district==="midtown"?24+Math.random()*62:district==="industrial"?12+Math.random()*24:7+Math.random()*12;
+        if(district==="suburb"&&Math.random()<.35)h=5+Math.random()*4;
+        const idx=Math.floor(Math.random()*buildingMats.length),k=counts[idx]++;
+        if(k>=260)continue;
+        dummy.position.set(x,h/2,z);dummy.scale.set(w,h,d);dummy.rotation.y=(Math.random()-.5)*.22;dummy.updateMatrix();buildingBatches[idx].setMatrixAt(k,dummy.matrix);
+        city.solids.push({x0:x-w/2,z0:z-d/2,x1:x+w/2,z1:z+d/2});
+        const roof=new T.Mesh(boxGeo,roofMat);roof.position.set(x,h+.25,z);roof.scale.set(w*.94,.5,d*.94);scene.add(roof);
+        if(h>35){const pane=new T.Mesh(boxGeo,glassMat);pane.position.set(x,h*.56,z+d/2+.025);pane.scale.set(w*.72,h*.66,.08);scene.add(pane);}
+      }
+    }
+    buildingBatches.forEach((m,i)=>{m.count=counts[i];m.instanceMatrix.needsUpdate=true;});
+    // Tree belts, parks and low rolling hills.
+    const treeMat=mat(0x6c573c),leafMats=[0x4d7044,0x63834b,0x829052].map(c=>mat(c));
+    const treeGeo=new T.ConeGeometry(1,1,7),trunkGeo=new T.CylinderGeometry(.13,.2,1,6);
+    const trees=new T.InstancedMesh(treeGeo,leafMats[0],720),trunks=new T.InstancedMesh(trunkGeo,treeMat,240);
+    let ti=0;
+    for(let n=0;n<240;n++){let x=(Math.random()-.5)*1150,z=(Math.random()-.5)*1150;if(Math.hypot(x+365,z-300)<120||Math.abs(x)<75&&Math.abs(z)<75)continue;
+      dummy.position.set(x,2.8,z);dummy.scale.set(2.5+Math.random()*2,4+Math.random()*5,2.5+Math.random()*2);dummy.rotation.y=Math.random()*6.28;dummy.updateMatrix();trees.setMatrixAt(ti,dummy.matrix);
+      dummy.position.set(x,1.2,z);dummy.scale.set(1,2.4,1);dummy.updateMatrix();trunks.setMatrixAt(ti,dummy.matrix);ti++;}
+    trees.count=ti;trunks.count=ti;trees.instanceMatrix.needsUpdate=true;trunks.instanceMatrix.needsUpdate=true;scene.add(trees,trunks);
+    // Mountain ridges and forested hills frame the horizon without enclosing the city.
+    for(let n=0;n<18;n++){const hill=new T.Mesh(new T.SphereGeometry(1,12,9),mat(n%2?0x68734f:0x7c805b));hill.scale.set(55+Math.random()*65,18+Math.random()*25,48+Math.random()*55);hill.position.set((Math.random()-.5)*1450,-2,(Math.random()-.5)*1450);scene.add(hill);}
+    // Signal/lighting compatibility with the existing game loop.
+    city.sky=new T.Group();scene.add(city.sky);city.sunDir=new T.Vector3(.42,.52,.76).normalize();
+    city.light=()=>2;city.redLeft=()=>0;
+    city.update=dt=>{city.clock+=dt;city.beacons.forEach(b=>{b.mesh.rotation.y+=dt;b.mesh.scale.setScalar(1+Math.sin(city.clock*3)*.05);});};
+    for(const r of G.ROUTES){const a=G.node(...r.pts[0]),b=G.node(...r.pts[1]),d=55/Math.hypot(b.x-a.x,b.z-a.z),pos={x:a.x+(b.x-a.x)*d,z:a.z+(b.z-a.z)*d};
+      const beacon=new T.Mesh(new T.CylinderGeometry(5,5,12,20,1,true),new T.MeshBasicMaterial({color:0xf2a66b,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false}));
+      beacon.position.set(pos.x,6,pos.z);scene.add(beacon);city.beacons.push({route:r,x:pos.x,z:pos.z,mesh:beacon});}
+    city.edges=edges;return city;
+  };
+
 })(window.NSR);
 </script>
 <script>
@@ -1340,6 +1461,45 @@ window.NSR = {};
     if (t.stuck > 30 && focus && Math.hypot(t.x - focus.x, t.z - focus.z) > 160) { release(t); spawn(t, focus); t.v = 0; t.stuck = 0; }
   };
 
+
+  /* Open-world traffic: route loops are built from the same connected road graph. */
+  const trafficCurves=[];
+  G.newTraffic=function(count){
+    const nodes=G.worldNodes, loops=[];
+    const makeLoop=(i0,j0,i1,j1)=>{
+      const pts=[];
+      for(let i=i0;i<=i1;i++)pts.push(G.node(i,j0));
+      for(let j=j0+1;j<=j1;j++)pts.push(G.node(i1,j));
+      for(let i=i1-1;i>=i0;i--)pts.push(G.node(i,j1));
+      for(let j=j1-1;j>j0;j--)pts.push(G.node(i0,j));
+      if(pts.length<4)return;
+      const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p.x,.15,p.z)),true,"catmullrom",.16);
+      const total=curve.getLength();loops.push({curve,total,count:Math.max(100,Math.ceil(total/2))});
+    };
+    for(let j=0;j<5;j++)for(let i=0;i<5;i++)makeLoop(i,j,i+2,j+2);
+    const types=["sedan","suv","taxi","bus","van","truck"],out=[];
+    for(let k=0;k<count;k++){
+      const route=loops[(k*7+Math.floor(Math.random()*loops.length))%loops.length],type=types[k%types.length];
+      const spec={sedan:[2.4,20],suv:[2.65,18],taxi:[2.35,22],bus:[5.2,13],van:[2.8,16],truck:[4.2,14]}[type];
+      const t={type,half:spec[0],offs:[1.25,-1.25],cruise:spec[1]*(.82+Math.random()*.32),v:0,route,s:Math.random()*route.total,stuck:0,ghost:0,color:[0xe6e0d2,0x536b7c,0xb75c42,0x263b4d,0xd2b77b,0x4b554d,0x9d9da0][k%7],braking:false};
+      const p=route.curve.getPointAt(t.s/route.total);t.x=p.x;t.z=p.z;out.push(t);
+    }
+    return out;
+  };
+  G.moveTraffic=function(t,dt,city,obstacles,focus){
+    if(!dt)return;
+    const r=t.route;
+    let gap=1e6;
+    for(const o of obstacles){if(o===t||o.ped)continue;const dx=o.x-t.x,dz=o.z-t.z;if(dx*dx+dz*dz<400){const ahead=dx*Math.sin(t.h)+dz*Math.cos(t.h);const side=Math.abs(dx*Math.cos(t.h)-dz*Math.sin(t.h));if(ahead>0&&side<4)gap=Math.min(gap,ahead-(o.half||1.5)*2);}}
+    let target=t.cruise;if(gap<18)target=Math.min(target,Math.max(0,(gap-3)*1.1));
+    const dv=Math.max(-9*dt,Math.min(3.2*dt,target-t.v));t.braking=dv<-.4;t.v=Math.max(0,t.v+dv);
+    t.s=(t.s+t.v*dt)%r.total;
+    const p=r.curve.getPointAt(t.s/r.total),q=r.curve.getPointAt(((t.s+2)%r.total)/r.total);
+    t.x=p.x;t.z=p.z;t.h=Math.atan2(q.x-p.x,q.z-p.z);t.vx=Math.sin(t.h)*t.v;t.vz=Math.cos(t.h)*t.v;
+    t.stuck=t.v<.3?t.stuck+dt:0;
+    if(t.stuck>10){t.s=(t.s+90)%r.total;t.stuck=0;}
+  };
+
   /* ---- Pedestrians ---- */
   // Walk network: the four corners of every block, joined by sidewalks and crosswalks.
   const IN = 2.25;
@@ -1993,12 +2153,9 @@ window.NSR = {};
     map.save();
     map.translate(90, 90); map.rotate(body.h - Math.PI);   // heading points up
     map.scale(k, k); map.translate(-body.x, -body.z);
-    map.strokeStyle = '#4b3f86'; map.lineWidth = 16;
+    map.strokeStyle = '#b9a995'; map.lineWidth = 13; map.lineCap = 'round'; map.lineJoin = 'round';
     map.beginPath();
-    for (let i = 0; i < G.GRID; i++) {
-      const c = i * G.SPACING - H;
-      map.moveTo(c, -H); map.lineTo(c, H); map.moveTo(-H, c); map.lineTo(H, c);
-    }
+    (city.edges || []).forEach(e => { const pts=e.curve.getPoints(18); pts.forEach((p,i)=>i?map.lineTo(p.x,p.z):map.moveTo(p.x,p.z)); });
     map.stroke();
     const dot = (p, col, r = 11) => { map.fillStyle = col; map.beginPath(); map.arc(p.x, p.z, r, 0, 7); map.fill(); };
     if (race) {
