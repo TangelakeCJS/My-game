@@ -1,36 +1,28 @@
 # 🎮 My Games
 
 <p align="center">
-  <strong>A small collection of browser games</strong><br>
-  Pick a game below and jump straight in.
+  <strong>Choose a game. Press play. Have fun.</strong><br>
+  Three browser games, ready to launch.
 </p>
 
-<p align="center">
-  <a href="https://tangelakecjs.github.io/My-game/racing-game.html">🏁 Play Racing Game</a>
-  &nbsp; · &nbsp;
-  <a href="https://tangelakecjs.github.io/My-game/idle-clicker.html">🪙 Play Idle Clicker</a>
-  &nbsp; · &nbsp;
-  <a href="https://tangelakecjs.github.io/My-game/evolve-clicker.html">✨ Play Evolve Clicker</a>
-</p>
+## 🕹️ Game Library
 
----
-
-## 🕹️ Choose a Game
-
-| 🏁 **Racing Game** | 🪙 **Idle Clicker** | ✨ **Evolve Clicker** |
+| 🏁 Racing Game | 🪙 Idle Clicker | ✨ Evolve Clicker |
 |:---:|:---:|:---:|
-| Explore the city, drive different cars, and race against AI rivals. | Tap to earn coins, buy upgrades, and grow your progress. | Click to give one element energy and evolve it through ten forms. |
-| **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/racing-game.html)** | **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/idle-clicker.html)** | **[▶ PLAY NOW](https://tangelakecjs.github.io/My-game/evolve-clicker.html)** |
+| Explore the roads, drive different cars, and race against AI rivals. | Tap to earn coins, buy upgrades, and build your progress. | Give one element energy and watch it evolve through ten forms. |
+| [![PLAY RACING GAME](https://img.shields.io/badge/▶_PLAY_RACING-5865F2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tangelakecjs.github.io/My-game/racing-game.html) | [![PLAY IDLE CLICKER](https://img.shields.io/badge/▶_PLAY_IDLE_CLICKER-16A085?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tangelakecjs.github.io/My-game/idle-clicker.html) | [![PLAY EVOLVE CLICKER](https://img.shields.io/badge/▶_PLAY_EVOLVE_CLICKER-9B59B6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tangelakecjs.github.io/My-game/evolve-clicker.html) |
+
+> **Tip:** Each PLAY button opens its own game page. The games are separate and do not replace one another.
 
 ---
 
 ## ✨ Evolve Clicker
 
 - **One-button gameplay:** Click to give your element energy.
-- **10 evolution stages:** Watch it transform from a tiny spark into an eternal light.
-- **Visual feedback:** Animated evolution effects, glowing artwork, and a progress bar.
-- **Automatic saving:** Your clicks and current evolution are saved in your browser.
-- **Mobile friendly:** Designed to work on phones, tablets, and desktop screens.
+- **10 evolution stages:** Transform from a tiny spark into an eternal light.
+- **Visual effects:** Glowing artwork, evolution animations, and a progress bar.
+- **Automatic saving:** Your clicks and evolution progress are saved in your browser.
+- **Mobile friendly:** Play on phones, tablets, and desktop screens.
 
 No upgrades, rebirths, areas, shops, or extra modes — just click, evolve, and enjoy the journey.
 
