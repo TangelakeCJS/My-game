@@ -31,7 +31,7 @@ h1{font-size:clamp(32px,7vw,54px);letter-spacing:-2.5px;line-height:1.03;margin:
 .stat span{display:block;margin-top:3px;color:#8292b3;font-size:8px;font-weight:900;letter-spacing:1.5px}
 .stage-name{margin-top:20px;color:#e0e7ff;font-size:11px;font-weight:950;letter-spacing:2px;text-transform:uppercase}
 .stage-sub{margin-top:5px;color:#8798bb;font-size:10px}
-.art{width:min(65vw,280px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:8px auto 13px;isolation:isolate}
+.element-mix{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px auto 0;max-width:360px}.element-chip{padding:5px 9px;border:1px solid #6478a966;border-radius:20px;background:#182541;color:#dce5ff;font-size:8px;font-weight:900;letter-spacing:.7px}.mix-label{width:100%;margin-bottom:1px;color:#7184a9;font-size:8px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.art{width:min(65vw,280px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:8px auto 13px;isolation:isolate}
 .aura{position:absolute;inset:9%;border-radius:50%;background:var(--glow);opacity:.12;filter:blur(35px);transition:background .5s,opacity .5s}
 .ring{position:absolute;inset:5%;border:1px solid #a7b6ff35;border-radius:50%;box-shadow:0 0 55px #8196ff12,inset 0 0 45px #8196ff0d;animation:spin 28s linear infinite}
 .ring:before,.ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#dce4ff;box-shadow:0 0 15px #9eb1ff;top:13%;left:17%}
@@ -92,13 +92,14 @@ footer{display:flex;justify-content:center;gap:8px;padding-top:15px;color:#62718
 <main>
  <div class="eyebrow">A little energy goes a long way</div>
  <h1>From tiny to cosmic.</h1>
- <p class="subtitle">Every tap brings a new form to life.<br>Keep going and discover what comes next.</p>
+ <p class="subtitle">Discover the forces of nature.<br>Combine elements to create powerful new forms.</p>
  <div class="stats">
   <div class="stat"><strong id="clickCount">0</strong><span>TOTAL ENERGY GIVEN</span></div>
   <div class="stat"><strong id="formCount">1 / 10</strong><span>FORMS DISCOVERED</span></div>
  </div>
  <div class="stage-name" id="stageName">01 · Tiny Spark</div>
  <div class="stage-sub" id="stageSub">A new beginning.</div>
+ <div class="element-mix" id="elementMix" aria-label="Elements in this form"></div>
  <div class="art" id="art"><div class="aura"></div><div class="ring"></div><div class="orbit"></div><div class="orb" id="orb"><span class="symbol" id="symbol">✦</span></div></div>
  <div class="progress">
   <div class="progress-label"><span id="progressTitle">NEXT EVOLUTION</span><span id="progressCount">0 / 8 energy</span></div>
@@ -120,16 +121,16 @@ footer{display:flex;justify-content:center;gap:8px;padding-top:15px;color:#62718
 (()=> {
 "use strict";
 const stages=[
- {name:"Tiny Spark",icon:"✦",need:8,desc:"Every great journey starts with a spark.",colors:["#fff4c7","#ffd978","#e58a39","#ffc45c"]},
- {name:"Little Sprout",icon:"🌱",need:12,desc:"A little life is beginning to grow.",colors:["#e5ffd7","#8ee6a0","#269b71","#65e6a0"]},
- {name:"Blooming Life",icon:"🌸",need:16,desc:"Your spark has blossomed into something beautiful.",colors:["#ffe5f3","#ff9fc9","#d94e9c","#ff83c2"]},
- {name:"Crystal Heart",icon:"💎",need:20,desc:"A brilliant heart, shining from within.",colors:["#e4ffff","#83e8ff","#388edb","#62dfff"]},
- {name:"Flame Spirit",icon:"🔥",need:24,desc:"A bold spirit burns with endless energy.",colors:["#fff0b8","#ff9c52","#db453d","#ff754d"]},
- {name:"Moon Guardian",icon:"🌙",need:28,desc:"A quiet guardian lights up the night.",colors:["#f1edff","#b5a7ff","#6254c8","#a99aff"]},
- {name:"Star Creator",icon:"🌟",need:32,desc:"A star is born, brighter than ever.",colors:["#fff9c9","#ffe17b","#d99b35","#ffdb70"]},
- {name:"Cosmic World",icon:"🪐",need:40,desc:"A whole new world begins to spin.",colors:["#e5dfff","#a98bff","#5946ba","#a48aff"]},
- {name:"Galaxy Core",icon:"🌌",need:50,desc:"Countless stars gather into one galaxy.",colors:["#f5dfff","#d18aff","#7540bd","#ca8aff"]},
- {name:"Eternal Light",icon:"☀️",need:0,desc:"The final form. Your little spark became a universe.",colors:["#fffde0","#fff0a0","#e4a93e","#ffe68a"]}
+ {name:"Water",icon:"💧",need:8,desc:"Pure water — the first building block of life.",elements:["WATER"],mix:"Origin element",colors:["#e4fbff","#83dfff","#267fc4","#62cfff"]},
+ {name:"Moss Stone",icon:"🪨",need:12,desc:"Water meets earth, creating a living stone.",elements:["WATER","EARTH"],mix:"Water + Earth",colors:["#e3f4d5","#9dbb76","#526b45","#9bd47b"]},
+ {name:"Ember",icon:"🔥",need:16,desc:"A spark of heat awakens inside the stone.",elements:["EARTH","FIRE"],mix:"Earth + Fire",colors:["#fff0c9","#ffad62","#c74e32","#ff8651"]},
+ {name:"Steam Wisp",icon:"♨️",need:20,desc:"Fire and water blend into a drifting mist.",elements:["FIRE","WATER","AIR"],mix:"Fire + Water + Air",colors:["#f2f7ff","#c4d9ef","#718da9","#c2e7ff"]},
+ {name:"Storm Orb",icon:"🌩️",need:24,desc:"Air and water gather, then lightning strikes.",elements:["AIR","WATER","LIGHTNING"],mix:"Air + Water + Lightning",colors:["#e8f4ff","#91bfff","#4966b8","#8eafff"]},
+ {name:"Frost Crystal",icon:"❄️",need:28,desc:"Cold air freezes water into a brilliant crystal.",elements:["WATER","AIR","ICE"],mix:"Water + Air + Ice",colors:["#f0ffff","#a9efff","#4c9dbb","#a0eeff"]},
+ {name:"Nature Core",icon:"🌳",need:32,desc:"Earth, water and sunlight awaken a living core.",elements:["EARTH","WATER","LIFE"],mix:"Earth + Water + Life",colors:["#edffd9","#a7e18c","#4c9b55","#a5ed8c"]},
+ {name:"Magma Heart",icon:"🌋",need:40,desc:"Fire and earth fuse into a powerful molten heart.",elements:["FIRE","EARTH","LAVA"],mix:"Fire + Earth + Lava",colors:["#fff0cf","#ff9a64","#a93639","#ff755b"]},
+ {name:"Solar Bloom",icon:"🌞",need:50,desc:"Life, fire and light combine into radiant energy.",elements:["LIFE","FIRE","LIGHT"],mix:"Life + Fire + Light",colors:["#fffbd7","#ffe17e","#d89b35","#ffdf70"]},
+ {name:"Primal Nexus",icon:"🌌",need:0,desc:"Every element unites as one balanced force of nature.",elements:["WATER","EARTH","FIRE","AIR","LIGHT"],mix:"All elements combined",colors:["#f5eaff","#c69cff","#6547b5","#d2a5ff"]}
 ];
 const STORAGE_KEY="evolve-clicker-save-v2";
 let state={clicks:0,stage:0,progress:0,sound:false};
@@ -171,6 +172,7 @@ function render(){
  $("formCount").textContent=(state.stage+1)+" / "+stages.length;
  $("stageName").textContent=String(state.stage+1).padStart(2,"0")+" · "+s.name;
  $("stageSub").textContent=s.desc;
+ $("elementMix").innerHTML='<span class="mix-label">ELEMENTAL COMBINATION · '+s.mix+'</span>'+s.elements.map(e=>'<span class="element-chip">'+e+'</span>').join("");
  $("symbol").textContent=s.icon;
  const orb=$("orb");
  ["--light","--mid","--deep","--glow"].forEach((p,i)=>orb.style.setProperty(p,s.colors[i]));
