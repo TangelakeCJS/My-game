@@ -1,22 +1,17 @@
-# 🎮 My Games
+# 🏁 Racing Game
 
-Choose a game and start playing.
+A 3D golden-hour city driving game built with HTML, CSS, JavaScript and Three.js.
 
-## 🏁 Games
-
-### 🏁 Racing Game
-A 3D city racing game with golden-hour visuals, four cars, free roam, and races against AI rivals.
+## Play
 
 **[▶ Play Racing Game](https://tangelakecjs.github.io/My-game/racing-game.html)**
 
-### 🪙 Idle Clicker
-Click, upgrade, and build your progress.
+## Game Modes
 
-**[▶ Play Idle Clicker](https://tangelakecjs.github.io/My-game/idle-clicker.html)**
+- **Neon Loop** — race the two-lap city circuit against AI rivals.
+- **Free Roam** — explore the city with ambient traffic.
 
----
-
-## Racing Game Controls
+## Controls
 
 | Action | Controls |
 |---|---|
@@ -25,11 +20,14 @@ Click, upgrade, and build your progress.
 | Steer | A / D or ← / → |
 | Drift | Space |
 | Reset car | R |
-| Start race | Enter |
+| Start race at a beacon | Enter |
 | Pause | Esc / P |
 
 **Mobile:** Use the on-screen driving controls.
 
----
+## Project Files
 
-*Built with HTML, CSS, JavaScript, and [Three.js](https://threejs.org/).*
+- `racing-game.html` — playable racing game.
+- `idle-clicker.html` — separate idle clicker game.
+
+The racing game loads Three.js r128 from a CDN.
