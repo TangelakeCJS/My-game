@@ -1,23 +1,65 @@
-# My Games
+# 🎮 My Games
 
-Play the browser games in this repository:
+A small collection of browser games. Pick a game below and start playing.
 
-- [Idle Clicker](https://tangelakecjs.github.io/My-game/idle-clicker.html)
-- [▶ Play Golden Hour Racer](https://tangelakecjs.github.io/My-game/)
+---
 
-## Golden Hour Racer
+## 🏁 Games
 
-A third-person 3D city racing game built with Three.js, featuring a warm golden-hour sunset atmosphere and refreshed UI and environment colours. Pick one of four sports cars, then free roam or race three AI rivals through checkpoints on three routes. Settings cover music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects and traffic during races.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌅 Golden Hour Racer</h3>
+      <p>A third-person 3D city racer with warm sunset lighting, four selectable sports cars, free roam, and races against AI rivals.</p>
+      <p><a href="https://tangelakecjs.github.io/My-game/"><strong>▶ PLAY GOLDEN HOUR RACER</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🪙 Idle Clicker</h3>
+      <p>Click, upgrade, and build your progress in this idle game.</p>
+      <p><a href="https://tangelakecjs.github.io/My-game/idle-clicker.html"><strong>▶ PLAY IDLE CLICKER</strong></a></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🌅 Golden Hour Racer
+
+**Explore the city, choose your car, and take on the rivals.**
+
+### Highlights
+- Four selectable sports cars
+- Free-roam driving and checkpoint races
+- Three routes and three AI rivals
+- Warm golden-hour visuals and refreshed interface
+- Adjustable music, sound effects, steering sensitivity, rival skill, graphics quality, speed effects, and race traffic
+- Best times and settings saved in your browser
 
 ### Controls
 
-- **W / Up arrow:** accelerate
-- **S / Down arrow:** brake, then reverse
-- **A, D / Left, Right arrows:** steer
-- **Space:** handbrake drift
-- **R:** reset car
-- **Enter:** start a race at a beacon
-- **Esc / P:** pause
-- **Touch screens:** on-screen steering, gas, brake and drift buttons
+| Action | Keyboard |
+|---|---|
+| Accelerate | **W** / **↑** |
+| Brake / Reverse | **S** / **↓** |
+| Steer | **A / D** or **← / →** |
+| Handbrake drift | **Space** |
+| Reset car | **R** |
+| Start race at a beacon | **Enter** |
+| Pause | **Esc** / **P** |
 
-Best times and settings are saved in the browser on the current device. Open the game in a modern browser with WebGL enabled; an internet connection is needed to load Three.js from cdnjs.
+**On mobile:** Use the on-screen steering, accelerator, brake, and drift controls.
+
+### Play tips
+- Open the game in a modern browser with WebGL enabled.
+- An internet connection is required to load the Three.js library from cdnjs.
+- Your saved settings and best times stay in the browser on the device you use.
+
+---
+
+## 🛠️ Built with
+- HTML, CSS, and JavaScript
+- [Three.js](https://threejs.org/) for 3D graphics
+
+---
+
+*Have fun and enjoy the drive!*
