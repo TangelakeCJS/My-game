@@ -3,223 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b18">
-<meta name="description" content="Give a tiny spark energy and watch it evolve through ten beautiful forms.">
-<title>EVOLVE — A Journey of Life</title>
+<meta name="theme-color" content="#f5f8ff">
+<meta name="description" content="Discover a universe of living forms in Evolve — a bright, branching evolution clicker.">
+<title>EVOLVE — Life Finds a Way</title>
 <style>
-:root{color-scheme:dark;--bg:#080b18;--panel:#11182b;--line:#293653;--muted:#91a0bd;--text:#f5f7ff;--a:#a7b6ff;--glow:#8196ff}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}
-body{margin:0;min-height:100svh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 34%,#202d55 0%,#111a31 37%,#080b18 78%);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 81% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 22% 83%,#fff 99%,transparent),radial-gradient(2px 2px at 91% 44%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 9%,#fff 99%,transparent);background-size:310px 270px}
-button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid white;outline-offset:4px}
-.app{position:relative;width:min(100% - 30px,820px);min-height:100svh;margin:auto;padding:20px 0 max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:1000;letter-spacing:3px}
-.logo{width:38px;height:38px;display:grid;place-items:center;border:1px solid #9aabff66;border-radius:13px;background:linear-gradient(145deg,#344779,#17213d);box-shadow:0 5px 24px #7189ff25;font-size:21px}
-.head-actions{display:flex;gap:8px;align-items:center}
-.pill,.icon-btn{border:1px solid #344363;border-radius:30px;background:#111a2d;color:#b9c6e4;font-size:9px;font-weight:900;letter-spacing:1px;padding:9px 12px}
-.icon-btn{width:37px;height:37px;padding:0;font-size:15px;cursor:pointer}
-main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 0 24px}
-.eyebrow{color:#aebaff;font-size:9px;font-weight:950;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(32px,7vw,54px);letter-spacing:-2.5px;line-height:1.03;margin:10px 0 8px;font-weight:1000}
-.subtitle{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(100%,380px);margin:24px auto 0}
-.stat{padding:12px 10px;border:1px solid #2a3857;border-radius:15px;background:#10182bba}
-.stat strong{display:block;font-size:23px;font-weight:950;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:3px;color:#8292b3;font-size:8px;font-weight:900;letter-spacing:1.5px}
-.stage-name{margin-top:20px;color:#e0e7ff;font-size:11px;font-weight:950;letter-spacing:2px;text-transform:uppercase}
-.stage-sub{margin-top:5px;color:#8798bb;font-size:10px}
-.art{width:min(65vw,280px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:8px auto 13px;isolation:isolate}
-.aura{position:absolute;inset:9%;border-radius:50%;background:var(--glow);opacity:.12;filter:blur(35px);transition:background .5s,opacity .5s}
-.ring{position:absolute;inset:5%;border:1px solid #a7b6ff35;border-radius:50%;box-shadow:0 0 55px #8196ff12,inset 0 0 45px #8196ff0d;animation:spin 28s linear infinite}
-.ring:before,.ring:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#dce4ff;box-shadow:0 0 15px #9eb1ff;top:13%;left:17%}
-.ring:after{top:auto;left:auto;right:13%;bottom:16%;width:5px;height:5px}
-.orbit{position:absolute;inset:15%;border:1px dashed #aab8ff30;border-radius:50%;animation:spin 38s linear infinite reverse}
-.orb{width:61%;height:61%;display:grid;place-items:center;position:relative;border-radius:43% 57% 57% 43% / 45% 42% 58% 55%;background:radial-gradient(circle at 32% 24%,var(--light) 0%,var(--mid) 28%,var(--deep) 75%);box-shadow:inset -15px -18px 35px #101a4c88,inset 8px 8px 22px #ffffff55,0 0 35px var(--glow),0 0 90px color-mix(in srgb,var(--glow),transparent 58%);animation:float 4s ease-in-out infinite;transition:background .6s,box-shadow .6s}
-.orb:before{content:"";position:absolute;inset:9%;border:1px solid #ffffff55;border-radius:inherit}
-.symbol{position:relative;font-size:clamp(54px,15vw,84px);filter:drop-shadow(0 7px 12px #11194488);user-select:none}
-.orb.tap{animation:tap .38s ease}
-.art.evolving .orb{animation:evolve .9s ease}
-.progress{width:min(100%,380px);margin:0 auto 17px;text-align:left}
-.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#aab8d5;font-size:9px;font-weight:850}
-.track{height:8px;border:1px solid #334363;border-radius:20px;background:#18233c;overflow:hidden}
-.track-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#738bff,#c5d0ff);box-shadow:0 0 15px #8ba1ff88;transition:width .35s ease}
-.progress-note{margin-top:7px;color:#7182a5;font-size:9px}
-.click-btn{width:min(100%,380px);min-height:62px;border:1px solid #d4dcff80;border-radius:18px;background:linear-gradient(130deg,#c0cbff,#8298ff 55%,#6578e9);color:#101a42;font-size:13px;font-weight:1000;letter-spacing:1.4px;box-shadow:0 10px 30px #627bff45,inset 0 1px 0 #ffffffb8;cursor:pointer;transition:transform .14s,filter .14s,box-shadow .14s}
-.click-btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 36px #627bff60}
-.click-btn:active{transform:translateY(2px) scale(.985)}
-.click-btn:disabled{opacity:.8;cursor:default}
-.hint{margin-top:10px;color:#7889aa;font-size:9px}
-.next-card{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,380px);margin-top:22px;padding:12px;border:1px solid #2a3856;border-radius:14px;background:#111a2bbd;text-align:left}
-.next-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#202d4c;font-size:19px}
-.next-copy{flex:1}.next-copy span{display:block;color:#7889a9;font-size:8px;font-weight:900;letter-spacing:1.5px}.next-copy strong{display:block;margin-top:3px;color:#e1e8ff;font-size:11px}
-.next-count{color:#9dadd0;font-size:9px;font-weight:900}
-.collection{width:100%;margin-top:28px;text-align:left}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:11px}
-.section-head strong{font-size:11px;letter-spacing:1.5px}
-.section-head span{font-size:9px;color:#8292b1}
-.forms{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.form{min-width:0;padding:10px 3px 9px;border:1px solid #293653;border-radius:12px;background:#10182a;text-align:center;opacity:.45;filter:saturate(.35)}
-.form.unlocked{opacity:1;filter:none;background:#17233b;border-color:#53658c}
-.form.current{border-color:#a9b8ff;box-shadow:0 0 18px #8298ff25}
-.form .emoji{display:block;font-size:21px}
-.form small{display:block;margin-top:5px;color:#aebbd7;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-footer{display:flex;justify-content:center;gap:8px;padding-top:15px;color:#62718f;font-size:8px;letter-spacing:1.5px;text-transform:uppercase}
-.toast{position:fixed;z-index:10;top:18px;left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;max-width:calc(100% - 30px);padding:12px 17px;border:1px solid #9aabff77;border-radius:30px;background:#1a2849;color:#f0f3ff;font-size:11px;font-weight:900;box-shadow:0 12px 35px #0008;transition:.25s;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.particle{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;font-size:17px;animation:burst .9s ease-out forwards}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes tap{0%{transform:scale(1)}35%{transform:scale(.88) rotate(-5deg)}75%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1)}}
-@keyframes evolve{0%{transform:scale(1)}30%{transform:scale(.65) rotate(-12deg);filter:brightness(1.8)}65%{transform:scale(1.2) rotate(8deg);filter:brightness(1.4)}100%{transform:scale(1);filter:brightness(1)}}
-@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3) rotate(130deg)}}
-@media(max-width:520px){.app{width:min(100% - 24px,820px);padding-top:14px}main{padding-top:25px}.art{width:min(64vw,250px)}.forms{gap:5px}.form{padding:8px 1px}.form .emoji{font-size:18px}.form small{font-size:7px}}
-@media(max-height:760px){main{padding-top:18px}.stats{margin-top:15px}.art{width:min(48vw,210px);margin:4px auto 8px}.stage-name{margin-top:13px}.next-card{margin-top:15px}.collection{margin-top:20px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{color-scheme:light;--ink:#20294a;--muted:#7884a5;--line:#e5eaf6;--paper:#fff;--bg:#f4f7ff;--blue:#637cf4;--cyan:#59c9d8;--shadow:0 16px 45px #52689b16}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100svh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#e3f6ff 0,transparent 35%),radial-gradient(ellipse at 90% 24%,#f1eaff 0,transparent 34%),linear-gradient(145deg,#f9fbff,#eff4ff);overflow-x:hidden}button{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #7189ff;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+.app{width:min(100% - 28px,1080px);min-height:100svh;margin:auto;padding:18px 0 max(20px,env(safe-area-inset-bottom))}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:3px;font-size:14px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#8198ff,#59c8d7);color:white;font-size:24px;box-shadow:0 7px 18px #718af34a}.top-actions{display:flex;gap:8px}.icon-btn,.nav-btn{border:1px solid var(--line);background:#ffffffd9;color:#536184;border-radius:13px;min-height:40px;padding:0 13px;font-size:12px;font-weight:850;cursor:pointer;box-shadow:0 4px 12px #53658b0a}.icon-btn{width:42px;padding:0;font-size:17px}.icon-btn:hover,.nav-btn:hover{border-color:#bdc9fa;background:#fff}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:17px;align-items:start}.panel{background:#ffffffdc;border:1px solid #e5eaf5;border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}.hero{padding:23px 22px 20px;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-160px;background:#dce8ff80;pointer-events:none}.hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}.eyebrow{font-size:9px;letter-spacing:2.4px;font-weight:1000;color:#8290b1;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,42px);letter-spacing:-1.9px;line-height:1.03;margin:8px 0 6px}.sub{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.level-chip{white-space:nowrap;border:1px solid #e3e9ff;background:#f5f7ff;border-radius:14px;padding:9px 11px;text-align:center}.level-chip b{display:block;font-size:17px;color:#6278e8}.level-chip span{font-size:8px;color:#8b96b1;font-weight:900;letter-spacing:1px}.stage-wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;margin:8px 0 2px}.stage-info strong{display:block;font-size:17px;letter-spacing:-.4px}.stage-info span{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.5}.rarity{display:inline-flex!important;align-items:center;gap:5px;margin-top:9px!important;width:max-content;border-radius:20px;padding:5px 9px;background:#f0f3ff;color:#6678cf!important;font-size:8px!important;font-weight:1000;letter-spacing:1px;text-transform:uppercase}.rarity:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.art{height:250px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden}.art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--aura,#b8d9ff);opacity:.27;filter:blur(35px);animation:breathe 4s ease-in-out infinite}.art svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 16px #53678b20);animation:float 4.5s ease-in-out infinite}.art.pulse svg{animation:pop .55s ease}.art.evolving svg{animation:transform .85s ease}.energy-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0 13px}.mini-stat{padding:10px;border:1px solid #edf0f8;border-radius:14px;background:#fafbff}.mini-stat b{display:block;font-size:17px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.mini-stat span{display:block;margin-top:3px;color:#8b96b0;font-size:8px;font-weight:900;letter-spacing:.9px}.meter-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#7c88a7;font-weight:900;margin-bottom:7px}.track{height:10px;border-radius:20px;background:#edf1fb;overflow:hidden;border:1px solid #e4e9f5}.fill{height:100%;width:0;background:linear-gradient(90deg,#62cbd8,#7289ff);border-radius:20px;transition:width .25s;box-shadow:0 0 12px #718bff55}.meter-note{font-size:9px;color:#9aa4bb;margin-top:6px}.collect{width:100%;margin-top:15px;border:0;border-radius:16px;min-height:57px;color:#fff;background:linear-gradient(105deg,#6984f5,#58c6d7);font-size:12px;font-weight:1000;letter-spacing:1.2px;cursor:pointer;box-shadow:0 9px 22px #6b8cf044,inset 0 1px #ffffff88;transition:transform .15s,filter .15s}.collect:hover{filter:brightness(1.04);transform:translateY(-2px)}.collect:active{transform:translateY(2px) scale(.99)}.collect small{font-size:9px;opacity:.85;letter-spacing:0;font-weight:700}.choice-area{margin-top:15px}.choice-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.choice-title b{font-size:10px;letter-spacing:1.1px}.choice-title span{font-size:9px;color:#8b96b0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{border:1px solid #e3e9f6;border-radius:14px;background:#fbfcff;padding:10px;text-align:left;cursor:pointer;min-width:0;transition:.15s}.choice:hover:not(:disabled){border-color:#aebcfb;background:#f6f8ff;transform:translateY(-1px)}.choice .c-icon{font-size:21px;float:left;margin-right:8px}.choice b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.choice small{display:block;color:#8c97b1;font-size:8px;margin-top:4px;line-height:1.4}.choice.locked{opacity:.6;cursor:default}.side{display:grid;gap:14px}.side-card{padding:17px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.side-head b{font-size:10px;letter-spacing:1.2px}.side-head span{font-size:9px;color:#8b96b0}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick{padding:11px;border:1px solid #edf0f7;border-radius:13px;background:#fafbff}.quick b{display:block;font-size:18px}.quick span{display:block;font-size:8px;color:#8b96b0;font-weight:900;letter-spacing:.8px;margin-top:3px}.objective{padding:11px;border:1px solid #edf0f7;border-radius:13px;margin-top:8px;background:#fbfcff}.objective-top{display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:850}.objective-top span:last-child{color:#7c8ae4}.objective .track{height:6px;margin-top:8px}.objective small{display:block;color:#929db5;font-size:8px;margin-top:5px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}.nav-btn{min-height:45px;padding:8px 3px;font-size:9px;letter-spacing:.2px}.nav-btn.active{background:#edf1ff;border-color:#c9d3ff;color:#536de0}.view{display:none}.view.active{display:block}.section{padding:20px}.section h2{font-size:20px;letter-spacing:-.8px;margin:0 0 5px}.section-intro{font-size:11px;color:var(--muted);margin:0 0 15px;line-height:1.5}.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;margin-bottom:8px}.filter{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:7px 11px;color:#7783a2;font-size:9px;font-weight:850;cursor:pointer}.filter.active{background:#edf1ff;border-color:#cbd4ff;color:#5d73df}.codex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.codex-item{padding:12px 8px;border:1px solid #e9edf6;border-radius:15px;background:#fbfcff;text-align:center;cursor:pointer;min-width:0}.codex-item.known{background:white;border-color:#dce4f5}.codex-item.selected{border-color:#91a4ff;box-shadow:0 0 0 2px #e7ecff}.codex-art{height:62px;display:grid;place-items:center;font-size:34px;filter:drop-shadow(0 5px 8px #8ba0c333)}.codex-item.unknown .codex-art{filter:grayscale(1);opacity:.4}.codex-item b{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.codex-item small{display:block;margin-top:4px;font-size:8px;color:#929db5}.detail{margin-top:12px;padding:14px;border-radius:15px;background:#f5f7ff;border:1px solid #e5eaff}.detail b{font-size:12px}.detail p{font-size:10px;color:#7783a2;line-height:1.55;margin:7px 0}.detail small{font-size:8px;color:#8995b1}.achievement-list{display:grid;gap:8px}.achievement{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #e9edf6;border-radius:14px;background:#fff}.achievement .medal{width:38px;height:38px;display:grid;place-items:center;background:#f1f4ff;border-radius:12px;font-size:19px}.achievement b{display:block;font-size:10px}.achievement small{display:block;color:#8c97b1;font-size:9px;margin-top:4px}.achievement.done{border-color:#cfe9e4;background:#fbfffe}.history{display:grid;gap:7px}.history-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #edf0f7;border-radius:12px;background:white}.history-row span:first-child{font-size:21px}.history-row b{font-size:10px}.history-row small{display:block;color:#929db5;font-size:8px;margin-top:3px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f7;font-size:11px}.settings-row:last-child{border:0}.settings-row small{display:block;color:#929db5;font-size:9px;margin-top:4px}.toggle{accent-color:#7188f3;width:18px;height:18px}.range{width:110px;accent-color:#7188f3}.text-btn{border:1px solid #e2e8f5;background:white;border-radius:10px;padding:8px 11px;color:#6575c6;font-size:9px;font-weight:900;cursor:pointer}.toast{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-15px);opacity:0;pointer-events:none;max-width:calc(100% - 24px);padding:12px 17px;border:1px solid #cbd7ff;border-radius:24px;background:#fff;color:#455baf;font-size:11px;font-weight:900;box-shadow:0 12px 35px #52689b22;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;z-index:30;inset:0;background:#27345155;display:none;place-items:center;padding:18px}.modal-back.show{display:grid}.modal{width:min(100%,390px);padding:23px;border-radius:22px;background:white;box-shadow:0 20px 70px #26365344;text-align:center}.modal .big{font-size:55px}.modal h2{font-size:22px;margin:8px 0}.modal p{font-size:11px;color:#7884a5;line-height:1.6}.modal button{margin-top:9px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#6984f5,#58c6d7);color:white;font-weight:900;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}@keyframes breathe{0%,100%{transform:scale(.9);opacity:.2}50%{transform:scale(1.1);opacity:.4}}@keyframes pop{35%{transform:scale(.87) rotate(-5deg)}70%{transform:scale(1.1) rotate(4deg)}}@keyframes transform{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(.65) rotate(-12deg);filter:brightness(1.8)}70%{transform:scale(1.18) rotate(8deg);filter:brightness(1.3)}100%{transform:scale(1);filter:brightness(1)}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.hero{padding:18px}.art{height:225px}.side-card{padding:14px}.app{width:min(100% - 20px,600px);padding-top:12px}}@media(max-width:430px){.side{grid-template-columns:1fr}.hero h1{font-size:30px}.stage-wrap{grid-template-columns:1fr 125px}.art{height:205px}.energy-stats{gap:6px}.mini-stat{padding:8px}.mini-stat b{font-size:15px}.codex-grid{grid-template-columns:repeat(3,1fr)}.nav-btn{font-size:8px}.topbar{margin-bottom:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="brand"><span class="logo">✧</span><span>EVOLVE</span></div>
- <div class="head-actions"><span class="pill">A JOURNEY OF LIFE</span><button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button><button class="icon-btn" id="resetBtn" type="button" aria-label="Reset game" title="Reset progress">↻</button></div>
-</header>
-<main>
- <div class="eyebrow">A little energy goes a long way</div>
- <h1>From tiny to cosmic.</h1>
- <p class="subtitle">Every tap brings a new form to life.<br>Keep going and discover what comes next.</p>
- <div class="stats">
-  <div class="stat"><strong id="clickCount">0</strong><span>TOTAL ENERGY GIVEN</span></div>
-  <div class="stat"><strong id="formCount">1 / 10</strong><span>FORMS DISCOVERED</span></div>
- </div>
- <div class="stage-name" id="stageName">01 · Tiny Spark</div>
- <div class="stage-sub" id="stageSub">A new beginning.</div>
- <div class="art" id="art"><div class="aura"></div><div class="ring"></div><div class="orbit"></div><div class="orb" id="orb"><span class="symbol" id="symbol">✦</span></div></div>
- <div class="progress">
-  <div class="progress-label"><span id="progressTitle">NEXT EVOLUTION</span><span id="progressCount">0 / 8 energy</span></div>
-  <div class="track"><div class="track-fill" id="progressBar"></div></div>
-  <div class="progress-note" id="progressNote">Give it energy to help it grow.</div>
- </div>
- <button class="click-btn" id="clickButton" type="button">✦ &nbsp; GIVE IT ENERGY</button>
- <div class="hint">Tap anywhere on the button · Your progress saves automatically</div>
- <div class="next-card"><div class="next-icon" id="nextIcon">🌱</div><div class="next-copy"><span>YOUR NEXT DISCOVERY</span><strong id="nextName">Little Sprout</strong></div><div class="next-count" id="nextCount">8 energy</div></div>
- <section class="collection">
-  <div class="section-head"><strong>THE EVOLUTION JOURNEY</strong><span id="collectionCount">1 of 10 discovered</span></div>
-  <div class="forms" id="forms"></div>
- </section>
-</main>
-<footer><span>✦</span><span>Keep growing. Keep glowing.</span><span>✦</span></footer>
+<header class="topbar"><div class="brand"><span class="brand-mark">✧</span><span>EVOLVE</span></div><div class="top-actions"><button class="icon-btn" id="soundBtn" aria-label="Sound settings" title="Sound">♫</button><button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button></div></header>
+<nav class="nav" aria-label="Game sections"><button class="nav-btn active" data-view="home">✦ &nbsp;Evolve</button><button class="nav-btn" data-view="codex">▦ &nbsp;Codex</button><button class="nav-btn" data-view="goals">🏅 &nbsp;Goals</button><button class="nav-btn" data-view="stats">◷ &nbsp;Stats</button></nav>
+<div class="view active" id="view-home">
+<div class="layout">
+<section class="panel hero">
+<div class="hero-head"><div><div class="eyebrow">A universe of possibilities</div><h1>Life finds a way.</h1><p class="sub">Give your creation energy. Discover its many possible futures.</p></div><div class="level-chip"><b id="playerLevel">01</b><span>CREATOR LV.</span></div></div>
+<div class="stage-wrap"><div class="stage-info"><strong id="stageName">Lumen Seed</strong><span id="stageDesc">A quiet mote of possibility, waiting to become something more.</span><span class="rarity" id="stageRarity">Common</span></div><div class="art" id="art"><svg id="creatureArt" viewBox="0 0 240 240" role="img" aria-label="Your current evolution"></svg></div></div>
+<div class="energy-stats"><div class="mini-stat"><b id="energy">0</b><span>AVAILABLE ENERGY</span></div><div class="mini-stat"><b id="totalEnergy">0</b><span>ENERGY GIVEN</span></div><div class="mini-stat"><b id="discovered">1/24</b><span>FORMS FOUND</span></div></div>
+<div class="meter-head"><span id="meterLabel">NEXT TRANSFORMATION</span><span id="meterCount">0 / 10</span></div><div class="track"><div class="fill" id="meterFill"></div></div><div class="meter-note" id="meterNote">Collect energy to reveal your next evolution.</div>
+<button class="collect" id="collectBtn">✧ &nbsp; GATHER ENERGY &nbsp; <small>+1</small></button>
+<div class="choice-area"><div class="choice-title"><b>CHOOSE YOUR NEXT PATH</b><span id="choiceHint">Reach the required energy</span></div><div class="choices" id="choices"></div></div>
+</section>
+<aside class="side">
+<section class="panel side-card"><div class="side-head"><b>YOUR JOURNEY</b><span>LIVE</span></div><div class="quick-grid"><div class="quick"><b id="levelSide">1</b><span>CREATOR LEVEL</span></div><div class="quick"><b id="formsSide">1 / 24</b><span>DISCOVERED</span></div><div class="quick"><b id="sessionTime">0m</b><span>TIME PLAYED</span></div><div class="quick"><b id="rarest">Common</b><span>RAREST FIND</span></div></div></section>
+<section class="panel side-card"><div class="side-head"><b>DAILY DISCOVERIES</b><span id="dailyDate">TODAY</span></div><div id="dailyGoals"></div></section>
+<section class="panel side-card"><div class="side-head"><b>RECENT DISCOVERIES</b><span id="historyCount">0</span></div><div class="history" id="recentHistory"></div></section>
+</aside>
+</div></div>
+<div class="view" id="view-codex"><section class="panel section"><h2>Evolution Codex</h2><p class="section-intro">Every form has a story. Explore what you have found and uncover the silhouettes still waiting in the unknown.</p><div class="meter-head"><span>COLLECTION COMPLETION</span><span id="codexProgress">1 / 24</span></div><div class="track"><div class="fill" id="codexFill"></div></div><div class="filters" id="filters"></div><div class="codex-grid" id="codexGrid"></div><div class="detail" id="codexDetail"><b>Select a discovered form</b><p>Its story will appear here.</p></div></section></div>
+<div class="view" id="view-goals"><section class="panel section"><h2>Milestones & Achievements</h2><p class="section-intro">Small steps, extraordinary discoveries. Every milestone brings a little more meaning to your journey.</p><div class="achievement-list" id="achievementList"></div></section></div>
+<div class="view" id="view-stats"><section class="panel section"><h2>Journey Statistics</h2><p class="section-intro">A record of the life you have helped create.</p><div class="quick-grid"><div class="quick"><b id="statEnergy">0</b><span>TOTAL ENERGY</span></div><div class="quick"><b id="statClicks">0</b><span>TOTAL GATHERS</span></div><div class="quick"><b id="statForms">1</b><span>FORMS DISCOVERED</span></div><div class="quick"><b id="statPlay">0m</b><span>PLAYTIME</span></div><div class="quick"><b id="statEvos">0</b><span>TRANSFORMATIONS</span></div><div class="quick"><b id="statRare">Common</b><span>RAREST DISCOVERY</span></div></div><h3 style="font-size:12px;margin:20px 0 8px">Evolution history</h3><div class="history" id="fullHistory"></div></section></div>
+<div class="view" id="view-settings"><section class="panel section"><h2>Settings</h2><p class="section-intro">Make the experience comfortable for you.</p><div class="settings-row"><div><b>Sound effects</b><small>Play gentle feedback sounds after interaction.</small></div><input class="toggle" id="soundToggle" type="checkbox"></div><div class="settings-row"><div><b>Sound volume</b><small>Adjust the effects volume.</small></div><input class="range" id="volumeRange" type="range" min="0" max="100" value="45"></div><div class="settings-row"><div><b>Ambient music</b><small>Optional soft synthesized ambience (starts only after interaction).</small></div><input class="toggle" id="musicToggle" type="checkbox"></div><div class="settings-row"><div><b>Export save</b><small>Download a backup of your progress.</small></div><button class="text-btn" id="exportBtn">EXPORT</button></div><div class="settings-row"><div><b>Import save</b><small>Restore a previously exported save.</small></div><button class="text-btn" id="importBtn">IMPORT</button><input type="file" id="importFile" accept="application/json" hidden></div><div class="settings-row"><div><b>Reset journey</b><small>Start again. This cannot be undone.</small></div><button class="text-btn" id="resetBtn">RESET</button></div></section></div>
+<footer style="text-align:center;padding:18px;color:#a1abc0;font-size:8px;letter-spacing:1.6px">✧ &nbsp; KEEP GROWING. KEEP GLOWING. &nbsp; ✧</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-back" id="discoveryModal"><div class="modal"><div class="big" id="modalIcon">✧</div><div class="eyebrow">NEW LIFE DISCOVERED</div><h2 id="modalName">A new form</h2><p id="modalDesc"></p><button id="modalClose">CONTINUE</button></div></div>
 <script>
-(()=> {
-"use strict";
-const stages=[
- {name:"Tiny Spark",icon:"✦",need:8,desc:"Every great journey starts with a spark.",colors:["#fff4c7","#ffd978","#e58a39","#ffc45c"]},
- {name:"Little Sprout",icon:"🌱",need:12,desc:"A little life is beginning to grow.",colors:["#e5ffd7","#8ee6a0","#269b71","#65e6a0"]},
- {name:"Blooming Life",icon:"🌸",need:16,desc:"Your spark has blossomed into something beautiful.",colors:["#ffe5f3","#ff9fc9","#d94e9c","#ff83c2"]},
- {name:"Crystal Heart",icon:"💎",need:20,desc:"A brilliant heart, shining from within.",colors:["#e4ffff","#83e8ff","#388edb","#62dfff"]},
- {name:"Flame Spirit",icon:"🔥",need:24,desc:"A bold spirit burns with endless energy.",colors:["#fff0b8","#ff9c52","#db453d","#ff754d"]},
- {name:"Moon Guardian",icon:"🌙",need:28,desc:"A quiet guardian lights up the night.",colors:["#f1edff","#b5a7ff","#6254c8","#a99aff"]},
- {name:"Star Creator",icon:"🌟",need:32,desc:"A star is born, brighter than ever.",colors:["#fff9c9","#ffe17b","#d99b35","#ffdb70"]},
- {name:"Cosmic World",icon:"🪐",need:40,desc:"A whole new world begins to spin.",colors:["#e5dfff","#a98bff","#5946ba","#a48aff"]},
- {name:"Galaxy Core",icon:"🌌",need:50,desc:"Countless stars gather into one galaxy.",colors:["#f5dfff","#d18aff","#7540bd","#ca8aff"]},
- {name:"Eternal Light",icon:"☀️",need:0,desc:"The final form. Your little spark became a universe.",colors:["#fffde0","#fff0a0","#e4a93e","#ffe68a"]}
+(()=>{"use strict";
+const forms=[
+{id:"seed",name:"Lumen Seed",icon:"✧",cat:"Origin",rarity:"Common",cost:0,parents:[],desc:"A quiet mote of possibility. It holds the promise of every path yet to come.",shape:"seed",colors:["#fff0a8","#ffbf65","#f18a64"]},
+{id:"dew",name:"Dewdrop Sprite",icon:"💧",cat:"Nature",rarity:"Uncommon",cost:10,parents:["seed"],desc:"A bright droplet spirit that remembers the first morning rain.",shape:"drop",colors:["#d9ffff","#74dbe8","#3b9cce"]},
+{id:"moss",name:"Mossling",icon:"☘",cat:"Nature",rarity:"Uncommon",cost:10,parents:["seed"],desc:"A tiny keeper of soft green places, gathering life wherever it wanders.",shape:"leaf",colors:["#d9ffd0","#8bd78a","#429d72"]},
+{id:"ember",name:"Cinder Wisp",icon:"♨",cat:"Elemental",rarity:"Uncommon",cost:10,parents:["seed"],desc:"A warm-hearted wisp with a little spark of courage.",shape:"flame",colors:["#fff0b1","#ffad62","#ee685d"]},
+{id:"dewwing",name:"Prism Moth",icon:"✺",cat:"Crystal",rarity:"Rare",cost:24,parents:["dew"],desc:"Its glassy wings scatter sunlight into colours that have no names.",shape:"wing",colors:["#e5faff","#80d9ec","#9c9cff"]},
+{id:"tide",name:"Tidecaller",icon:"❋",cat:"Elemental",rarity:"Rare",cost:24,parents:["dew"],desc:"A gentle current given a voice, able to guide rivers through dreams.",shape:"wave",colors:["#d9faff","#5bc8df","#477fd0"]},
+{id:"grove",name:"Whisper Grove",icon:"♧",cat:"Nature",rarity:"Rare",cost:24,parents:["moss"],desc:"An ancient little grove whose leaves hum with remembered stories.",shape:"tree",colors:["#e4ffd6","#85cf8d","#43866e"]},
+{id:"bloom",name:"Sunbell Bloom",icon:"✿",cat:"Nature",rarity:"Epic",cost:38,parents:["moss"],desc:"A radiant flower that opens only when the world is kind.",shape:"flower",colors:["#fff0e7","#ff9bc5","#c47ee8"]},
+{id:"phoenix",name:"Dawn Phoenix",icon:"♨",cat:"Elemental",rarity:"Epic",cost:38,parents:["ember"],desc:"A bird of first light, rising with the warmth of a thousand new beginnings.",shape:"bird",colors:["#fff0ae","#ff9c59","#e85c55"]},
+{id:"forge",name:"Solar Forger",icon:"✹",cat:"Mechanical",rarity:"Epic",cost:38,parents:["ember"],desc:"A living engine that shapes raw sunlight into beautiful things.",shape:"gear",colors:["#fff2bb","#ffc65e","#dd8550"]},
+{id:"crystal",name:"Prism Warden",icon:"◇",cat:"Crystal",rarity:"Legendary",cost:60,parents:["dewwing"],desc:"A guardian formed from refracted dreams and impossible geometry.",shape:"crystal",colors:["#e8ffff","#8ce4ee","#8d91ef"]},
+{id:"aurora",name:"Aurora Oracle",icon:"✧",cat:"Celestial",rarity:"Legendary",cost:60,parents:["dewwing"],desc:"A sky-spirit who paints tomorrow across the evening horizon.",shape:"aurora",colors:["#e8faff","#7ce2d0","#9b91ef"]},
+{id:"leviathan",name:"Azure Leviathan",icon:"≈",cat:"Creature",rarity:"Legendary",cost:60,parents:["tide"],desc:"A magnificent deep-water wanderer carrying the songs of lost oceans.",shape:"beast",colors:["#d8faff","#65bce3","#4169bd"]},
+{id:"worldtree",name:"Elderheart",icon:"♧",cat:"Ancient",rarity:"Mythical",cost:85,parents:["grove"],desc:"The roots of this elder tree touch every living thing beneath the soil.",shape:"tree",colors:["#edffd8","#a8d77d","#5caa80"]},
+{id:"fairy",name:"Petal Sovereign",icon:"✿",cat:"Magical",rarity:"Mythical",cost:85,parents:["bloom"],desc:"A monarch of the hidden gardens, crowned in petals and starlight.",shape:"fairy",colors:["#fff0fb","#f6a4d9","#a68be9"]},
+{id:"solaris",name:"Solar Seraph",icon:"☼",cat:"Divine",rarity:"Mythical",cost:85,parents:["phoenix"],desc:"A luminous guardian whose wings carry the promise of a new dawn.",shape:"seraph",colors:["#fff9d9","#ffd36f","#f49a58"]},
+{id:"mech",name:"Aether Automaton",icon:"⚙",cat:"Mechanical",rarity:"Mythical",cost:85,parents:["forge"],desc:"An elegant machine with a heart that beats in perfect harmony with nature.",shape:"gear",colors:["#e9fbff","#83c9d8","#657fd1"]},
+{id:"prism",name:"Prismatic Crown",icon:"◇",cat:"Crystal",rarity:"Celestial",cost:120,parents:["crystal"],desc:"A crown of living colour, bending light into a thousand gentle worlds.",shape:"crown",colors:["#fff0ff","#c4a4ff","#72d8e6"]},
+{id:"nebula",name:"Nebula Weaver",icon:"✧",cat:"Cosmic",rarity:"Celestial",cost:120,parents:["aurora"],desc:"A cosmic artisan weaving clouds of stardust into the fabric of space.",shape:"nebula",colors:["#f4e8ff","#ba8bea","#698ee8"]},
+{id:"abyss",name:"Abyssal Monarch",icon:"♜",cat:"Creature",rarity:"Celestial",cost:120,parents:["leviathan"],desc:"A quiet ruler of the deepest blue, older than the tides themselves.",shape:"beast",colors:["#e0f6ff","#6da9d5","#4d5eae"]},
+{id:"gaia",name:"Gaia's Heart",icon:"❀",cat:"Divine",rarity:"Secret",cost:160,parents:["worldtree","fairy"],desc:"The living heart of a world. Every forest, flower and creature echoes within it.",shape:"world",colors:["#f1ffdc","#a9e18d","#62b99d"]},
+{id:"eclipse",name:"Eclipse Dragon",icon:"☯",cat:"Ancient",rarity:"Secret",cost:160,parents:["solaris","mech"],desc:"An ancient sky-dragon balancing radiant fire and the quiet of night.",shape:"dragon",colors:["#fff0d0","#d8a0b7","#6977ba"]},
+{id:"genesis",name:"Genesis Star",icon:"✦",cat:"Cosmic",rarity:"Secret",cost:210,parents:["prism","nebula"],desc:"A newborn star that gathers every discovered colour into a single beginning.",shape:"star",colors:["#fff9d8","#f5c5ff","#82cfe9"]},
+{id:"infinity",name:"The Everlight",icon:"∞",cat:"Divine",rarity:"Secret",cost:260,parents:["gaia","eclipse","abyss","genesis"],desc:"The final mystery: not an ending, but an endless source of new possibilities.",shape:"infinity",colors:["#fffde7","#f9cf8d","#a9a5ff"]}
 ];
-const STORAGE_KEY="evolve-clicker-save-v2";
-let state={clicks:0,stage:0,progress:0,sound:false};
-const $=id=>document.getElementById(id);
-let toastTimer,audioContext=null;
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
-function load(){
- try{
-  const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(!data||!Number.isSafeInteger(data.clicks)||data.clicks<0)return;
-  state.clicks=data.clicks;
-  state.stage=Math.max(0,Math.min(stages.length-1,Math.floor(Number(data.stage)||0)));
-  state.progress=Math.max(0,Math.floor(Number(data.progress)||0));
-  state.sound=data.sound===true;
-  while(state.stage<stages.length-1&&state.progress>=stages[state.stage].need){state.progress-=stages[state.stage].need;state.stage++}
-  if(state.stage===stages.length-1)state.progress=0;
- }catch(e){}
-}
-function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
-function playTone(evolved){
- if(!state.sound)return;
- try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!Ctx)return;
-  audioContext=audioContext||new Ctx();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-  osc.type="sine";osc.frequency.setValueAtTime(evolved?660:420,audioContext.currentTime);
-  if(evolved)osc.frequency.exponentialRampToValueAtTime(990,audioContext.currentTime+.22);
-  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.09,audioContext.currentTime+.015);
-  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+(evolved?.34:.12));
-  osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+(evolved?.36:.14));
- }catch(e){}
-}
-function render(){
- const s=stages[state.stage],final=state.stage===stages.length-1,next=stages[Math.min(state.stage+1,stages.length-1)];
- $("clickCount").textContent=state.clicks.toLocaleString();
- $("formCount").textContent=(state.stage+1)+" / "+stages.length;
- $("stageName").textContent=String(state.stage+1).padStart(2,"0")+" · "+s.name;
- $("stageSub").textContent=s.desc;
- $("symbol").textContent=s.icon;
- const orb=$("orb");
- ["--light","--mid","--deep","--glow"].forEach((p,i)=>orb.style.setProperty(p,s.colors[i]));
- $("art").style.setProperty("--glow",s.colors[3]);
- $("progressTitle").textContent=final?"EVOLUTION COMPLETE":"NEXT EVOLUTION";
- $("progressCount").textContent=final?"MAX LEVEL":state.progress+" / "+s.need+" energy";
- $("progressBar").style.width=final?"100%":(state.progress/s.need*100)+"%";
- $("progressNote").textContent=final?"You discovered every form. Keep giving your light energy!":(s.need-state.progress)+" more energy until the next form.";
- $("clickButton").innerHTML=final?"✧ &nbsp; KEEP YOUR LIGHT GLOWING":"✦ &nbsp; GIVE IT ENERGY";
- $("nextIcon").textContent=final?"🏆":next.icon;
- $("nextName").textContent=final?"All forms discovered":next.name;
- $("nextCount").textContent=final?"Complete":next.need+" energy";
- $("collectionCount").textContent=(state.stage+1)+" of "+stages.length+" discovered";
- $("soundBtn").textContent=state.sound?"♫":"♪";
- $("soundBtn").style.borderColor=state.sound?"#9aabff":"#344363";
- $("forms").innerHTML=stages.map((form,i)=>'<div class="form '+(i<=state.stage?"unlocked ":"")+(i===state.stage?"current":"")+'" title="'+(i<=state.stage?form.name:"Undiscovered form")+'"><span class="emoji">'+(i<=state.stage?form.icon:"？")+'</span><small>'+(i<=state.stage?form.name:"?????")+'</small></div>').join("");
-}
-function burst(){
- const wrap=$("art"),symbols=["✦","✧","·","✺","✴"];
- for(let i=0;i<16;i++){
-  const p=document.createElement("span"),angle=2*Math.PI*i/16,distance=85+Math.random()*65;
-  p.className="particle";p.textContent=symbols[i%symbols.length];
-  p.style.setProperty("--x",Math.cos(angle)*distance+"px");
-  p.style.setProperty("--y",Math.sin(angle)*distance+"px");
-  p.style.color=stages[state.stage].colors[0];wrap.appendChild(p);
-  setTimeout(()=>p.remove(),950);
- }
-}
-function animateTap(){
- const orb=$("orb");orb.classList.remove("tap");void orb.offsetWidth;orb.classList.add("tap");
-}
-function click(){
- state.clicks++;
- let evolved=false;
- if(state.stage<stages.length-1){
-  state.progress++;
-  if(state.progress>=stages[state.stage].need){
-   state.progress=0;state.stage++;evolved=true;
-   $("art").classList.remove("evolving");void $("art").offsetWidth;$("art").classList.add("evolving");
-   burst();showToast("✧ New form discovered: "+stages[state.stage].name+"!");
-  }else animateTap();
- }else animateTap();
- playTone(evolved);render();save();
-}
-$("clickButton").addEventListener("click",click);
-$("soundBtn").addEventListener("click",()=>{state.sound=!state.sound;render();save();showToast(state.sound?"Sound effects on":"Sound effects off");if(state.sound)playTone(false)});
-$("resetBtn").addEventListener("click",()=>{
- if(!window.confirm("Start a new journey? Your current evolution progress will be reset."))return;
- state={clicks:0,stage:0,progress:0,sound:state.sound};save();render();showToast("A fresh little spark. A new beginning!");
-});
-load();render();
+const rarityRank=["Common","Uncommon","Rare","Epic","Legendary","Mythical","Celestial","Secret"];
+const achievements=[{id:"first",icon:"🌱",name:"First Light",desc:"Gather your first 10 energy.",test:s=>s.totalEnergy>=10},{id:"branch",icon:"🌿",name:"Branching Out",desc:"Discover 5 different forms.",test:s=>s.discovered.length>=5},{id:"rare",icon:"💎",name:"A Rare Find",desc:"Discover a Legendary form.",test:s=>s.discovered.some(id=>rarityRank.indexOf(form(id).rarity)>=4)},{id:"collector",icon:"📖",name:"Story Keeper",desc:"Discover 12 forms.",test:s=>s.discovered.length>=12},{id:"myth",icon:"🌠",name:"Beyond Myth",desc:"Discover a Mythical form.",test:s=>s.discovered.some(id=>rarityRank.indexOf(form(id).rarity)>=5)},{id:"secret",icon:"🔮",name:"Hidden Wonder",desc:"Discover a Secret form.",test:s=>s.discovered.some(id=>form(id).rarity==="Secret")},{id:"all",icon:"👑",name:"Whole Universe",desc:"Discover every evolution.",test:s=>s.discovered.length===forms.length}];
+const KEY="evolve-clicker-save-v2",NEWKEY="evolve-clicker-bright-v3";const $=id=>document.getElementById(id);
+let state={energy:0,totalEnergy:0,clicks:0,discovered:["seed"],current:"seed",history:[],playMs:0,lastTick:Date.now(),sound:true,music:false,volume:45,filter:"All",selected:"seed",daily:{date:"",gather:0,discover:0},sessionStart:Date.now()};
+let audio=null,musicTimer=null,toastTimer;
+function form(id){return forms.find(x=>x.id===id)||forms[0]}
+function fmt(n){return Math.floor(n||0).toLocaleString()}
+function save(){state.lastTick=Date.now();try{localStorage.setItem(NEWKEY,JSON.stringify(state))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem(NEWKEY));if(!d){let old=JSON.parse(localStorage.getItem(KEY));if(old){let stage=Math.max(0,Math.min(9,Number(old.stage)||0));let clicks=Math.max(0,Number(old.clicks)||0);let progress=Math.max(0,Number(old.progress)||0);let oldIds=["seed","moss","bloom","crystal","ember","aurora","solaris","nebula","genesis","infinity"];state.clicks=clicks;state.totalEnergy=clicks;state.energy=Math.max(0,clicks-progress);state.discovered=oldIds.slice(0,stage+1);state.current=oldIds[stage];state.history=state.discovered.slice(1).map(id=>({id,time:Date.now()}));}}else{state={...state,...d};state.discovered=Array.isArray(state.discovered)?state.discovered.filter(id=>forms.some(f=>f.id===id)):["seed"];if(!state.discovered.includes("seed"))state.discovered.unshift("seed");if(!forms.some(f=>f.id===state.current)||!state.discovered.includes(state.current))state.current=state.discovered[state.discovered.length-1];state.history=Array.isArray(state.history)?state.history.slice(0,80):[];state.daily=state.daily||{date:"",gather:0,discover:0};}if(!Number.isFinite(state.energy)||state.energy<0)state.energy=0;if(!Number.isFinite(state.totalEnergy)||state.totalEnergy<0)state.totalEnergy=0;if(!Number.isFinite(state.clicks)||state.clicks<0)state.clicks=0;if(!Number.isFinite(state.playMs)||state.playMs<0)state.playMs=0;}catch(e){state.current="seed";state.discovered=["seed"]}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2100)}
+function sound(freq=520,dur=.11){if(!state.sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==="suspended")audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(freq,audio.currentTime);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(Math.max(.001,state.volume/100*.07),audio.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur+.02)}catch(e){}}
+function startMusic(){if(!state.music||musicTimer)return;musicTimer=setInterval(()=>{if(state.music&&state.sound)sound([261,329,392,523][Math.floor(Math.random()*4)],.45)},1700)}
+function stopMusic(){clearInterval(musicTimer);musicTimer=null}
+function available(){return forms.filter(f=>f.parents.includes(state.current)&&!state.discovered.includes(f.id))}
+function canAfford(f){return state.energy>=f.cost}
+function artSvg(f){let [a,b,c]=f.colors;let shape=f.shape;let inner="";
+const orb=(x,y,r,col)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>';
+const path=(d,fill,stroke="#ffffff",w=3)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const ell=(x,y,rx,ry,fill,rot=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" transform="rotate('+rot+' '+x+' '+y+')"/>';
+if(shape==="seed")inner=ell(120,124,48,60,b,-35)+path("M120 160 Q116 111 155 83 Q158 129 120 160",a,"#ffffff",3)+path("M120 155 Q96 124 84 120",c,"#ffffff",3);
+if(shape==="drop")inner=path("M120 48 C105 78 67 111 72 145 A48 48 0 0 0 168 145 C173 111 135 78 120 48Z",b)+ell(103,131,10,19,a,-25);
+if(shape==="leaf")inner=path("M58 150 Q57 70 174 63 Q178 166 58 150Z",b)+path("M63 151 Q117 118 163 78","none",a,5)+path("M105 126 L99 91 M128 109 L146 107","none",a,3);
+if(shape==="flame")inner=path("M124 37 Q164 87 151 119 Q184 155 131 187 Q72 192 73 140 Q71 110 103 84 Q96 121 116 127 Q140 100 124 37Z",b)+path("M121 103 Q145 133 133 158 Q116 179 101 155 Q92 136 121 103Z",a,"#ffffff",2);
+if(shape==="wing")inner=ell(83,117,35,57,b,-35)+ell(157,117,35,57,c,35)+ell(120,125,15,42,a)+path("M120 85 L120 170","none","#ffffff",3)+orb(81,118,7,a)+orb(159,118,7,a);
+if(shape==="wave")inner=path("M42 117 Q75 67 108 117 T174 117 T225 117 L225 164 Q190 184 156 164 T88 164 T42 164Z",b)+path("M48 112 Q81 62 114 112 T180 112 T224 112","none",a,7);
+if(shape==="tree")inner=path("M120 183 L120 110 M120 142 L82 108 M120 132 L159 94","none",c,12)+ell(120,85,46,42,b)+ell(85,112,29,28,a)+ell(157,111,31,30,b)+orb(104,76,8,a);
+if(shape==="flower"||shape==="fairy") {for(let i=0;i<8;i++){let ang=i*Math.PI/4,x=120+Math.cos(ang)*43,y=120+Math.sin(ang)*43;inner+=ell(x,y,19,31,i%2?a:b,ang*180/Math.PI)}inner+=orb(120,120,23,c)+orb(112,112,7,a);if(shape==="fairy")inner+=path("M80 92 Q40 54 55 122 Q81 135 104 119 M160 92 Q200 54 185 122 Q159 135 136 119",a,"#ffffff",3)}
+if(shape==="bird"||shape==="seraph")inner=path("M120 157 Q65 179 48 103 Q85 115 113 131 Q98 73 120 46 Q143 81 128 131 Q163 103 194 100 Q178 169 120 157Z",b)+path("M120 145 Q103 121 91 100 M121 145 Q145 118 165 108","none",a,5)+orb(120,136,12,c);
+if(shape==="gear") {inner='<circle cx="120" cy="120" r="66" fill="'+b+'" stroke="'+a+'" stroke-width="10"/>';for(let i=0;i<8;i++)inner+= '<rect x="111" y="38" width="18" height="30" rx="5" fill="'+c+'" transform="rotate('+(i*45)+' 120 120)"/>';inner+='<circle cx="120" cy="120" r="27" fill="'+a+'"/><circle cx="120" cy="120" r="11" fill="'+c+'"/>'}
+if(shape==="crystal"||shape==="crown")inner=path(shape==="crown"?"M55 159 L65 75 L103 112 L121 49 L143 112 L180 75 L188 159Z":"M120 42 L177 104 L120 194 L63 104Z",b)+path("M120 42 L120 194 M63 104 L177 104 M120 42 L63 104 M120 42 L177 104", "none",a,4);
+if(shape==="aurora"||shape==="nebula")inner=path("M30 148 Q72 40 118 126 T210 75 L210 172 Q160 204 116 163 T30 190Z",b,"#ffffff",2)+path("M35 128 Q78 59 120 130 T205 92","none",a,8)+orb(80,91,5,a)+orb(174,64,6,a);
+if(shape==="beast")inner=ell(119,128,65,43,b,-8)+ell(169,102,32,28,a,10)+path("M176 79 L189 52 L196 88 M145 82 L138 54 L159 82","none",c,8)+path("M68 133 Q38 105 48 79 Q78 95 89 118","none",a,8)+orb(181,99,5,c)+path("M80 156 L69 184 M145 158 L153 184","none",c,8);
+if(shape==="world")inner=orb(120,120,69,b)+path("M120 182 L120 73 M120 134 Q72 123 68 86 M120 120 Q162 107 169 72 M120 151 Q158 151 179 128","none",c,8)+orb(82,88,17,a)+orb(161,79,19,a)+orb(155,146,15,a)+path("M67 194 Q120 173 173 194","none",c,5);
+if(shape==="dragon")inner=path("M57 145 Q72 85 126 94 Q153 57 184 82 L164 108 Q206 125 177 158 Q147 183 115 152 Q89 179 57 145Z",b)+path("M118 108 Q78 55 60 76 Q67 118 103 132 M144 104 Q163 48 194 60 Q189 101 159 119","none",a,8)+orb(172,105,5,c);
+if(shape==="star")inner=path("M120 35 L140 93 L202 98 L155 137 L170 199 L120 164 L70 199 L85 137 L38 98 L100 93Z",b)+orb(120,117,19,a);
+if(shape==="infinity")inner=path("M120 120 C76 53 33 96 57 137 C78 175 107 128 120 120 C142 104 163 66 190 93 C220 123 185 166 158 147 C143 137 131 122 120 120Z","none",b,17)+orb(120,120,9,a);
+let stars="";for(let i=0;i<9;i++){let x=28+(i*47)%185,y=25+(i*67)%190;stars+=orb(x,y,i%3===0?3:1.8,a)}
+return '<defs><radialGradient id="core"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient></defs>'+stars+'<circle cx="120" cy="120" r="91" fill="none" stroke="'+a+'" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="4 8"/>'+inner}
+function renderArt(){let f=form(state.current);$("creatureArt").innerHTML=artSvg(f);$("art").style.setProperty("--aura",f.colors[1]);$("creatureArt").setAttribute("aria-label",f.name)}
+function renderChoices(){let next=available();$("choices").innerHTML=next.length?next.map(f=>'<button class="choice '+(!canAfford(f)?"locked":"")+'" data-evolve="'+f.id+'" '+(!canAfford(f)?"disabled":"")+'><span class="c-icon">'+f.icon+'</span><b>'+f.name+'</b><small>'+f.rarity+' · '+f.cost+' energy'+(canAfford(f)?" · Ready":" · Need "+fmt(f.cost-state.energy))+'</small></button>').join(""):'<div class="choice" style="grid-column:1/-1;cursor:default"><b>'+(state.current==="infinity"?"All paths have converged. You found the Everlight.":"No new branches here yet.")+'</b><small>'+(state.current==="infinity"?"Your journey is complete — revisit the Codex to admire your discoveries.":"Choose an evolution to continue your journey.")+'</small></div>'}
+function rarest(){return state.discovered.map(form).sort((a,b)=>rarityRank.indexOf(b.rarity)-rarityRank.indexOf(a.rarity))[0]||forms[0]}
+function level(){return 1+Math.floor(state.totalEnergy/50)+Math.floor((state.discovered.length-1)/2)}
+function duration(){return Math.floor((state.playMs+Date.now()-state.sessionStart)/60000)}
+function daily(){let d=new Date().toLocaleDateString("en-CA");if(state.daily.date!==d)state.daily={date:d,gather:0,discover:0};return state.daily}
+function renderDaily(){let d=daily();let goals=[{name:"Gather 30 energy",value:d.gather,target:30,reward:"10 bonus energy"},{name:"Discover 1 new form",value:d.discover,target:1,reward:"15 bonus energy"}];$("dailyDate").textContent="TODAY";$("dailyGoals").innerHTML=goals.map((g,i)=>'<div class="objective"><div class="objective-top"><span>'+g.name+'</span><span>'+(Math.min(g.value,g.target))+'/'+g.target+'</span></div><div class="track"><div class="fill" style="width:'+Math.min(100,g.value/g.target*100)+'%"></div></div><small>'+(g.value>=g.target?"✓ Completed · reward claimed":"Reward: "+g.reward)+'</small></div>').join("")}
+function renderHistory(){let rows=state.history.slice(0,5);$("historyCount").textContent=state.history.length;$("recentHistory").innerHTML=rows.length?rows.map(h=>'<div class="history-row"><span>'+form(h.id).icon+'</span><div><b>'+form(h.id).name+'</b><small>'+new Date(h.time).toLocaleDateString()+'</small></div></div>').join(""):'<div style="font-size:9px;color:#9aa4bb">Your discoveries will appear here.</div>';$("fullHistory").innerHTML=state.history.length?state.history.map(h=>'<div class="history-row"><span>'+form(h.id).icon+'</span><div><b>'+form(h.id).name+'</b><small>'+new Date(h.time).toLocaleString()+'</small></div></div>').join(""):'<div style="font-size:10px;color:#9aa4bb">No transformations yet.</div>'}
+function render(){let f=form(state.current),next=available(),max=next.length?Math.min(...next.map(x=>x.cost)):0,needed=next.length?Math.max(0,max-state.energy):0;
+$("stageName").textContent=f.name;$("stageDesc").textContent=f.desc;$("stageRarity").textContent=f.rarity;$("energy").textContent=fmt(state.energy);$("totalEnergy").textContent=fmt(state.totalEnergy);$("discovered").textContent=state.discovered.length+"/"+forms.length;$("playerLevel").textContent=String(level()).padStart(2,"0");$("levelSide").textContent=level();$("formsSide").textContent=state.discovered.length+" / "+forms.length;$("sessionTime").textContent=duration()+"m";$("rarest").textContent=rarest().rarity;$("meterLabel").textContent=next.length?"NEXT TRANSFORMATION":"PATH COMPLETE";$("meterCount").textContent=next.length?fmt(state.energy)+" / "+fmt(max):"COMPLETE";$("meterFill").style.width=next.length?Math.min(100,state.energy/max*100)+"%":"100%";$("meterNote").textContent=next.length?(needed?fmt(needed)+" more energy unlocks your nearest path.":"A new path is ready — choose your evolution below!"):"You reached the end of this branch. Explore your discoveries."; $("choiceHint").textContent=next.length?"Choose one when ready":"Journey complete";
+$("collectBtn").innerHTML="✧ &nbsp; GATHER ENERGY &nbsp; <small>+1</small>";renderArt();renderChoices();renderDaily();renderHistory();$("statEnergy").textContent=fmt(state.totalEnergy);$("statClicks").textContent=fmt(state.clicks);$("statForms").textContent=state.discovered.length;$("statPlay").textContent=duration()+"m";$("statEvos").textContent=state.history.length;$("statRare").textContent=rarest().rarity;let pct=state.discovered.length/forms.length*100;$("codexProgress").textContent=state.discovered.length+" / "+forms.length;$("codexFill").style.width=pct+"%";$("soundToggle").checked=state.sound;$("musicToggle").checked=state.music;$("volumeRange").value=state.volume;$("soundBtn").textContent=state.sound?"♫":"♪";renderAchievements();renderCodex()}
+function gather(){state.energy++;state.totalEnergy++;state.clicks++;daily().gather++;$("art").classList.remove("pulse");void $("art").offsetWidth;$("art").classList.add("pulse");sound(440+Math.min(300,state.discovered.length*12),.09);render();save();if(daily().gather===30)toast("Daily objective complete! +10 energy");}
+function evolve(id){let f=form(id);if(!available().some(x=>x.id===id)||!canAfford(f))return;state.energy-=f.cost;state.current=id;state.discovered.push(id);state.history.unshift({id,time:Date.now()});state.history=state.history.slice(0,80);daily().discover++;$("art").classList.remove("evolving");void $("art").offsetWidth;$("art").classList.add("evolving");$("modalIcon").textContent=f.icon;$("modalName").textContent=f.name;$("modalDesc").textContent=f.desc;$("discoveryModal").classList.add("show");sound(740,.25);setTimeout(()=>sound(990,.3),110);render();save()}
+function renderAchievements(){$("achievementList").innerHTML=achievements.map(a=>{let done=a.test(state);return '<div class="achievement '+(done?"done":"")+'"><span class="medal">'+(done?a.icon:"🔒")+'</span><div><b>'+a.name+(done?" ✓":"")+'</b><small>'+a.desc+'</small></div></div>'}).join("")}
+function renderCodex(){let categories=["All",...new Set(forms.map(f=>f.cat))];$("filters").innerHTML=categories.map(c=>'<button class="filter '+(state.filter===c?"active":"")+'" data-filter="'+c+'">'+c+'</button>').join("");let list=forms.filter(f=>state.filter==="All"||f.cat===state.filter);$("codexGrid").innerHTML=list.map(f=>{let known=state.discovered.includes(f.id);return '<button class="codex-item '+(known?"known":"unknown")+' '+(state.selected===f.id?"selected":"")+'" data-inspect="'+f.id+'"><span class="codex-art">'+(known?f.icon:"?")+'</span><b>'+(known?f.name:"Unknown form")+'</b><small>'+(known?f.rarity:"Undiscovered")+'</small></button>'}).join("");let f=form(state.selected),known=state.discovered.includes(f.id);$("codexDetail").innerHTML=known?'<b>'+f.icon+' &nbsp;'+f.name+'</b><p>'+f.desc+'</p><small>'+f.cat+' · '+f.rarity+' · '+(f.parents.length?"Evolves from "+f.parents.map(x=>form(x).name).join(", "):"The origin form")+'</small>':'<b>✦ &nbsp; A mystery remains</b><p>This form has not been discovered yet. Follow the branching paths to reveal its identity.</p><small>Unknown category · Unknown rarity</small>'}
+function switchView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="settings")$("view-settings").classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+$("collectBtn").addEventListener("click",gather);$("choices").addEventListener("click",e=>{let b=e.target.closest("[data-evolve]");if(b)evolve(b.dataset.evolve)});$("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){state.filter=b.dataset.filter;renderCodex()}});$("codexGrid").addEventListener("click",e=>{let b=e.target.closest("[data-inspect]");if(b){state.selected=b.dataset.inspect;renderCodex()}});$("modalClose").addEventListener("click",()=>$("discoveryModal").classList.remove("show"));$("settingsBtn").addEventListener("click",()=>switchView("settings"));$("soundBtn").addEventListener("click",()=>{state.sound=!state.sound;if(state.sound)sound(620);render();save();toast(state.sound?"Sound effects on":"Sound effects off")});$("soundToggle").addEventListener("change",e=>{state.sound=e.target.checked;if(state.sound)sound();render();save()});$("musicToggle").addEventListener("change",e=>{state.music=e.target.checked;if(state.music){if(!audio){let C=window.AudioContext||window.webkitAudioContext;if(C)audio=new C()}startMusic()}else stopMusic();save();toast(state.music?"Ambient sound enabled":"Ambient sound disabled")});$("volumeRange").addEventListener("input",e=>{state.volume=Number(e.target.value);save()});$("exportBtn").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="evolve-save.json";a.click();URL.revokeObjectURL(url);toast("Save exported")});$("importBtn").addEventListener("click",()=>$("importFile").click());$("importFile").addEventListener("change",async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.discovered)||!data.discovered.includes("seed"))throw Error("Invalid save");state={...state,...data};state.discovered=state.discovered.filter(id=>forms.some(f=>f.id===id));if(!state.discovered.includes(state.current))state.current=state.discovered[state.discovered.length-1];save();render();toast("Save imported")}catch(err){toast("That save file could not be read")}e.target.value=""});$("resetBtn").addEventListener("click",()=>{if(!confirm("Reset your entire evolution journey? This cannot be undone. Export your save first if you want a backup."))return;let soundOn=state.sound;state={energy:0,totalEnergy:0,clicks:0,discovered:["seed"],current:"seed",history:[],playMs:0,lastTick:Date.now(),sound:soundOn,music:false,volume:45,filter:"All",selected:"seed",daily:{date:"",gather:0,discover:0},sessionStart:Date.now()};stopMusic();save();render();switchView("home");toast("A new universe begins!")});
+function tick(){let now=Date.now();state.playMs+=Math.max(0,now-state.lastTick);state.lastTick=now;if(now-state.sessionStart>60000){$("sessionTime").textContent=duration()+"m";$("statPlay").textContent=duration()+"m"}if(now%15000<1000)save()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){tick();save()}else{state.lastTick=Date.now()}});
+load();daily();state.sessionStart=Date.now();state.lastTick=Date.now();render();setInterval(tick,1000);setInterval(save,12000);
 })();
 </script>
-</body>
-</html>
+</body></html>
