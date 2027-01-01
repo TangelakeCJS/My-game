@@ -15,7 +15,9 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font
 #fx{pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 65%,rgba(40,18,10,.28) 100%)}
 [hidden]{display:none!important}
 button{font:inherit;font-weight:700;letter-spacing:.12em;color:var(--ink);background:var(--glass);border:1px solid var(--purple);padding:11px 22px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,transform .1s}
-button:hover{background:#68402f}
+button:hover{background:linear-gradient(100deg,rgba(184,95,54,.88),rgba(226,164,94,.72));box-shadow:0 0 18px rgba(239,157,91,.22);transform:translateY(-1px)}
+button[aria-pressed="true"]{border-color:var(--blue);background:linear-gradient(100deg,rgba(184,95,54,.55),rgba(226,164,94,.24));box-shadow:inset 0 0 16px rgba(244,182,106,.18),0 0 14px rgba(244,182,106,.12)}
+button:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}
 button:active{transform:scale(.96)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 button.primary{background:linear-gradient(100deg,#b85f36,#e2a45e,#f0c27a);border-color:#f2c58d}
@@ -51,7 +53,7 @@ dt{color:var(--blue);font-weight:700}
 
 #hud{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud button{pointer-events:auto}
-.panel{position:absolute;background:var(--glass);border:1px solid var(--purple);padding:8px 14px}
+.panel{position:absolute;background:linear-gradient(145deg,rgba(39,28,30,.88),rgba(26,22,26,.72));border:1px solid rgba(244,182,106,.55);box-shadow:0 10px 30px rgba(12,8,10,.24),inset 0 1px rgba(255,255,255,.06);backdrop-filter:blur(10px);padding:8px 14px}
 #raceinfo{top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(3,auto);gap:4px 18px}
 #raceinfo small,#speedo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--blue)}
 #raceinfo b{font-size:20px}
@@ -143,7 +145,7 @@ body.touch #h-gear{font-size:24px}
 
   <section id="menu" class="screen">
     <h1>RACING<span>GAME</span></h1>
-    <p>Golden hour. Four drivers. One city.</p>
+    <p>Golden hour streets. Your car. Your city.</p>
     <nav>
       <button class="primary" data-act="toCars">PLAY</button>
       <button data-act="settings">SETTINGS</button>
@@ -159,7 +161,7 @@ body.touch #h-gear{font-size:24px}
   </section>
 
   <section id="races" class="screen side" hidden>
-    <h2>Choose a race</h2>
+    <h2>Choose your drive</h2>
     <div id="racelist" class="list"></div>
     <div class="row"><button data-act="toCars">BACK</button><button class="primary" data-act="start">DRIVE</button></div>
   </section>
@@ -181,7 +183,7 @@ body.touch #h-gear{font-size:24px}
     <ol id="r-list"></ol>
     <div class="row">
       <button class="primary" data-act="restart">RESTART</button>
-      <button data-act="toRaces">RACES</button>
+      <button data-act="toRaces">GAME MODES</button>
       <button data-act="roam">FREE ROAM</button>
       <button data-act="quit">MENU</button>
     </div>
@@ -193,10 +195,9 @@ body.touch #h-gear{font-size:24px}
     <label>Sound effects <input type="range" id="s-sfx" min="0" max="1" step="0.05"></label>
     <label>Steering sensitivity <input type="range" id="s-steer" min="0.6" max="1.5" step="0.05"></label>
     <label>Rival skill <select id="s-diff"><option value="0.82">Easy</option><option value="0.91">Normal</option><option value="1.02">Hard</option></select></label>
-    <label>Camera angle <select id="s-camera"><option value="chase">Third-person chase</option><option value="far">Far chase</option><option value="hood">Hood view</option><option value="cockpit">Cockpit view</option><option value="overhead">Overhead view</option></select></label>
+    <label>Camera angle <select id="s-camera"><option value="chase">Third-person chase</option><option value="far">Far chase</option><option value="hood">Hood view</option><option value="cockpit">Cockpit view</option></select></label>
     <label>Graphics <select id="s-quality"><option value="high">High</option><option value="low">Low (faster)</option></select></label>
     <label>Speed effects <input type="checkbox" id="s-motion"></label>
-    <label>Traffic during races <input type="checkbox" id="s-traffic"></label>
     <button class="primary" data-act="closeOverlay">DONE</button>
   </section>
 
@@ -240,8 +241,7 @@ window.NSR = {};
   // Each route is a list of [column,row] corners joined by straight roads.
   G.ROUTES = [
     { id: 'loop', name: 'Neon Loop',        note: '2-lap circuit',  laps: 2, pts: [[1,1],[1,4],[4,4],[4,1]] },
-    { id: 'zig',  name: 'Downtown Zigzag',  note: 'Sprint with 5 corners', laps: 0, pts: [[0,0],[0,2],[2,2],[2,4],[4,4],[4,6],[6,6]] },
-    { id: 'ring', name: 'Skyline Ring',     note: '1 lap, flat out', laps: 1, pts: [[6,0],[6,6],[0,6],[0,0]] }
+    
   ];
 
   const KEY = 'neon-street-racer';
@@ -254,6 +254,8 @@ window.NSR = {};
       Object.assign(G.save.settings, d.settings);
     }
   } catch (e) { /* storage blocked or empty: keep defaults */ }
+  if (!['chase','far','hood','cockpit'].includes(G.save.settings.camera)) G.save.settings.camera = 'chase';
+  G.save.settings.traffic = true;
   G.persist = () => { try { localStorage.setItem(KEY, JSON.stringify(G.save)); } catch (e) {} };
 })(window.NSR);
 </script>
@@ -618,6 +620,26 @@ window.NSR = {};
       dome.material.uniforms.time.value = t;
       city.beacons.forEach(b => { b.mesh.rotation.y = t; b.mesh.scale.setScalar(1 + Math.sin(t * 3) * 0.05); });
     };
+        // Scenic central park with a lake, pedestrian bridge and clustered trees.
+    {
+      const lakeX=-60,lakeZ=-60,lakeW=25,lakeD=19;
+      const shore=new T.Mesh(new T.BoxGeometry(lakeW+3,.42,lakeD+3),new T.MeshLambertMaterial({color:0xb7a184}));
+      shore.position.set(lakeX,.05,lakeZ);scene.add(shore);
+      const water=new T.Mesh(new T.PlaneGeometry(lakeW,lakeD),new T.MeshPhongMaterial({color:0x477f91,specular:0xb7e5ed,shininess:110,transparent:true,opacity:.92,side:T.DoubleSide}));
+      water.rotation.x=-Math.PI/2;water.position.set(lakeX,.34,lakeZ);scene.add(water);
+      const bridge=new T.Group(),deck=new T.Mesh(new T.BoxGeometry(7,.65,lakeD+8),new T.MeshPhongMaterial({color:0x806047,shininess:24}));
+      deck.position.y=1;bridge.add(deck);
+      const railMat=new T.MeshLambertMaterial({color:0xd9c5a6});
+      for(const x of [-3.2,3.2]){
+        const rail=new T.Mesh(new T.BoxGeometry(.22,1.05,lakeD+8),railMat);rail.position.set(x,1.75,0);bridge.add(rail);
+        for(let z=-12;z<=12;z+=4){const post=new T.Mesh(new T.BoxGeometry(.25,1.35,.25),railMat);post.position.set(x,1.8,z);bridge.add(post);}
+      }
+      bridge.position.set(lakeX+16,0,lakeZ);scene.add(bridge);
+      const trunkMat=new T.MeshLambertMaterial({color:0x76503a}),leafMats=[0x54734d,0x6d8753,0x87945b].map(color=>new T.MeshLambertMaterial({color}));
+      const tree=(x,z,scale=1)=>{const g=new T.Group(),trunk=new T.Mesh(new T.CylinderGeometry(.28*scale,.42*scale,3.2*scale,7),trunkMat),crown=new T.Mesh(new T.SphereGeometry(2.1*scale,8,7),pick(leafMats));trunk.position.y=1.6*scale;crown.position.y=4*scale;g.add(trunk,crown);g.position.set(x,0,z);scene.add(g);};
+      [[-84,-82],[-37,-83],[-88,-38],[-35,-38],[-93,-62],[-28,-61]].forEach((p,i)=>tree(p[0],p[1],.8+(i%3)*.12));
+      for(let i=0;i<9;i++){const hill=new T.Mesh(new T.SphereGeometry(1,10,7),new T.MeshLambertMaterial({color:i%2?0x69734f:0x7d8056}));hill.scale.set(52,13+(i%3)*5,38);hill.position.set(-390+i*96,5,390+(i%2)*24);scene.add(hill);}
+    }
     return city;
   };
 })(window.NSR);
@@ -1631,7 +1653,7 @@ window.NSR = {};
   G.makeEnvMap(renderer);
   renderer.autoClear = false;
   const crowd = G.newCrowd(scene, coarse ? 90 : 150);
-  const traffic = G.newTraffic(coarse ? 44 : 58).map(t => {
+  const traffic = G.newTraffic(coarse ? 72 : 96).map(t => {
     t.mesh = G.makeVehicle(t);
     scene.add(t.mesh); return t;
   });
@@ -1659,7 +1681,7 @@ window.NSR = {};
 
   let state = 'menu';            // menu | cars | races | drive | pause | results
   let spec = G.CARS.find(c => c.id === G.save.car);
-  let selectedRoute = G.ROUTES[0].id;
+  let selectedRoute = 'loop';
   let playerMesh = null, body = null, race = null, shake = 0, toastTime = 0, promptRoute = null, camH = 0, camPitch = 0, camRoll = 0, elapsed = 0;
   const keys = {}, touch = {};
 
@@ -1688,7 +1710,7 @@ window.NSR = {};
     $('carstats').innerHTML = stat('Speed', spec.top / 72) + stat('Accel', spec.accel / 23) + stat('Handling', spec.turn / 2.7) + stat('Grip', spec.grip / 9.5);
   }
   function renderRaces() {
-    const opts = [...G.ROUTES, { id: 'roam', name: 'Free Roam', note: 'Explore, then drive into a pink beacon to race' }];
+    const opts = [{ id: 'loop', name: 'Neon Loop', note: '2-lap checkpoint race' }, { id: 'roam', name: 'Free Roam', note: 'Explore the city without a race timer' }];
     $('racelist').innerHTML = opts.map(r => {
       const best = G.save.best[r.id];
       return `<button data-route="${r.id}" aria-pressed="${r.id === selectedRoute}">${r.name}<small>${r.note}${best ? ' · best ' + fmt(best) : ''}</small></button>`;
@@ -1726,7 +1748,7 @@ window.NSR = {};
     placePlayer(p.x - Math.cos(h) * -2, p.z + Math.sin(h) * -2, h);
     race = { id, track, path, rivals, next: 1, time: 0, count: 3.999, shown: 4, progress: 2, finished: false, endTimer: 0 };
     city.beacons.forEach(k => k.mesh.visible = false);
-    traffic.forEach(t => t.mesh.visible = S.traffic);
+    traffic.forEach(t => t.mesh.visible = true);
     selectedRoute = id;
     placeGate();
     show('drive');
@@ -1865,11 +1887,11 @@ window.NSR = {};
       S[key] = prop === 'checked' ? el.checked : el.type === 'range' ? +el.value : el.value;
       G.persist(); G.audio.volumes();
       if (key === 'quality') { resize(); sun.castShadow = S.quality !== 'low'; }
-      if (key === 'traffic' && race) traffic.forEach(t => t.mesh.visible = S.traffic);
+      
     });
   };
   bind('s-music', 'music'); bind('s-sfx', 'sfx'); bind('s-steer', 'steer'); bind('s-diff', 'diff');
-  bind('s-quality', 'quality'); bind('s-camera', 'camera'); bind('s-motion', 'motion', 'checked'); bind('s-traffic', 'traffic', 'checked');
+  bind('s-quality', 'quality'); bind('s-camera', 'camera'); bind('s-motion', 'motion', 'checked');
 
   const fx = $('fx'), fxc = fx.getContext('2d');
   function resize() {
@@ -1890,7 +1912,7 @@ window.NSR = {};
     let hit = G.collideWorld(body, city);
     if (race) {
       for (const r of race.rivals) {
-        if (race.count <= 0) G.updateRival(r, race.path, dt, +S.diff, race.progress, race.rivals.concat(body, S.traffic ? traffic : []), race.id);
+        if (race.count <= 0) G.updateRival(r, race.path, dt, +S.diff, race.progress, race.rivals.concat(body, traffic), race.id);
         const c = G.collideCar(body, r);
         if (c) {
           const rx = -Math.cos(r.h), rz = Math.sin(r.h);
@@ -1900,7 +1922,7 @@ window.NSR = {};
         }
       }
     }
-    if (!race || S.traffic) for (const t of traffic) {
+    for (const t of traffic) {
       const c = G.collideCar(body, t);
       if (c) { t.v *= 0.9; hit = Math.max(hit, c.hit); }
     }
@@ -2098,10 +2120,6 @@ window.NSR = {};
         camera.lookAt(body.x + sx * 28, height - 0.12, body.z + cz * 28);
         fov = view === 'hood' ? 78 : 84;
         camera.rotation.z += camRoll * 0.35;
-      } else if (view === 'overhead') {
-        camera.position.set(body.x + jolt(), 27, body.z + 0.01 + jolt());
-        camera.lookAt(body.x, 0, body.z);
-        fov = 66;
       } else {
         const distance = view === 'far' ? back * 1.65 : back;
         const height = view === 'far' ? 5.4 : 3.5;
